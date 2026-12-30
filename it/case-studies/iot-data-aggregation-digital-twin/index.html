@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Caso studio di Luca Atella per IoT data aggregation e Digital Twin architecture: acquisizione edge, gateway, GraphQL API, microfrontend e layer di storage.">
+        <meta name="description" content="Architettura concettuale di Luca Atella per un gemello digitale: acquisizione edge, ingestione, GraphQL, microfrontend, persistenza e accesso governato per l’AI.">
       
       
         <meta name="author" content="Luca Atella">
@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://profile.atellaluca.com/it/case-studies/iot-data-aggregation-digital-twin/">
       
       
-        <link rel="prev" href="../unified-backend/operations/">
+        <link rel="prev" href="../humax-guardian/">
       
       
-        <link rel="next" href="../fleet-tracking/">
+        <link rel="next" href="../../cv/">
       
       
         
@@ -84,7 +84,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Luca Atella">
   <meta property="og:title" content="Architettura IoT Data Aggregation | Digital Twin Edge-to-Cloud">
-  <meta property="og:description" content="Caso studio di Luca Atella per IoT data aggregation e Digital Twin architecture: acquisizione edge, gateway, GraphQL API, microfrontend e layer di storage.">
+  <meta property="og:description" content="Architettura concettuale di Luca Atella per un gemello digitale: acquisizione edge, ingestione, GraphQL, microfrontend, persistenza e accesso governato per l’AI.">
   <meta property="og:url" content="https://profile.atellaluca.com/it/case-studies/iot-data-aggregation-digital-twin/">
   <meta property="og:image" content="https://profile.atellaluca.com/assets/images/case-studies/iot-data-aggregation-digital-twin/iot-data-aggregation-digital-twin-edge-cloud-architecture.png">
   
@@ -94,7 +94,7 @@
   
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Architettura IoT Data Aggregation | Digital Twin Edge-to-Cloud">
-  <meta name="twitter:description" content="Caso studio di Luca Atella per IoT data aggregation e Digital Twin architecture: acquisizione edge, gateway, GraphQL API, microfrontend e layer di storage.">
+  <meta name="twitter:description" content="Architettura concettuale di Luca Atella per un gemello digitale: acquisizione edge, ingestione, GraphQL, microfrontend, persistenza e accesso governato per l’AI.">
   <meta name="twitter:image" content="https://profile.atellaluca.com/assets/images/case-studies/iot-data-aggregation-digital-twin/iot-data-aggregation-digital-twin-edge-cloud-architecture.png">
   
   
@@ -105,7 +105,7 @@
     "@type": "TechArticle",
     "inLanguage": "it",
     "name": "Architettura IoT Data Aggregation | Digital Twin Edge-to-Cloud",
-    "description": "Caso studio di Luca Atella per IoT data aggregation e Digital Twin architecture: acquisizione edge, gateway, GraphQL API, microfrontend e layer di storage.",
+    "description": "Architettura concettuale di Luca Atella per un gemello digitale: acquisizione edge, ingestione, GraphQL, microfrontend, persistenza e accesso governato per l\u2019AI.",
     "url": "https://profile.atellaluca.com/it/case-studies/iot-data-aggregation-digital-twin/",
     "image": "https://profile.atellaluca.com/assets/images/case-studies/iot-data-aggregation-digital-twin/iot-data-aggregation-digital-twin-edge-cloud-architecture.png",
     
@@ -124,7 +124,7 @@
         "https://github.com/atellaluca",
         "https://www.linkedin.com/in/luca-atella/"
       ],
-      "jobTitle": "Software Architect and Backend Platform Engineer",
+      "jobTitle": "Software Architect",
       "knowsAbout": [
         "Backend architecture",
         "Platform engineering",
@@ -132,11 +132,10 @@
         "Cloud-portable backend systems",
         "FastAPI",
         "DynamoDB",
-        "Runtime contract validation",
+        "Python admission control",
         "Modular Python systems",
         "IoT backend architecture",
-        "Digital Twin architecture",
-        "Geospatial data pipelines"
+        "Digital Twin architecture"
       ]
     }
   }
@@ -161,7 +160,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#iot-data-aggregation-architecture-per-digital-twin" class="md-skip">
+        <a href="#dati-iot-per-un-gemello-digitale" class="md-skip">
           Vai al contenuto
         </a>
       
@@ -326,13 +325,32 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../profile/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Competenze
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../about/" class="md-tabs__link">
         
   
   
     
   
-  Chi sono
+  Esperienza
 
       </a>
     </li>
@@ -391,30 +409,11 @@
           
   
   
-  Casi Studio
+  Casi studio
 
         </a>
       </li>
     
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../profile/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Profilo
-
-      </a>
-    </li>
   
 
       
@@ -522,6 +521,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Competenze
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../about/" class="md-nav__link">
         
   
@@ -529,7 +555,7 @@
   <span class="md-ellipsis">
     
   
-    Chi sono
+    Esperienza
   
 
     
@@ -619,17 +645,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Casi Studio
+    Casi studio
   
 
     
@@ -640,12 +666,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Casi Studio
+    Casi studio
   
 
           </label>
@@ -697,17 +723,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Piattaforma Fleet Cloud-Portable
+    Studio Lambda · Gestione della flotta
   
 
     
@@ -718,12 +744,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Piattaforma Fleet Cloud-Portable
+    Studio Lambda · Gestione della flotta
   
 
           </label>
@@ -783,10 +809,208 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Backend Platform
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unified Backend Platform
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panoramica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-backend/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-backend/plugin-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema di plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-backend/ui-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfacce dichiarative
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-backend/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambienti e collaudo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
             
   
   
@@ -804,8 +1028,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -897,17 +1121,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
         
           
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    B3DO
+    Migrazione degli applicativi fiscali
   
 
     
@@ -918,12 +1142,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    B3DO
+    Migrazione degli applicativi fiscali
   
 
           </label>
@@ -936,7 +1160,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../b3do/" class="md-nav__link">
+      <a href="../agenzia-entrate-runtime-isolation/" class="md-nav__link">
         
   
   
@@ -983,17 +1207,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
         
           
-          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Backend Unificato per Sorgenti Eterogenee
+    Telemetria della flotta
   
 
     
@@ -1004,389 +1228,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Backend Unificato per Sorgenti Eterogenee
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../unified-backend/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Panoramica
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../unified-backend/architecture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architettura
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../unified-backend/plugin-system/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Sistema Plugin
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../unified-backend/ui-schema/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Schema UI Dichiarativo
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../unified-backend/operations/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Operations e Developer Experience
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architettura IoT per Digital Twin
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Architettura IoT per Digital Twin
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Panoramica
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Panoramica
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Indice">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Indice
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#panoramica" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Panoramica
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#componenti-principali" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Componenti Principali
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#decisioni-architetturali" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Decisioni Architetturali
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cosa-dimostra" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cosa Dimostra
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Backend Telemetria Fleet Real-Time
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Backend Telemetria Fleet Real-Time
+    Telemetria della flotta
   
 
           </label>
@@ -1474,10 +1321,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
         
           
-          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
             
   
   
@@ -1495,8 +1342,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1546,6 +1393,8 @@
                 
   
   
+    
+  
   
   
     
@@ -1556,21 +1405,21 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" checked>
         
           
-          <label class="md-nav__link" for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Compatibilità runtime Agenzia delle Entrate
+    Architettura IoT per Digital Twin
   
 
     
@@ -1581,12 +1430,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Compatibilità runtime Agenzia delle Entrate
+    Architettura IoT per Digital Twin
   
 
           </label>
@@ -1596,10 +1445,37 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../agenzia-entrate-runtime-isolation/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panoramica
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
@@ -1615,49 +1491,141 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../profile/" class="md-nav__link">
         
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
   
   
-  <span class="md-ellipsis">
+  
     
   
-    Profilo
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contesto-e-contributo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contesto e contributo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#panoramica-dellarchitettura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Panoramica dell’architettura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quali-operazioni-eseguire-vicino-ai-dispositivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quali operazioni eseguire vicino ai dispositivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ingestione-e-aggregazione-dei-dati" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingestione e aggregazione dei dati
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#come-rendere-i-dati-consultabili" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come rendere i dati consultabili
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategia-dei-microfrontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strategia dei microfrontend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gateway-di-persistenza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gateway di persistenza
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-ed-elaborazioni-avanzate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI ed elaborazioni avanzate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#principi-progettuali" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principi progettuali
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
   
 
-    
-  </span>
-  
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
   
 
-      </a>
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1743,10 +1711,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#panoramica" class="md-nav__link">
+  <a href="#contesto-e-contributo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Panoramica
+        Contesto e contributo
       
     </span>
   </a>
@@ -1754,10 +1722,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#componenti-principali" class="md-nav__link">
+  <a href="#panoramica-dellarchitettura" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Componenti Principali
+        Panoramica dell’architettura
       
     </span>
   </a>
@@ -1765,10 +1733,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#decisioni-architetturali" class="md-nav__link">
+  <a href="#quali-operazioni-eseguire-vicino-ai-dispositivi" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Decisioni Architetturali
+        Quali operazioni eseguire vicino ai dispositivi
       
     </span>
   </a>
@@ -1776,10 +1744,65 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cosa-dimostra" class="md-nav__link">
+  <a href="#ingestione-e-aggregazione-dei-dati" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cosa Dimostra
+        Ingestione e aggregazione dei dati
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#come-rendere-i-dati-consultabili" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come rendere i dati consultabili
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategia-dei-microfrontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strategia dei microfrontend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gateway-di-persistenza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gateway di persistenza
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-ed-elaborazioni-avanzate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI ed elaborazioni avanzate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#principi-progettuali" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principi progettuali
       
     </span>
   </a>
@@ -1803,36 +1826,46 @@
 
 
 
-<h1 id="iot-data-aggregation-architecture-per-digital-twin">IoT Data Aggregation Architecture per Digital Twin</h1>
-<h2 id="panoramica">Panoramica</h2>
-<p>Questo caso studio descrive un’architettura edge-to-cloud per acquisire, normalizzare e aggregare dati IoT eterogenei in scenari Digital Twin.</p>
-<p>L’obiettivo è rendere osservabili e utilizzabili dati provenienti da sensori, videocamere, dispositivi e gateway, mantenendo separati acquisizione, ingestion, API, storage e visualizzazione.</p>
-<p><img alt="Architettura edge-to-cloud per IoT data aggregation e Digital Twin con sensori, gateway, ingestion, GraphQL API, microfrontend e layer di storage" src="../../../assets/images/case-studies/iot-data-aggregation-digital-twin/iot-data-aggregation-digital-twin-edge-cloud-architecture.png" /></p>
-<hr />
-<h2 id="componenti-principali">Componenti Principali</h2>
-<ul>
-<li>acquisizione edge da sensori, camere e dispositivi</li>
-<li>comunicazione BLE/Zigbee mesh e gateway</li>
-<li>layer di ingestion per dati real-time, GeoJSON e domain-specific</li>
-<li>GraphQL API</li>
-<li>layer applicativi specifici per tipologia di dato</li>
-<li>microfrontends</li>
-<li>storage gateway</li>
-<li>elaborazione assistita da AI</li>
-</ul>
-<hr />
-<h2 id="decisioni-architetturali">Decisioni Architetturali</h2>
-<p>L’architettura separa le responsabilità per evitare che dispositivi, protocolli e storage influenzino direttamente il modello applicativo.</p>
-<p>I gateway raccolgono e normalizzano il dato, il layer di ingestion gestisce validazione e routing, mentre API e microfrontend consumano dati già stabilizzati.</p>
-<hr />
-<h2 id="cosa-dimostra">Cosa Dimostra</h2>
-<ul>
-<li>integrazione edge/cloud</li>
-<li>sistemi IoT eterogenei</li>
-<li>data aggregation per Digital Twin</li>
-<li>separazione tra acquisizione, ingestion e presentazione</li>
-<li>architetture pronte per evolvere con nuove sorgenti dati</li>
-</ul>
+<h1 id="dati-iot-per-un-gemello-digitale">Dati IoT per un gemello digitale</h1>
+<p>Un gemello digitale rappresenta un sistema fisico attraverso i dati che lo descrivono. Letture di temperatura, immagini e coordinate hanno formati, frequenze di aggiornamento e cicli di vita diversi. In questo studio propongo un’architettura di riferimento per renderli consultabili insieme senza trattare tutte le sorgenti come lo stesso tipo di dato.</p>
+<h2 id="contesto-e-contributo">Contesto e contributo</h2>
+<p>Ho elaborato questa proposta nel contesto di un confronto tecnico con CNR e Sviluppo Basilicata. È un’<strong>architettura concettuale, non un rilascio in produzione né la dichiarazione di un sistema consegnato</strong>. Il mio contributo ha riguardato la progettazione dei confini fra acquisizione edge, ingestione, aggregazione, API, visualizzazione, persistenza ed elaborazioni avanzate.</p>
+<h2 id="panoramica-dellarchitettura">Panoramica dell’architettura</h2>
+<p><img alt="Architettura edge-to-cloud per IoT data aggregation e Digital Twin con sensori, gateway, ingestion, API GraphQL, microfrontend e layer di storage" src="../../../assets/images/case-studies/iot-data-aggregation-digital-twin/iot-data-aggregation-digital-twin-edge-cloud-architecture.png" /></p>
+<p>Lo schema concettuale originale (sopra) è affiancato dal diagramma semplificato delle responsabilità che segue. Il modello proposto separa l’acquisizione fisica dall’aggregazione e dai servizi applicativi; l’API fornisce un accesso governato ai diversi consumatori. L’opzione blockchain presente nello schema originale non rientra nel flusso esaminato qui; non viene dichiarata alcuna implementazione o valutazione.</p>
+<pre class="mermaid"><code>flowchart TB
+  subgraph EDGE[Acquisizione edge]
+    DEV[Dispositivi IoT, sensori, telecamere] --&gt; MESH[Comunicazione locale]
+    MESH --&gt; GW[Gateway]
+    GW --&gt; PIPE[Pipeline di aggregazione]
+  end
+  subgraph CLOUD[Servizi centrali]
+    ING[Ingestione] --&gt; APP[Framework applicativo]
+    APP --&gt; LAYERS[Livelli specifici per dato]
+    APP --&gt; API[API GraphQL]
+    APP --&gt; SG[Gateway di persistenza]
+    SG --&gt; DBQ[Coda dati strutturati] --&gt; DB[(Database)]
+    SG --&gt; OBJQ[Coda oggetti] --&gt; STORE[(Object storage)]
+  end
+  PIPE --&gt; ING
+  API &lt;--&gt; MF[Microfrontend]
+  API &lt;--&gt; AI[Agente AI]</code></pre>
+<h2 id="quali-operazioni-eseguire-vicino-ai-dispositivi">Quali operazioni eseguire vicino ai dispositivi</h2>
+<p>I gateway raccolgono le letture dei sensori tramite protocolli come BLE o Zigbee, ove appropriato, e possono tradurre i formati specifici delle sorgenti prima dell’invio. Il tipo e il volume dei dati delle telecamere possono richiedere scelte di connettività e aggregazione differenti.</p>
+<p>Il compromesso architetturale riguarda manutenzione e larghezza di banda. Elaborare più dati ai margini della rete può ridurre il carico centrale, ma aumenta il numero di componenti da aggiornare e monitorare sul campo. La scelta dovrebbe considerare i vincoli dei dispositivi, la tolleranza alle interruzioni e le elaborazioni necessarie vicino alla sorgente.</p>
+<h2 id="ingestione-e-aggregazione-dei-dati">Ingestione e aggregazione dei dati</h2>
+<p>I servizi centrali verificano i messaggi e li indirizzano a livelli di elaborazione adatti al tipo di dato, per esempio letture in tempo reale, GeoJSON o contenuti multimediali. Un framework applicativo comune può coordinare strategie distinte di validazione, elaborazione e visualizzazione, senza imporre a tutte le sorgenti lo stesso formato di memorizzazione o ciclo di vita.</p>
+<h2 id="come-rendere-i-dati-consultabili">Come rendere i dati consultabili</h2>
+<p>Un’API GraphQL è proposta come confine di consultazione. Una dashboard può richiedere lo stato corrente, una mappa una proiezione geospaziale e un servizio di analisi aggregazioni storiche. Il framework applicativo coordina questi accessi e separa i consumatori dall’implementazione di ingestione e persistenza. Autorizzazioni e costo delle interrogazioni richiedono comunque controlli espliciti.</p>
+<h2 id="strategia-dei-microfrontend">Strategia dei microfrontend</h2>
+<p>Interfacce specifiche per tipo di dato sono un’opzione per modelli di interazione diversi: un pannello in tempo reale, una mappa GeoJSON e una vista multimediale o specifica del dominio. L’evoluzione indipendente può ridurre l’accoppiamento, al costo di mantenere contratti API condivisi, navigazione coerente e coordinamento dei componenti comuni dell’interfaccia.</p>
+<h2 id="gateway-di-persistenza">Gateway di persistenza</h2>
+<p>Il gateway di persistenza separa la logica applicativa dalle scelte di memorizzazione. Nel modello, code orientate al database indirizzano i record strutturati verso un database; code orientate agli oggetti indirizzano file, immagini o payload di grandi dimensioni verso un object storage. La separazione richiede la gestione esplicita dei limiti delle code, del recupero dagli errori e dell’eventuale relazione di coerenza fra un record e il corrispondente oggetto.</p>
+<h2 id="ai-ed-elaborazioni-avanzate">AI ed elaborazioni avanzate</h2>
+<p>L’agente AI compare come ulteriore consumatore dell’API applicativa, non come sostituto del framework né come mezzo per aggirarne le regole di accesso. Il modello descrive una possibile modalità di accesso per elaborazioni contestualizzate. Non dichiara che un’integrazione AI sia stata implementata o valutata.</p>
+<h2 id="principi-progettuali">Principi progettuali</h2>
+<p>La proposta rende espliciti i confini: elaborazione edge e centrale, trattamento specifico dei dati e API comune, logica applicativa e persistenza, visualizzazione e protocolli dei dispositivi. Questi confini richiederebbero test di prestazioni, resilienza e controllo degli accessi prima di un’eventuale adozione in produzione.</p>
+<p><a href="../unified-backend/">Un’applicazione concreta dell’integrazione in Delis</a> · <a href="../cloud-portable-fleet-platform/">Piattaforma cloud-portable per Studio Lambda</a> · <a href="../">Tutti i casi studio</a></p>
 
 
 
@@ -1871,7 +1904,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Piede" >
         
           
-          <a href="../unified-backend/operations/" class="md-footer__link md-footer__link--prev" aria-label="Precedente: Operations e Developer Experience">
+          <a href="../humax-guardian/" class="md-footer__link md-footer__link--prev" aria-label="Precedente: Panoramica">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1881,20 +1914,20 @@
                 Precedente
               </span>
               <div class="md-ellipsis">
-                Operations e Developer Experience
+                Panoramica
               </div>
             </div>
           </a>
         
         
           
-          <a href="../fleet-tracking/" class="md-footer__link md-footer__link--next" aria-label="Successivo: Panoramica">
+          <a href="../../cv/" class="md-footer__link md-footer__link--next" aria-label="Successivo: CV">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Successivo
               </span>
               <div class="md-ellipsis">
-                Panoramica
+                CV
               </div>
             </div>
             <div class="md-footer__button md-icon">

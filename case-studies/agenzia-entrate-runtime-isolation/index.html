@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Professional intervention by Luca Atella on Java runtime isolation and compatibility for Agenzia delle Entrate desktop applications in an accounting firm.">
+        <meta name="description" content="How I resolved Java version conflicts and applied the same approach to migrate tax software at a second accounting firm.">
       
       
         <meta name="author" content="Luca Atella">
@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://profile.atellaluca.com/case-studies/agenzia-entrate-runtime-isolation/">
       
       
-        <link rel="prev" href="../humax-guardian/">
+        <link rel="prev" href="../importspy/architecture/">
       
       
-        <link rel="next" href="../../profile/">
+        <link rel="next" href="../fleet-tracking/">
       
       
         
@@ -33,7 +33,7 @@
     
     
   
-  <title>Runtime Compatibility for Italian Tax Applications | Case Study · Luca Atella</title>
+  <title>Migrating tax applications | Two accounting firms · Luca Atella</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
@@ -83,8 +83,8 @@
   
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Luca Atella">
-  <meta property="og:title" content="Runtime Compatibility for Italian Tax Applications | Case Study">
-  <meta property="og:description" content="Professional intervention by Luca Atella on Java runtime isolation and compatibility for Agenzia delle Entrate desktop applications in an accounting firm.">
+  <meta property="og:title" content="Migrating tax applications | Two accounting firms">
+  <meta property="og:description" content="How I resolved Java version conflicts and applied the same approach to migrate tax software at a second accounting firm.">
   <meta property="og:url" content="https://profile.atellaluca.com/case-studies/agenzia-entrate-runtime-isolation/">
   <meta property="og:image" content="https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png">
   
@@ -93,8 +93,8 @@
     <meta name="twitter:image:alt" content="Case study on runtime isolation and legacy application compatibility">
   
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Runtime Compatibility for Italian Tax Applications | Case Study">
-  <meta name="twitter:description" content="Professional intervention by Luca Atella on Java runtime isolation and compatibility for Agenzia delle Entrate desktop applications in an accounting firm.">
+  <meta name="twitter:title" content="Migrating tax applications | Two accounting firms">
+  <meta name="twitter:description" content="How I resolved Java version conflicts and applied the same approach to migrate tax software at a second accounting firm.">
   <meta name="twitter:image" content="https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png">
   
   
@@ -104,8 +104,8 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "en",
-    "name": "Runtime Compatibility for Italian Tax Applications | Case Study",
-    "description": "Professional intervention by Luca Atella on Java runtime isolation and compatibility for Agenzia delle Entrate desktop applications in an accounting firm.",
+    "name": "Migrating tax applications | Two accounting firms",
+    "description": "How I resolved Java version conflicts and applied the same approach to migrate tax software at a second accounting firm.",
     "url": "https://profile.atellaluca.com/case-studies/agenzia-entrate-runtime-isolation/",
     "image": "https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png",
     
@@ -124,7 +124,7 @@
         "https://github.com/atellaluca",
         "https://www.linkedin.com/in/luca-atella/"
       ],
-      "jobTitle": "Software Architect and Backend Platform Engineer",
+      "jobTitle": "Software Architect",
       "knowsAbout": [
         "Backend architecture",
         "Platform engineering",
@@ -132,11 +132,10 @@
         "Cloud-portable backend systems",
         "FastAPI",
         "DynamoDB",
-        "Runtime contract validation",
+        "Python admission control",
         "Modular Python systems",
         "IoT backend architecture",
-        "Digital Twin architecture",
-        "Geospatial data pipelines"
+        "Digital Twin architecture"
       ]
     }
   }
@@ -161,7 +160,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#runtime-compatibility-and-isolation-for-agenzia-delle-entrate-applications" class="md-skip">
+        <a href="#moving-a-workstation-while-retaining-access-to-tax-applications" class="md-skip">
           Skip to content
         </a>
       
@@ -194,7 +193,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Runtime Compatibility for Italian Tax Applications | Case Study
+              Migrating tax applications | Two accounting firms
             
           </span>
         </div>
@@ -326,13 +325,32 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../profile/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Expertise
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../about/" class="md-tabs__link">
         
   
   
     
   
-  About
+  Experience
 
       </a>
     </li>
@@ -396,25 +414,6 @@
         </a>
       </li>
     
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../profile/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Profile
-
-      </a>
-    </li>
   
 
       
@@ -522,6 +521,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expertise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../about/" class="md-nav__link">
         
   
@@ -529,7 +555,7 @@
   <span class="md-ellipsis">
     
   
-    About
+    Experience
   
 
     
@@ -619,10 +645,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -640,8 +666,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -697,17 +723,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Cloud-Portable Fleet Management Platform
+    Studio Lambda · Fleet management
   
 
     
@@ -718,12 +744,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Cloud-Portable Fleet Management Platform
+    Studio Lambda · Fleet management
   
 
           </label>
@@ -783,17 +809,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    ImportSpy
+    Unified Backend Platform
   
 
     
@@ -804,212 +830,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    ImportSpy
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../importspy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../importspy/architecture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architecture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    B3DO
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    B3DO
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../b3do/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Unified Backend for Heterogeneous Data Sources (SAFE)
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Unified Backend for Heterogeneous Data Sources (SAFE)
+    Unified Backend Platform
   
 
           </label>
@@ -1181,17 +1007,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    IoT Data Aggregation Architecture for Digital Twin Systems
+    ImportSpy
   
 
     
@@ -1202,12 +1028,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    IoT Data Aggregation Architecture for Digital Twin Systems
+    ImportSpy
   
 
           </label>
@@ -1220,7 +1046,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../iot-data-aggregation-digital-twin/" class="md-nav__link">
+      <a href="../importspy/" class="md-nav__link">
         
   
   
@@ -1236,6 +1062,202 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../importspy/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tax software migration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tax software migration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-first-firm-and-the-java-version-conflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The first firm and the Java version conflict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifying-that-the-applications-could-run-side-by-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verifying that the applications could run side by side
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving to a new workstation at the second firm
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -1267,17 +1289,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
         
           
-          <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    End-to-End Real-Time Fleet Telemetry Backend (SAFE)
+    Real-Time Fleet Telemetry
   
 
     
@@ -1288,12 +1310,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    End-to-End Real-Time Fleet Telemetry Backend (SAFE)
+    Real-Time Fleet Telemetry
   
 
           </label>
@@ -1381,10 +1403,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
         
           
-          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
             
   
   
@@ -1402,8 +1424,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1453,8 +1475,6 @@
                 
   
   
-    
-  
   
   
     
@@ -1465,21 +1485,21 @@
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
         
           
-          <label class="md-nav__link" for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Runtime Compatibility and Isolation for Agenzia delle Entrate Applications
+    IoT Data Aggregation Architecture for Digital Twin Systems
   
 
     
@@ -1490,12 +1510,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Runtime Compatibility and Isolation for Agenzia delle Entrate Applications
+    IoT Data Aggregation Architecture for Digital Twin Systems
   
 
           </label>
@@ -1505,184 +1525,17 @@
                 
   
   
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#summary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Summary
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#operational-context" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Operational Context
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#problem" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Problem
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#my-intervention" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        My Intervention
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#skills-demonstrated" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Skills Demonstrated
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#scope" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scope
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#method-connection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method Connection
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
   
   
     <li class="md-nav__item">
-      <a href="../../profile/" class="md-nav__link">
+      <a href="../iot-data-aggregation-digital-twin/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Profile
+    Overview
   
 
     
@@ -1691,6 +1544,22 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1776,10 +1645,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#summary" class="md-nav__link">
+  <a href="#the-first-firm-and-the-java-version-conflict" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Summary
+        The first firm and the Java version conflict
       
     </span>
   </a>
@@ -1787,10 +1656,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#operational-context" class="md-nav__link">
+  <a href="#verifying-that-the-applications-could-run-side-by-side" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Operational Context
+        Verifying that the applications could run side by side
       
     </span>
   </a>
@@ -1798,54 +1667,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#problem" class="md-nav__link">
+  <a href="#reuse" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Problem
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#my-intervention" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        My Intervention
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#skills-demonstrated" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Skills Demonstrated
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#scope" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scope
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#method-connection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method Connection
+        Moving to a new workstation at the second firm
       
     </span>
   </a>
@@ -1869,72 +1694,20 @@
 
 
 
-<h1 id="runtime-compatibility-and-isolation-for-agenzia-delle-entrate-applications">Runtime Compatibility and Isolation for Agenzia delle Entrate Applications</h1>
-<ul>
-<li><strong>Type:</strong> professional intervention on a legacy operational environment</li>
-<li><strong>Context:</strong> accounting firm, tax filing tools and compliance-related workflows</li>
-<li><strong>Role:</strong> technical diagnosis, runtime isolation, coexistence verification</li>
-<li><strong>Technologies:</strong> Windows · Java runtime · JNLP · LaunchAnywhere · Desktop Telematico / Entratel</li>
-</ul>
-<hr />
-<h2 id="summary">Summary</h2>
-<ul>
-<li><strong>Context:</strong> an accounting firm needed to keep Agenzia delle Entrate applications from different years usable in the same Windows environment.</li>
-<li><strong>My role:</strong> I diagnosed the incompatibilities, isolated Java runtimes per application, and verified coexistence across the tools.</li>
-<li><strong>Problem:</strong> one global Java configuration could not satisfy every application; fixing one program could break another.</li>
-<li><strong>Intervention:</strong> I separated runtimes, startup modes, and the specific requirements of Desktop Telematico / Entratel, including TLS and truststore needs.</li>
-<li><strong>Observed result:</strong> newer and historical applications could coexist in the same working environment without depending on a single global Java setup.</li>
-</ul>
-<hr />
-<h2 id="operational-context">Operational Context</h2>
-<p>The environment was Windows and included applications from different years and families, including:</p>
-<ul>
-<li>IRAP 2019-2021;</li>
-<li>ISA;</li>
-<li>Desktop Telematico / Entratel;</li>
-<li>other applications with different Java dependencies.</li>
-</ul>
-<p>The need was not to build a new product, but to preserve operational continuity for tools already used by the firm.</p>
-<hr />
-<h2 id="problem">Problem</h2>
-<p>The applications did not share the same runtime requirements. A global Java configuration could make one program work while breaking another.</p>
-<p>The problem involved:</p>
-<ul>
-<li>different Java versions;</li>
-<li>different launch modes;</li>
-<li>applications started through JNLP;</li>
-<li>applications packaged with LaunchAnywhere;</li>
-<li>specific communication, TLS and truststore requirements for Desktop Telematico / Entratel.</li>
-</ul>
-<hr />
-<h2 id="my-intervention">My Intervention</h2>
-<p>I worked on diagnosis, isolation, and verification:</p>
-<ul>
-<li>isolated Java runtimes per application;</li>
-<li>handled JNLP and LaunchAnywhere startup differences;</li>
-<li>treated Desktop Telematico / Entratel requirements separately;</li>
-<li>removed the dependency on a single global Java configuration;</li>
-<li>ran cross-checks to verify application functionality and coexistence.</li>
-</ul>
-<hr />
-<h2 id="skills-demonstrated">Skills Demonstrated</h2>
-<p>This intervention shows a method that also applies to larger software systems:</p>
-<ul>
-<li>diagnosing incompatibilities in legacy environments;</li>
-<li>managing and isolating dependencies;</li>
-<li>integrating third-party software;</li>
-<li>paying attention to regressions;</li>
-<li>supporting operational continuity;</li>
-<li>choosing interventions proportionate to the client’s needs.</li>
-</ul>
-<hr />
-<h2 id="scope">Scope</h2>
-<p>The work concerns infrastructure, compatibility, and coexistence of tools used for tax filing workflows.</p>
-<p>It does not imply tax consulting, regulatory certification, auditor work, or compliance officer responsibilities. Runtime isolation is not presented as a guarantee of security, legal compliance, or official support for legacy applications.</p>
-<hr />
-<h2 id="method-connection">Method Connection</h2>
-<p>This case is different from backend projects, but it follows the same principle: governing the relationships between components, dependencies, and execution environments while considering the effects of changes on the whole system.</p>
-<p>The same thread appears in <a href="../importspy/">ImportSpy</a>, where static preflight and policy evaluation produce structured admission decisions before explicit Python execution, and in the <a href="../cloud-portable-fleet-platform/">Cloud-Portable Fleet Management Platform</a>, where application logic is separated from infrastructure services.</p>
+<h1 id="moving-a-workstation-while-retaining-access-to-tax-applications">Moving a workstation while retaining access to tax applications</h1>
+<p>I completed a Windows workstation migration at an accounting firm. To transfer applications from the Italian Revenue Agency, I adapted a procedure I had developed at another firm. Both firms needed to continue working with records from previous tax years.</p>
+<h2 id="the-first-firm-and-the-java-version-conflict">The first firm and the Java version conflict</h2>
+<p>One workstation ran IRAP applications for 2019–2021, ISA, Desktop Telematico and Entratel. Some required different versions of Java, the software environment they run in. Changing the system default to launch one application could prevent another from working.</p>
+<p>I traced how each program started and which Java version it used. The acceptance criterion was that staff could switch between applications without reconfiguring the workstation each time.</p>
+<h2 id="verifying-that-the-applications-could-run-side-by-side">Verifying that the applications could run side by side</h2>
+<p>I assigned each application its own Java runtime and configured JNLP launchers separately from applications packaged with LaunchAnywhere. For Desktop Telematico and Entratel I also considered TLS connection requirements and the trusted certificate store.</p>
+<p>I then cross-checked the applications. Software for different tax years could run on the same Windows system independently of a single global Java configuration.</p>
+<h2 id="reuse">Moving to a new workstation at the second firm</h2>
+<p>The second firm needed to move the working environment to a different computer. Access to the records depended on transferring the applications that could read them, along with their dependencies and launch settings.</p>
+<p>I adapted the isolation procedure to the new workstation and completed the migration, including the tax applications. My work at the first firm helped me distinguish application-specific settings from those that depended on the destination computer.</p>
+<p>This engagement covered technical compatibility. Read more about <a href="../../about/#continuity">how I approach workstation migrations</a>.</p>
+<p><strong>Replacing a workstation?</strong> Tell me which applications must remain available and when downtime would cause the most disruption. Application names are enough for a first conversation. Please leave out client data.</p>
+<p><a class="md-button md-button--primary" href="mailto:info@atellaluca.com?subject=Migrazione%20workstation">Email me</a> <a href="../../contact/">Other ways to reach me</a></p>
 
 
 
@@ -1973,7 +1746,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../humax-guardian/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../importspy/architecture/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Architecture">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1983,20 +1756,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Architecture
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../profile/" class="md-footer__link md-footer__link--next" aria-label="Next: Profile">
+          <a href="../fleet-tracking/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Profile
+                Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

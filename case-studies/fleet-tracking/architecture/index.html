@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Architecture deep dive for a real-time fleet telemetry backend with GPS tracking, CAN bus normalization, event-driven processing, APIs and secure communication.">
+        <meta name="description" content="Reference architecture for GPS and CAN bus telemetry: ingestion, normalization, event distribution, access control and failure diagnosis.">
       
       
         <meta name="author" content="Luca Atella">
@@ -84,7 +84,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Luca Atella">
   <meta property="og:title" content="Fleet Telemetry Architecture | Real-Time GPS and CAN Bus Backend">
-  <meta property="og:description" content="Architecture deep dive for a real-time fleet telemetry backend with GPS tracking, CAN bus normalization, event-driven processing, APIs and secure communication.">
+  <meta property="og:description" content="Reference architecture for GPS and CAN bus telemetry: ingestion, normalization, event distribution, access control and failure diagnosis.">
   <meta property="og:url" content="https://profile.atellaluca.com/case-studies/fleet-tracking/architecture/">
   <meta property="og:image" content="https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png">
   
@@ -94,7 +94,7 @@
   
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Fleet Telemetry Architecture | Real-Time GPS and CAN Bus Backend">
-  <meta name="twitter:description" content="Architecture deep dive for a real-time fleet telemetry backend with GPS tracking, CAN bus normalization, event-driven processing, APIs and secure communication.">
+  <meta name="twitter:description" content="Reference architecture for GPS and CAN bus telemetry: ingestion, normalization, event distribution, access control and failure diagnosis.">
   <meta name="twitter:image" content="https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png">
   
   
@@ -105,7 +105,7 @@
     "@type": "TechArticle",
     "inLanguage": "en",
     "name": "Fleet Telemetry Architecture | Real-Time GPS and CAN Bus Backend",
-    "description": "Architecture deep dive for a real-time fleet telemetry backend with GPS tracking, CAN bus normalization, event-driven processing, APIs and secure communication.",
+    "description": "Reference architecture for GPS and CAN bus telemetry: ingestion, normalization, event distribution, access control and failure diagnosis.",
     "url": "https://profile.atellaluca.com/case-studies/fleet-tracking/architecture/",
     "image": "https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png",
     
@@ -124,7 +124,7 @@
         "https://github.com/atellaluca",
         "https://www.linkedin.com/in/luca-atella/"
       ],
-      "jobTitle": "Software Architect and Backend Platform Engineer",
+      "jobTitle": "Software Architect",
       "knowsAbout": [
         "Backend architecture",
         "Platform engineering",
@@ -132,11 +132,10 @@
         "Cloud-portable backend systems",
         "FastAPI",
         "DynamoDB",
-        "Runtime contract validation",
+        "Python admission control",
         "Modular Python systems",
         "IoT backend architecture",
-        "Digital Twin architecture",
-        "Geospatial data pipelines"
+        "Digital Twin architecture"
       ]
     }
   }
@@ -161,7 +160,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#architecture" class="md-skip">
+        <a href="#telemetry-backend-architecture" class="md-skip">
           Skip to content
         </a>
       
@@ -326,13 +325,32 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../../profile/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Expertise
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../../about/" class="md-tabs__link">
         
   
   
     
   
-  About
+  Experience
 
       </a>
     </li>
@@ -396,25 +414,6 @@
         </a>
       </li>
     
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../../profile/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Profile
-
-      </a>
-    </li>
   
 
       
@@ -522,6 +521,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expertise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../about/" class="md-nav__link">
         
   
@@ -529,7 +555,7 @@
   <span class="md-ellipsis">
     
   
-    About
+    Experience
   
 
     
@@ -619,10 +645,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -640,8 +666,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -697,17 +723,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Cloud-Portable Fleet Management Platform
+    Studio Lambda · Fleet management
   
 
     
@@ -718,12 +744,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Cloud-Portable Fleet Management Platform
+    Studio Lambda · Fleet management
   
 
           </label>
@@ -783,17 +809,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    ImportSpy
+    Unified Backend Platform
   
 
     
@@ -804,212 +830,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    ImportSpy
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../importspy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../importspy/architecture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architecture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    B3DO
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    B3DO
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../b3do/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Unified Backend for Heterogeneous Data Sources (SAFE)
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Unified Backend for Heterogeneous Data Sources (SAFE)
+    Unified Backend Platform
   
 
           </label>
@@ -1181,17 +1007,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    IoT Data Aggregation Architecture for Digital Twin Systems
+    ImportSpy
   
 
     
@@ -1202,12 +1028,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    IoT Data Aggregation Architecture for Digital Twin Systems
+    ImportSpy
   
 
           </label>
@@ -1220,7 +1046,121 @@
   
   
     <li class="md-nav__item">
-      <a href="../../iot-data-aggregation-digital-twin/" class="md-nav__link">
+      <a href="../../importspy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../importspy/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tax software migration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tax software migration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agenzia-entrate-runtime-isolation/" class="md-nav__link">
         
   
   
@@ -1269,17 +1209,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    End-to-End Real-Time Fleet Telemetry Backend (SAFE)
+    Real-Time Fleet Telemetry
   
 
     
@@ -1290,12 +1230,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    End-to-End Real-Time Fleet Telemetry Backend (SAFE)
+    Real-Time Fleet Telemetry
   
 
           </label>
@@ -1396,43 +1336,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#end-to-end-real-time-fleet-telemetry-backend-safe" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        End-to-End Real-Time Fleet Telemetry Backend (SAFE)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#high-level-architecture" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        High-Level Architecture
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#ingestion-gateway-and-persistent-connections" class="md-nav__link">
     <span class="md-ellipsis">
       
         Ingestion Gateway and Persistent Connections
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#protocol-adaptation-and-parsing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Protocol Adaptation and Parsing
       
     </span>
   </a>
@@ -1451,10 +1358,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#runtime-validation-and-governance" class="md-nav__link">
+  <a href="#persistence-and-query-interfaces" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Runtime Validation and Governance
+        Persistence and query interfaces
       
     </span>
   </a>
@@ -1462,10 +1369,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#event-bus-and-fan-out" class="md-nav__link">
+  <a href="#from-a-reading-to-the-current-state" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Event Bus and Fan-Out
+        From a reading to the current state
       
     </span>
   </a>
@@ -1473,32 +1380,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#processing-pipelines" class="md-nav__link">
+  <a href="#high-level-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Processing Pipelines
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#service-layer-query-and-streaming-interfaces" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Service Layer: Query and Streaming Interfaces
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#security-and-trust-boundaries" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Security and Trust Boundaries
+        High-Level Architecture
       
     </span>
   </a>
@@ -1528,10 +1413,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#safe-disclosure" class="md-nav__link">
+  <a href="#security-and-trust-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SAFE Disclosure
+        Security and Trust Boundaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#technical-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technical scope
       
     </span>
   </a>
@@ -1573,10 +1469,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
         
           
-          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
             
   
   
@@ -1594,8 +1490,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1659,17 +1555,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
         
           
-          <label class="md-nav__link" for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Runtime Compatibility and Isolation for Agenzia delle Entrate Applications
+    IoT Data Aggregation Architecture for Digital Twin Systems
   
 
     
@@ -1680,12 +1576,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Runtime Compatibility and Isolation for Agenzia delle Entrate Applications
+    IoT Data Aggregation Architecture for Digital Twin Systems
   
 
           </label>
@@ -1698,7 +1594,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agenzia-entrate-runtime-isolation/" class="md-nav__link">
+      <a href="../../iot-data-aggregation-digital-twin/" class="md-nav__link">
         
   
   
@@ -1730,33 +1626,6 @@
           </ul>
         </nav>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../profile/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Profile
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1842,43 +1711,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#end-to-end-real-time-fleet-telemetry-backend-safe" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        End-to-End Real-Time Fleet Telemetry Backend (SAFE)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#high-level-architecture" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        High-Level Architecture
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#ingestion-gateway-and-persistent-connections" class="md-nav__link">
     <span class="md-ellipsis">
       
         Ingestion Gateway and Persistent Connections
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#protocol-adaptation-and-parsing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Protocol Adaptation and Parsing
       
     </span>
   </a>
@@ -1897,10 +1733,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#runtime-validation-and-governance" class="md-nav__link">
+  <a href="#persistence-and-query-interfaces" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Runtime Validation and Governance
+        Persistence and query interfaces
       
     </span>
   </a>
@@ -1908,10 +1744,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#event-bus-and-fan-out" class="md-nav__link">
+  <a href="#from-a-reading-to-the-current-state" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Event Bus and Fan-Out
+        From a reading to the current state
       
     </span>
   </a>
@@ -1919,32 +1755,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#processing-pipelines" class="md-nav__link">
+  <a href="#high-level-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Processing Pipelines
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#service-layer-query-and-streaming-interfaces" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Service Layer: Query and Streaming Interfaces
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#security-and-trust-boundaries" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Security and Trust Boundaries
+        High-Level Architecture
       
     </span>
   </a>
@@ -1974,10 +1788,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#safe-disclosure" class="md-nav__link">
+  <a href="#security-and-trust-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SAFE Disclosure
+        Security and Trust Boundaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#technical-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technical scope
       
     </span>
   </a>
@@ -2001,204 +1826,79 @@
 
 
 
-<h1 id="architecture">Architecture</h1>
-<h2 id="end-to-end-real-time-fleet-telemetry-backend-safe">End-to-End Real-Time Fleet Telemetry Backend (SAFE)</h2>
-<p>This system is a <strong>real-time telemetry backend</strong> designed to ingest, normalize, validate,
-and expose fleet data from heterogeneous tracking devices.</p>
-<p>It is structured as an event-driven pipeline with explicit separation between:</p>
-<ul>
-<li>ingestion over persistent connections  </li>
-<li>protocol adaptation and parsing  </li>
-<li>normalization into a unified event model  </li>
-<li>runtime validation and governance  </li>
-<li>pub/sub routing for fan-out  </li>
-<li>query and streaming interfaces for clients  </li>
-</ul>
-<p>The architecture is presented in a SAFE form, focusing on transferable patterns
-rather than implementation-specific details.</p>
-<hr />
-<h2 id="high-level-architecture">High-Level Architecture</h2>
-<p>At a high level, the system consists of:</p>
-<ul>
-<li><strong>Ingestion Gateway</strong> for persistent connections and protocol adapters  </li>
-<li><strong>Normalization &amp; Validation</strong> to enforce a unified telemetry contract  </li>
-<li><strong>Event Bus (Pub/Sub)</strong> to decouple producers and consumers  </li>
-<li><strong>Processing Workers</strong> for state aggregation, alerts, and analytics  </li>
-<li><strong>Service Layer</strong> providing REST APIs and real-time streams  </li>
-</ul>
-<pre class="mermaid"><code>flowchart TB
-  DEV[Tracking Devices] --&gt; NET[Mobile Networks]
-  NET --&gt; ING[Ingestion Gateway - Persistent Connections]
-
-  ING --&gt; ADAPT[Protocol Adapters - Parsing and Framing]
-  ADAPT --&gt; NORM[Normalization - Unified Telemetry Model]
-  NORM --&gt; VAL[Validation - Runtime Contracts]
-  VAL --&gt; BUS[Event Bus - PubSub]
-
-  BUS --&gt; STATE[State Aggregation - Current Fleet State]
-  BUS --&gt; ALERT[Alerting and Rules]
-  BUS --&gt; ANALYT[Analytics and Reporting]
-
-  STATE --&gt; API[Service Layer - REST APIs]
-  ANALYT --&gt; API
-  ALERT --&gt; API
-
-  API --&gt; UI[Frontends and Dashboards]
-  API --&gt; INT[External Integrations]
-  BUS --&gt; STREAM[Real-time Streams]
-  STREAM --&gt; UI
-</code></pre>
-<hr />
+<h1 id="telemetry-backend-architecture">Telemetry backend architecture</h1>
+<p>For the <a href="../">80-tracker project</a>, I separated connections, message interpretation and access to readings. Each step supports a distinct diagnostic check.</p>
+<p>The production experience described in the case study is separate from the reference architecture in this article. Event routing, stream processing and scaling strategies illustrate options for similar systems; the diagrams omit internal protocols and deployment details.</p>
+<p><span id="end-to-end-real-time-fleet-telemetry-backend"></span><span id="protocol-adaptation-and-parsing"></span></p>
 <h2 id="ingestion-gateway-and-persistent-connections">Ingestion Gateway and Persistent Connections</h2>
-<p>The ingestion gateway terminates persistent connections from telemetry sources.</p>
-<p>Design considerations include:</p>
-<ul>
-<li>handling intermittent connectivity  </li>
-<li>supporting high-frequency message bursts  </li>
-<li>minimizing handshake overhead  </li>
-<li>acknowledging messages and controlling flow  </li>
-<li>providing backpressure under load  </li>
-</ul>
-<p>Protocol-specific logic is isolated into adapter components
-to keep the gateway stable while supporting heterogeneous sources.</p>
-<hr />
-<h2 id="protocol-adaptation-and-parsing">Protocol Adaptation and Parsing</h2>
-<p>A dedicated adapter layer handles:</p>
-<ul>
-<li>message framing and parsing  </li>
-<li>protocol-specific field extraction  </li>
-<li>preliminary sanity checks  </li>
-<li>conversion into an internal intermediate representation  </li>
-</ul>
-<p>Adapters are intentionally isolated to prevent vendor/protocol complexity
-from leaking into the core pipeline.</p>
-<hr />
+<p>A socket connection transports messages, while the component that knows the protocol reconstructs frames and extracts GPS and CAN fields. An active connection does not establish that the reading was interpreted correctly.</p>
+<p>For a reference gateway, intermittent mobile networks, message bursts, acknowledgements and bounded queues are important constraints. Flow control and recovery after disconnection need to be designed and tested; persistent connections alone do not guarantee low latency.</p>
+<p><span id="runtime-validation-and-governance"></span></p>
 <h2 id="unified-telemetry-model-and-normalization">Unified Telemetry Model and Normalization</h2>
-<p>All telemetry is normalized into a unified model that standardizes:</p>
-<ul>
-<li>identifiers (fleet, vehicle, device)  </li>
-<li>timestamps and ordering semantics  </li>
-<li>units of measure and naming conventions  </li>
-<li>event types and payload structure  </li>
-<li>schema versioning  </li>
-</ul>
-<p>Normalization occurs early so that downstream consumers operate on stable semantics
-and remain insulated from upstream changes.</p>
-<hr />
-<h2 id="runtime-validation-and-governance">Runtime Validation and Governance</h2>
-<p>Before events enter the core event bus,
-they are validated against explicit runtime contracts.</p>
-<p>Validation rules enforce:</p>
-<ul>
-<li>required structural fields  </li>
-<li>type correctness  </li>
-<li>acceptable ranges and invariants  </li>
-<li>timestamp consistency  </li>
-<li>schema version compatibility  </li>
-</ul>
-<p>Invalid events are rejected early and translated into structured diagnostics.</p>
-<p>This prevents:</p>
-<ul>
-<li>silent data corruption  </li>
-<li>propagation of invalid state  </li>
-<li>downstream inconsistency across consumers  </li>
-</ul>
-<hr />
-<h2 id="event-bus-and-fan-out">Event Bus and Fan-Out</h2>
-<p>Validated events are published to an internal pub/sub bus.</p>
-<p>This provides:</p>
-<ul>
-<li>decoupling between ingestion and consumers  </li>
-<li>scalable fan-out to multiple services  </li>
-<li>asynchronous processing of heavy workloads  </li>
-<li>the ability to add new consumers without touching ingestion logic  </li>
-</ul>
-<p>The event bus becomes the stable backbone of the system.</p>
-<hr />
-<h2 id="processing-pipelines">Processing Pipelines</h2>
-<p>Consumers of telemetry typically include:</p>
-<ul>
-<li>
-<p><strong>State aggregation</strong><br />
-  Maintain a current view of fleet state (location, last telemetry, status flags).</p>
-</li>
-<li>
-<p><strong>Alerting and rule evaluation</strong><br />
-  Trigger notifications based on event patterns and thresholds.</p>
-</li>
-<li>
-<p><strong>Historical analytics and reporting</strong><br />
-  Support time-window queries, trend analysis, and summaries.</p>
-</li>
-</ul>
-<p>These pipelines remain independent and can be scaled separately.</p>
-<hr />
-<h2 id="service-layer-query-and-streaming-interfaces">Service Layer: Query and Streaming Interfaces</h2>
-<p>The service layer exposes telemetry through two complementary surfaces:</p>
-<ul>
-<li>
-<p><strong>REST APIs</strong><br />
-  For historical queries, fleet state inspection, and integration workflows.</p>
-</li>
-<li>
-<p><strong>Real-time streams</strong><br />
-  For live dashboards and reactive clients.</p>
-</li>
-</ul>
-<p>This combination supports diverse client needs
-while keeping ingestion complexity hidden from consumers.</p>
-<hr />
-<h2 id="security-and-trust-boundaries">Security and Trust Boundaries</h2>
-<p>The platform defines explicit trust boundaries:</p>
-<ul>
-<li>authentication for ingestion clients  </li>
-<li>scoped authorization for fleet resources  </li>
-<li>isolation between tenant contexts  </li>
-<li>controlled exposure of streaming interfaces  </li>
-</ul>
-<p>Security is treated as part of architecture,
-not as a peripheral concern.</p>
-<hr />
+<p>To compare readings from different sources, the normalized record can contain a stable source identifier, observation time, reception time, measurement units, event type and schema version. For example, before comparing speed readings I check the unit and the time they refer to.</p>
+<p>Runtime validation can check required fields, types, permissible ranges and schema versions. A structurally valid but semantically incorrect reading still requires comparison with known input. Invalid events should be reported with diagnostics without being promoted to valid current state.</p>
+<p><span id="service-layer-query-and-streaming-interfaces"></span></p>
+<h2 id="persistence-and-query-interfaces">Persistence and query interfaces</h2>
+<p>In the original project the normalized data was stored and exposed through REST APIs. When a client shows an earlier position, I compare the stored record with the API response: this identifies the step requiring investigation.</p>
+<p>The reference model also allows real-time streams or subscriptions for live dashboards. These interfaces must share the same interpretation of the underlying state with REST.</p>
+<h2 id="from-a-reading-to-the-current-state">From a reading to the current state</h2>
+<p>This reference model distinguishes observation time from arrival time. It illustrates an option for systems similar to the Vemar backend using synthetic values.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Observed</th>
+<th>Received</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>10:02</td>
+<td>10:03</td>
+<td>Update current state</td>
+</tr>
+<tr>
+<td>B</td>
+<td>10:01</td>
+<td>10:04</td>
+<td>Keep history without moving current state backwards</td>
+</tr>
+<tr>
+<td>A repeated</td>
+<td>10:02</td>
+<td>10:05</td>
+<td>Avoid a second update</td>
+</tr>
+</tbody>
+</table>
+<p>Ordering by arrival would incorrectly favour B. Comparing observations requires reliable timestamps for the same source. Detecting retransmissions also requires stable event identity because distinct messages may share a timestamp.</p>
+<p><span id="event-bus-and-fan-out"></span><span id="processing-pipelines"></span></p>
+<h2 id="high-level-architecture">High-Level Architecture</h2>
+<pre class="mermaid"><code>flowchart TB
+  A[Device connections] --&gt; B[Protocol adapters]
+  B --&gt; C[Normalization and validation]
+  C --&gt; D[Event bus]
+  D --&gt; E[Current state]
+  D --&gt; F[History and analytics]
+  D --&gt; G[Notifications]
+  E --&gt; H[Query API]
+  F --&gt; H
+  D --&gt; I[Live streams]</code></pre>
+<p>A gateway assembles messages from received socket data. An adapter interprets protocol fields; normalization assigns source, unit and time information. Separation distinguishes incomplete transmission from a formally valid but inconsistent reading.</p>
+<p>A pub/sub bus can route validated events to independent consumers for current state, notifications and historical analysis, while streams can support live dashboards. The cost is explicit handling of delays, duplicates, retries and recovery after interruptions. Each consumer needs a defined delivery and ordering policy.</p>
 <h2 id="resilience-and-failure-modes">Resilience and Failure Modes</h2>
-<p>The system is designed for unreliable networks and partial failures.</p>
-<p>Key resilience strategies include:</p>
-<ul>
-<li>idempotent event handling where possible  </li>
-<li>bounded retries and circuit-breaking strategies  </li>
-<li>backpressure under load  </li>
-<li>graceful degradation for unstable sources  </li>
-<li>isolation of faulty adapters  </li>
-<li>structured diagnostics and observability hooks  </li>
-</ul>
-<p>The objective is predictable behavior under stress.</p>
-<hr />
+<p>With an intermittent source, the number of open connections says little about data freshness. I would compare the age of the last valid observation with the delay between reception and the update of current state. The first directs attention to the source, the second to processing capacity.</p>
+<p>Bounded retries, idempotent handlers, backpressure and structured diagnostics are reference options for predictable degradation. Their effectiveness depends on the failure path, queue limits and measured processing behaviour.</p>
 <h2 id="scalability-strategy">Scalability Strategy</h2>
-<p>Scalability is achieved through:</p>
-<ul>
-<li>stateless ingestion adapters (where feasible)  </li>
-<li>horizontal scaling of ingestion gateways  </li>
-<li>independent scaling of processing consumers  </li>
-<li>partitioning by fleet, vehicle, or device identifiers  </li>
-<li>asynchronous fan-out via pub/sub  </li>
-</ul>
-<p>This allows growth in telemetry volume
-without forcing tight coupling or monolithic scaling.</p>
-<hr />
-<h2 id="safe-disclosure">SAFE Disclosure</h2>
-<p>This case study intentionally omits:</p>
-<ul>
-<li>product identifiers and company references  </li>
-<li>tracker brands and hardware models  </li>
-<li>proprietary protocols and message formats  </li>
-<li>implementation-specific deployment details  </li>
-</ul>
-<p>The focus is exclusively on:</p>
-<ul>
-<li>architectural patterns for real-time telemetry ingestion  </li>
-<li>normalization and runtime validation  </li>
-<li>event-driven fan-out and service interfaces  </li>
-<li>transferable reliability and scalability principles  </li>
-</ul>
+<p>Independent scaling of a gateway and the consumers is one option. Partitioning events by source identifier may preserve per-device ordering, but a few busy devices can overload a single worker. A useful test is to slow one consumer and observe its queue depth and delays in the other streams.</p>
+<p>The project’s 80 trackers are a scope figure, not evidence that these scaling or resilience properties were verified under a specified workload.</p>
+<h2 id="security-and-trust-boundaries">Security and Trust Boundaries</h2>
+<p>Identifying the device transmitting a reading and authorizing the client querying it are distinct decisions. In the proposed model, service endpoints check which fleet resources the requester can access; live subscriptions need the same scope checks. Where separate tenant contexts are required, test their isolation explicitly. This is a security requirement for the proposed model, not an audit of the production project.</p>
+<h2 id="technical-scope">Technical scope</h2>
+<p>The reference design omits proprietary protocols and message formats, tracker brands and models, customer identifiers and deployment-specific information.</p>
+<p><a href="../../../methodology/">My diagnostic method</a> · <a href="../">Back to the telemetry case study</a></p>
 
 
 

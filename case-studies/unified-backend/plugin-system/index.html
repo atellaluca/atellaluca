@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Plugin system deep dive for a unified backend architecture: extension points, runtime boundaries, device integrations and governed backend platform design.">
+        <meta name="description" content="Plugin contracts and lifecycle in a generalized reference model: validation, normalized interfaces, failure diagnosis and context isolation.">
       
       
         <meta name="author" content="Luca Atella">
@@ -33,7 +33,7 @@
     
     
   
-  <title>Plugin System Architecture | Governed Backend Integration Platform · Luca Atella</title>
+  <title>Unified Backend Platform | Plugin system · Luca Atella</title>
 
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
@@ -83,8 +83,8 @@
   
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Luca Atella">
-  <meta property="og:title" content="Plugin System Architecture | Governed Backend Integration Platform">
-  <meta property="og:description" content="Plugin system deep dive for a unified backend architecture: extension points, runtime boundaries, device integrations and governed backend platform design.">
+  <meta property="og:title" content="Unified Backend Platform | Plugin system">
+  <meta property="og:description" content="Plugin contracts and lifecycle in a generalized reference model: validation, normalized interfaces, failure diagnosis and context isolation.">
   <meta property="og:url" content="https://profile.atellaluca.com/case-studies/unified-backend/plugin-system/">
   <meta property="og:image" content="https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png">
   
@@ -93,8 +93,8 @@
     <meta name="twitter:image:alt" content="Plugin system architecture for governed backend integration platform">
   
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Plugin System Architecture | Governed Backend Integration Platform">
-  <meta name="twitter:description" content="Plugin system deep dive for a unified backend architecture: extension points, runtime boundaries, device integrations and governed backend platform design.">
+  <meta name="twitter:title" content="Unified Backend Platform | Plugin system">
+  <meta name="twitter:description" content="Plugin contracts and lifecycle in a generalized reference model: validation, normalized interfaces, failure diagnosis and context isolation.">
   <meta name="twitter:image" content="https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png">
   
   
@@ -104,8 +104,8 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "en",
-    "name": "Plugin System Architecture | Governed Backend Integration Platform",
-    "description": "Plugin system deep dive for a unified backend architecture: extension points, runtime boundaries, device integrations and governed backend platform design.",
+    "name": "Unified Backend Platform | Plugin system",
+    "description": "Plugin contracts and lifecycle in a generalized reference model: validation, normalized interfaces, failure diagnosis and context isolation.",
     "url": "https://profile.atellaluca.com/case-studies/unified-backend/plugin-system/",
     "image": "https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png",
     
@@ -124,7 +124,7 @@
         "https://github.com/atellaluca",
         "https://www.linkedin.com/in/luca-atella/"
       ],
-      "jobTitle": "Software Architect and Backend Platform Engineer",
+      "jobTitle": "Software Architect",
       "knowsAbout": [
         "Backend architecture",
         "Platform engineering",
@@ -132,11 +132,10 @@
         "Cloud-portable backend systems",
         "FastAPI",
         "DynamoDB",
-        "Runtime contract validation",
+        "Python admission control",
         "Modular Python systems",
         "IoT backend architecture",
-        "Digital Twin architecture",
-        "Geospatial data pipelines"
+        "Digital Twin architecture"
       ]
     }
   }
@@ -161,7 +160,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#plugin-system" class="md-skip">
+        <a href="#unified-backend-platform-plugin-system" class="md-skip">
           Skip to content
         </a>
       
@@ -194,7 +193,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Plugin System Architecture | Governed Backend Integration Platform
+              Unified Backend Platform | Plugin system
             
           </span>
         </div>
@@ -326,13 +325,32 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../../profile/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Expertise
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../../about/" class="md-tabs__link">
         
   
   
     
   
-  About
+  Experience
 
       </a>
     </li>
@@ -396,25 +414,6 @@
         </a>
       </li>
     
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../../profile/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Profile
-
-      </a>
-    </li>
   
 
       
@@ -522,6 +521,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expertise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../about/" class="md-nav__link">
         
   
@@ -529,7 +555,7 @@
   <span class="md-ellipsis">
     
   
-    About
+    Experience
   
 
     
@@ -619,10 +645,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -640,8 +666,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -697,17 +723,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Cloud-Portable Fleet Management Platform
+    Studio Lambda · Fleet management
   
 
     
@@ -718,12 +744,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Cloud-Portable Fleet Management Platform
+    Studio Lambda · Fleet management
   
 
           </label>
@@ -737,206 +763,6 @@
   
     <li class="md-nav__item">
       <a href="../../cloud-portable-fleet-platform/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ImportSpy
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    ImportSpy
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../importspy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../importspy/architecture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architecture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    B3DO
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    B3DO
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../b3do/" class="md-nav__link">
         
   
   
@@ -985,17 +811,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Unified Backend for Heterogeneous Data Sources (SAFE)
+    Unified Backend Platform
   
 
     
@@ -1006,12 +832,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Unified Backend for Heterogeneous Data Sources (SAFE)
+    Unified Backend Platform
   
 
           </label>
@@ -1140,43 +966,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unified-backend-for-heterogeneous-data-sources-safe" class="md-nav__link">
+  <a href="#the-contract-between-plugin-and-core" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unified Backend for Heterogeneous Data Sources (SAFE)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#why-the-plugin-system-matters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why the Plugin System Matters
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#design-goals" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Design Goals
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#plugin-as-a-first-class-component" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Plugin as a First-Class Component
+        The contract between plugin and core
       
     </span>
   </a>
@@ -1217,17 +1010,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#unified-interface-to-the-core" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Unified Interface to the Core
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#error-handling-and-failure-containment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1254,28 +1036,6 @@
     <span class="md-ellipsis">
       
         Scalability Characteristics
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#lessons-learned" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Lessons Learned
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#safe-disclosure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SAFE Disclosure
       
     </span>
   </a>
@@ -1373,17 +1133,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    IoT Data Aggregation Architecture for Digital Twin Systems
+    ImportSpy
   
 
     
@@ -1394,12 +1154,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    IoT Data Aggregation Architecture for Digital Twin Systems
+    ImportSpy
   
 
           </label>
@@ -1412,7 +1172,121 @@
   
   
     <li class="md-nav__item">
-      <a href="../../iot-data-aggregation-digital-twin/" class="md-nav__link">
+      <a href="../../importspy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../importspy/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tax software migration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tax software migration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agenzia-entrate-runtime-isolation/" class="md-nav__link">
         
   
   
@@ -1459,17 +1333,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
         
           
-          <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    End-to-End Real-Time Fleet Telemetry Backend (SAFE)
+    Real-Time Fleet Telemetry
   
 
     
@@ -1480,12 +1354,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    End-to-End Real-Time Fleet Telemetry Backend (SAFE)
+    Real-Time Fleet Telemetry
   
 
           </label>
@@ -1573,10 +1447,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
         
           
-          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
             
   
   
@@ -1594,8 +1468,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1659,17 +1533,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
         
           
-          <label class="md-nav__link" for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Runtime Compatibility and Isolation for Agenzia delle Entrate Applications
+    IoT Data Aggregation Architecture for Digital Twin Systems
   
 
     
@@ -1680,12 +1554,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Runtime Compatibility and Isolation for Agenzia delle Entrate Applications
+    IoT Data Aggregation Architecture for Digital Twin Systems
   
 
           </label>
@@ -1698,7 +1572,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agenzia-entrate-runtime-isolation/" class="md-nav__link">
+      <a href="../../iot-data-aggregation-digital-twin/" class="md-nav__link">
         
   
   
@@ -1730,33 +1604,6 @@
           </ul>
         </nav>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../profile/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Profile
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1842,43 +1689,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unified-backend-for-heterogeneous-data-sources-safe" class="md-nav__link">
+  <a href="#the-contract-between-plugin-and-core" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unified Backend for Heterogeneous Data Sources (SAFE)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#why-the-plugin-system-matters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why the Plugin System Matters
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#design-goals" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Design Goals
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#plugin-as-a-first-class-component" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Plugin as a First-Class Component
+        The contract between plugin and core
       
     </span>
   </a>
@@ -1919,17 +1733,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#unified-interface-to-the-core" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Unified Interface to the Core
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#error-handling-and-failure-containment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1962,28 +1765,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#lessons-learned" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Lessons Learned
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#safe-disclosure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SAFE Disclosure
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2001,242 +1782,68 @@
 
 
 
-<h1 id="plugin-system">Plugin System</h1>
-<h2 id="unified-backend-for-heterogeneous-data-sources-safe">Unified Backend for Heterogeneous Data Sources (SAFE)</h2>
-<h2 id="why-the-plugin-system-matters">Why the Plugin System Matters</h2>
-<p>The plugin system is the architectural core of the platform.</p>
-<p>It transforms the backend from a static application into a <strong>governed integration platform</strong>
-capable of evolving as new device families, protocols, and ecosystems are introduced.</p>
-<p>Rather than embedding device-specific logic directly into the core,
-all heterogeneity is isolated into plugins that follow a <strong>formal lifecycle and contract model</strong>.</p>
-<p>This design ensures that:</p>
-<ul>
-<li>new integrations are repeatable rather than bespoke  </li>
-<li>failures remain localized  </li>
-<li>platform invariants are preserved over time  </li>
-<li>integration complexity does not leak into core services  </li>
-</ul>
-<hr />
-<h2 id="design-goals">Design Goals</h2>
-<p>The plugin system was designed around the following goals:</p>
-<ul>
-<li>
-<p><strong>Isolation</strong><br />
-  Prevent device-specific logic from polluting the platform core.</p>
-</li>
-<li>
-<p><strong>Repeatability</strong><br />
-  Ensure every new integration follows the same lifecycle and rules.</p>
-</li>
-<li>
-<p><strong>Governance</strong><br />
-  Enforce explicit contracts and invariants at runtime.</p>
-</li>
-<li>
-<p><strong>Scalability</strong><br />
-  Allow the ecosystem to grow without exponential maintenance cost.</p>
-</li>
-<li>
-<p><strong>Portability</strong><br />
-  Support deployment across heterogeneous runtime targets.</p>
-</li>
-</ul>
-<hr />
-<h2 id="plugin-as-a-first-class-component">Plugin as a First-Class Component</h2>
-<p>In this platform, a plugin is not a script or a configuration file.
-It is a <strong>first-class architectural component</strong>.</p>
-<p>Each plugin:</p>
-<ul>
-<li>extends the platform core  </li>
-<li>defines its own execution context  </li>
-<li>encapsulates all device-specific behavior  </li>
-<li>exposes a normalized interface to the rest of the system  </li>
-</ul>
-<p>Conceptually, a plugin is responsible for:</p>
-<ol>
-<li>discovering devices in an external domain  </li>
-<li>mapping raw data into the unified device model  </li>
-<li>exposing actions and subscriptions  </li>
-<li>emitting events into the platform eventing layer  </li>
-</ol>
-<p>The platform core never depends on device-specific assumptions.</p>
-<hr />
+<h1 id="unified-backend-platform-plugin-system">Unified Backend Platform · Plugin system</h1>
+<p>In the <a href="../">Delis backend framework</a> I developed at Vemar, each plugin translates device data into the format applications expect. I ask two questions about an integration: can it parse the message, and does the result satisfy the backend contract? A syntactically valid message can still carry the wrong unit.</p>
+<p>The following reference model illustrates design options rather than disclosing internal implementation or deployment details.</p>
+<p><span id="why-the-plugin-system-matters"></span><span id="design-goals"></span><span id="plugin-as-a-first-class-component"></span><span id="unified-interface-to-the-core"></span></p>
+<h2 id="the-contract-between-plugin-and-core">The contract between plugin and core</h2>
+<p>A plugin is a component that understands the protocol of its source. Its interface to the core defines stable resource identifiers, interpretable properties, available operations and, where needed, event subscriptions and a declarative presentation schema.</p>
+<p>The core can use those abstractions without knowing the source protocol. The separation allows the mapping of a message to be tested independently from the client. A change to the meaning of a field still requires a contract review across plugin, API and consuming applications.</p>
 <h2 id="plugin-lifecycle">Plugin Lifecycle</h2>
-<p>Every plugin follows a formal lifecycle.</p>
-<p>This lifecycle is intentionally explicit and invariant across all integrations.</p>
-<pre class="mermaid"><code>flowchart LR
-  P[Plugin Package] --&gt; CV[Contract Validation]
-  CV --&gt;|valid| INIT[Initialize Context]
-  CV --&gt;|invalid| REJ[Reject Plugin]
-
-  INIT --&gt; DISC[Discovery Phase]
-  DISC --&gt; MAP[Mapping Phase]
-  MAP --&gt; UDM[Unified Device Model]
-  UDM --&gt; UIX[UI Schema Widget DSL]
-  UDM --&gt; API[REST API]
-  UDM --&gt; WS[WebSocket Updates]
-  UDM --&gt; EV[PubSub Events]
-
-  CV -.-&gt;|runtime contracts| GOV[Governance Rules]
-  GOV -.-&gt;|enforced across lifecycle| DISC
-  GOV -.-&gt;|enforced across lifecycle| MAP
-</code></pre>
-<p>The key phases are:</p>
-<ul>
-<li>
-<p><strong>Contract Validation</strong><br />
-  The plugin is checked against runtime contracts before it can execute.</p>
-</li>
-<li>
-<p><strong>Initialization</strong><br />
-  A dedicated execution context is created for the plugin.</p>
-</li>
-<li>
-<p><strong>Discovery</strong><br />
-  The plugin enumerates and identifies devices in its external domain.</p>
-</li>
-<li>
-<p><strong>Mapping</strong><br />
-  Raw device data is transformed into the unified internal model.</p>
-</li>
-<li>
-<p><strong>Publication</strong><br />
-  Normalized devices are exposed through REST, WebSocket, and pub/sub.</p>
-</li>
-</ul>
-<hr />
+<p>A repeatable lifecycle makes it possible to review the same classes of constraints for each new integration.</p>
+<pre class="mermaid"><code>flowchart TB
+  P[Plugin and configuration] --&gt; V[Check required contract]
+  V --&gt;|valid| I[Initialize context]
+  V --&gt;|invalid| R[Reject and report]
+  I --&gt; D[Discover devices]
+  D --&gt; M[Map properties and actions]
+  M --&gt; O[Publish normalized resources]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Question to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuration and contract</td>
+<td>Are required settings, structures and lifecycle methods present?</td>
+</tr>
+<tr>
+<td>Initialization and discovery</td>
+<td>Can the source be reached and its devices identified?</td>
+</tr>
+<tr>
+<td>Mapping</td>
+<td>Do properties, units and actions match the agreed schema?</td>
+</tr>
+<tr>
+<td>Publication</td>
+<td>Are valid resources and updates exposed to the correct consumers?</td>
+</tr>
+</tbody>
+</table>
+<p>On disconnection, distinguish a temporarily unavailable source from an incompatible configuration. Retrying without changing the configuration may help in the first case, not the second. The lifecycle is illustrative, and its checks do not imply that importing arbitrary plugin code is safe.</p>
 <h2 id="runtime-contracts-and-governance">Runtime Contracts and Governance</h2>
-<p>Plugins are governed by <strong>runtime contracts</strong> that define what a valid integration looks like.</p>
-<p>Contracts specify:</p>
-<ul>
-<li>required plugin metadata  </li>
-<li>mandatory lifecycle methods  </li>
-<li>structural rules for device models  </li>
-<li>constraints on exposed actions  </li>
-<li>invariants for UI schema generation  </li>
-</ul>
-<p>These contracts are enforced at runtime using a dedicated validation subsystem.</p>
-<p>This guarantees that:</p>
-<ul>
-<li>malformed plugins are rejected early  </li>
-<li>integration drift is detected immediately  </li>
-<li>downstream services remain protected from inconsistent inputs  </li>
-</ul>
-<p>Governance is treated as a platform concern, not as a documentation convention.</p>
-<hr />
+<p>In this model, contracts can constrain metadata, required methods, property types, action structures and <a href="../ui-schema/">declarative UI schemas</a>. A correctly typed value can still represent the wrong measurement. To identify that error, compare the result against a source message with known semantics.</p>
+<p>A related question motivated <a href="../../importspy/">ImportSpy</a>: when can the host know whether a Python module satisfies its expectations? ImportSpy addresses pre-execution admission in a separate project. The analogy does not imply that its admission pipeline was deployed in Delis.</p>
 <h2 id="execution-context-isolation">Execution Context Isolation</h2>
-<p>Each plugin executes inside its own <strong>isolated context</strong>.</p>
-<p>Context isolation covers:</p>
-<ul>
-<li>configuration and environment variables  </li>
-<li>credentials and secrets  </li>
-<li>runtime assumptions  </li>
-<li>integration state  </li>
-<li>resource usage boundaries  </li>
-</ul>
-<p>This isolation model prevents:</p>
-<ul>
-<li>accidental cross-plugin coupling  </li>
-<li>configuration leakage  </li>
-<li>dependency conflicts  </li>
-<li>unpredictable side effects during integration  </li>
-</ul>
-<p>and enables safe parallel execution of heterogeneous integrations.</p>
-<hr />
-<h2 id="unified-interface-to-the-core">Unified Interface to the Core</h2>
-<p>Plugins never expose raw vendor-specific models to the platform.</p>
-<p>Instead, every plugin must produce:</p>
-<ul>
-<li>a unified device representation  </li>
-<li>a declarative UI schema  </li>
-<li>a normalized action surface  </li>
-<li>a consistent event stream  </li>
-</ul>
-<p>The platform core interacts only with these normalized abstractions.</p>
-<p>This ensures that:</p>
-<ul>
-<li>frontends remain device-agnostic  </li>
-<li>business logic remains stable  </li>
-<li>integrations can evolve independently  </li>
-<li>the platform can scale horizontally  </li>
-</ul>
-<p>without architectural degradation.</p>
-<hr />
+<p>Separate configuration and integration state reduce accidental coupling. Dependency conflicts, credentials and process resources depend on the execution environment and require independent verification. A plugin architecture alone is not a security sandbox.</p>
 <h2 id="error-handling-and-failure-containment">Error Handling and Failure Containment</h2>
-<p>The plugin system is designed for <strong>failure containment</strong>.</p>
-<p>Key failure-handling properties include:</p>
+<p>To investigate a failure, I would send a malformed message to one integration and observe:</p>
 <ul>
-<li>early rejection of invalid plugins  </li>
-<li>structured validation errors  </li>
-<li>localized runtime failures  </li>
-<li>isolation of misbehaving integrations  </li>
-<li>deterministic failure semantics  </li>
+<li>the validation result and its diagnostics;</li>
+<li>the stored state for the affected resource;</li>
+<li>whether a different integration continues to publish the expected state.</li>
 </ul>
-<p>A faulty plugin:</p>
-<ul>
-<li>cannot crash the platform core  </li>
-<li>cannot corrupt the unified device model  </li>
-<li>cannot leak invalid state into other integrations  </li>
-</ul>
-<p>This supports long-term stability in heterogeneous environments.</p>
-<hr />
+<p>This tests a particular failure path. Stronger claims of isolation under load or under an adversarial failure require evidence from the deployed runtime.</p>
 <h2 id="plugin-testing-and-validation-workflow">Plugin Testing and Validation Workflow</h2>
-<p>Plugins are validated and tested through a <strong>repeatable workflow</strong>.</p>
-<p>This workflow includes:</p>
-<ul>
-<li>static contract checks  </li>
-<li>runtime validation in controlled environments  </li>
-<li>safe execution of device actions  </li>
-<li>lifecycle simulation without production side effects  </li>
-</ul>
-<p>The goal is to surface integration errors <strong>before deployment</strong>,
-rather than after devices are already connected.</p>
-<p>This significantly reduces onboarding risk for new device families.</p>
-<hr />
+<p>A repeatable workflow can combine contract checks, controlled runtime tests, simulated lifecycle events and tests of actions against a non-production environment. Each check should record the plugin version, configuration, input and expected output, including a previously supported message.</p>
+<p><span id="lessons-learned"></span></p>
 <h2 id="scalability-characteristics">Scalability Characteristics</h2>
-<p>The plugin system is designed to scale both technically and organizationally.</p>
-<p>Technical scalability is achieved through:</p>
-<ul>
-<li>isolated execution contexts  </li>
-<li>stateless plugin design where possible  </li>
-<li>idempotent lifecycle phases  </li>
-<li>event-driven state propagation  </li>
-<li>independent deployment of integrations  </li>
-</ul>
-<p>Organizational scalability is achieved through:</p>
-<ul>
-<li>explicit integration contracts  </li>
-<li>repeatable onboarding workflows  </li>
-<li>minimal coupling between teams  </li>
-<li>predictable failure modes  </li>
-</ul>
-<p>This makes the platform resilient to ecosystem growth.</p>
-<hr />
-<h2 id="lessons-learned">Lessons Learned</h2>
-<p>Key architectural lessons from this plugin system:</p>
-<ul>
-<li>Plugins must be governed, not just loaded.  </li>
-<li>Runtime contracts prevent long-term integration decay.  </li>
-<li>Context isolation is essential in heterogeneous platforms.  </li>
-<li>Unified models protect downstream consumers.  </li>
-<li>Declarative integration surfaces reduce frontend complexity.  </li>
-<li>Repeatability beats one-off integrations.  </li>
-</ul>
-<hr />
-<h2 id="safe-disclosure">SAFE Disclosure</h2>
-<p>This case study intentionally omits:</p>
-<ul>
-<li>product identifiers and company references  </li>
-<li>real plugin APIs, flags, and command names  </li>
-<li>proprietary protocols and implementation details  </li>
-</ul>
-<p>The focus is exclusively on:</p>
-<ul>
-<li>architectural governance  </li>
-<li>plugin lifecycle design  </li>
-<li>runtime contracts and isolation  </li>
-<li>transferable platform engineering principles  </li>
-</ul>
+<p>Independent deployment, stateless execution where feasible, idempotent operations and asynchronous delivery of state changes are reference options. They can reduce coupling, at the cost of explicit handling of retries, ordering and queue limits. The consequences must be measured in the relevant deployment.</p>
+<p><a href="../operations/">Operations and testing</a> · <a href="../">Back to the Unified Backend Platform case study</a></p>
 
 
 

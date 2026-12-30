@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Fleet Management System used by Studio Lambda to manage vehicle turnover for 50 employees, deployed on AWS and designed with database, cloud and web-server separation.">
+        <meta name="description" content="How Luca Atella separated application logic, persistence and runtime in a Python backend using FastAPI, DynamoDB, S3 and AWS Lambda.">
       
       
         <meta name="author" content="Luca Atella">
@@ -18,7 +18,7 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../importspy/">
+        <link rel="next" href="../unified-backend/">
       
       
         
@@ -33,7 +33,7 @@
     
     
   
-  <title>Cloud-Portable Fleet Management Platform | AWS FastAPI Case Study · Luca Atella</title>
+  <title>Studio Lambda | FastAPI architecture and deployment on AWS · Luca Atella</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
@@ -83,19 +83,19 @@
   
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Luca Atella">
-  <meta property="og:title" content="Cloud-Portable Fleet Management Platform | AWS FastAPI Case Study">
-  <meta property="og:description" content="Fleet Management System used by Studio Lambda to manage vehicle turnover for 50 employees, deployed on AWS and designed with database, cloud and web-server separation.">
+  <meta property="og:title" content="Studio Lambda | FastAPI architecture and deployment on AWS">
+  <meta property="og:description" content="How Luca Atella separated application logic, persistence and runtime in a Python backend using FastAPI, DynamoDB, S3 and AWS Lambda.">
   <meta property="og:url" content="https://profile.atellaluca.com/case-studies/cloud-portable-fleet-platform/">
-  <meta property="og:image" content="https://profile.atellaluca.com/assets/images/case-studies/cloud-portable-fleet-platform/cloud-portable-fleet-management-platform-aws-fastapi-architecture.png">
+  <meta property="og:image" content="https://profile.atellaluca.com/assets/images/case-studies/cloud-portable-fleet-platform/studio-lambda-production.png">
   
   
-    <meta property="og:image:alt" content="AWS FastAPI architecture diagram for a cloud-portable fleet management platform">
-    <meta name="twitter:image:alt" content="AWS FastAPI architecture diagram for a cloud-portable fleet management platform">
+    <meta property="og:image:alt" content="Studio Lambda production architecture on AWS">
+    <meta name="twitter:image:alt" content="Studio Lambda production architecture on AWS">
   
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cloud-Portable Fleet Management Platform | AWS FastAPI Case Study">
-  <meta name="twitter:description" content="Fleet Management System used by Studio Lambda to manage vehicle turnover for 50 employees, deployed on AWS and designed with database, cloud and web-server separation.">
-  <meta name="twitter:image" content="https://profile.atellaluca.com/assets/images/case-studies/cloud-portable-fleet-platform/cloud-portable-fleet-management-platform-aws-fastapi-architecture.png">
+  <meta name="twitter:title" content="Studio Lambda | FastAPI architecture and deployment on AWS">
+  <meta name="twitter:description" content="How Luca Atella separated application logic, persistence and runtime in a Python backend using FastAPI, DynamoDB, S3 and AWS Lambda.">
+  <meta name="twitter:image" content="https://profile.atellaluca.com/assets/images/case-studies/cloud-portable-fleet-platform/studio-lambda-production.png">
   
   
   
@@ -104,10 +104,10 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "en",
-    "name": "Cloud-Portable Fleet Management Platform | AWS FastAPI Case Study",
-    "description": "Fleet Management System used by Studio Lambda to manage vehicle turnover for 50 employees, deployed on AWS and designed with database, cloud and web-server separation.",
+    "name": "Studio Lambda | FastAPI architecture and deployment on AWS",
+    "description": "How Luca Atella separated application logic, persistence and runtime in a Python backend using FastAPI, DynamoDB, S3 and AWS Lambda.",
     "url": "https://profile.atellaluca.com/case-studies/cloud-portable-fleet-platform/",
-    "image": "https://profile.atellaluca.com/assets/images/case-studies/cloud-portable-fleet-platform/cloud-portable-fleet-management-platform-aws-fastapi-architecture.png",
+    "image": "https://profile.atellaluca.com/assets/images/case-studies/cloud-portable-fleet-platform/studio-lambda-production.png",
     
     "isPartOf": {
       "@type": "WebSite",
@@ -124,7 +124,7 @@
         "https://github.com/atellaluca",
         "https://www.linkedin.com/in/luca-atella/"
       ],
-      "jobTitle": "Software Architect and Backend Platform Engineer",
+      "jobTitle": "Software Architect",
       "knowsAbout": [
         "Backend architecture",
         "Platform engineering",
@@ -132,11 +132,10 @@
         "Cloud-portable backend systems",
         "FastAPI",
         "DynamoDB",
-        "Runtime contract validation",
+        "Python admission control",
         "Modular Python systems",
         "IoT backend architecture",
-        "Digital Twin architecture",
-        "Geospatial data pipelines"
+        "Digital Twin architecture"
       ]
     }
   }
@@ -161,7 +160,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#cloud-portable-fleet-management-platform" class="md-skip">
+        <a href="#studio-lambda-python-backend-architecture-on-aws" class="md-skip">
           Skip to content
         </a>
       
@@ -194,7 +193,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Cloud-Portable Fleet Management Platform | AWS FastAPI Case Study
+              Studio Lambda | FastAPI architecture and deployment on AWS
             
           </span>
         </div>
@@ -326,13 +325,32 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../profile/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Expertise
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../about/" class="md-tabs__link">
         
   
   
     
   
-  About
+  Experience
 
       </a>
     </li>
@@ -396,25 +414,6 @@
         </a>
       </li>
     
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../profile/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Profile
-
-      </a>
-    </li>
   
 
       
@@ -522,6 +521,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expertise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../about/" class="md-nav__link">
         
   
@@ -529,7 +555,7 @@
   <span class="md-ellipsis">
     
   
-    About
+    Experience
   
 
     
@@ -619,10 +645,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -640,8 +666,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -699,17 +725,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Cloud-Portable Fleet Management Platform
+    Studio Lambda · Fleet management
   
 
     
@@ -720,12 +746,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Cloud-Portable Fleet Management Platform
+    Studio Lambda · Fleet management
   
 
           </label>
@@ -798,10 +824,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#summary" class="md-nav__link">
+  <a href="#defining-the-scope-of-the-release" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Summary
+        Defining the scope of the release
       
     </span>
   </a>
@@ -809,10 +835,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#production-use" class="md-nav__link">
+  <a href="#separating-application-logic-from-aws-services" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Production Use
+        Separating application logic from AWS services
       
     </span>
   </a>
@@ -820,10 +846,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#architecture" class="md-nav__link">
+  <a href="#persistence-contracts-and-adapters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Architecture
+        Persistence contracts and adapters
       
     </span>
   </a>
@@ -831,10 +857,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#my-role-and-contributions" class="md-nav__link">
+  <a href="#production-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        My Role and Contributions
+        Production architecture
       
     </span>
   </a>
@@ -842,60 +868,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#infrastructure-independence" class="md-nav__link">
+  <a href="#local-execution-and-production-deployment" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Infrastructure Independence
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Infrastructure Independence">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#database" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Database
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#cloud" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cloud
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#web-server" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Web Server
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#aws-deployment" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        AWS Deployment
+        Local execution and production deployment
       
     </span>
   </a>
@@ -903,10 +879,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-it-demonstrates" class="md-nav__link">
+  <a href="#verifying-api-permissions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What It Demonstrates
+        Verifying API permissions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#portability-and-maintenance-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Portability and maintenance costs
       
     </span>
   </a>
@@ -959,17 +946,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    ImportSpy
+    Unified Backend Platform
   
 
     
@@ -980,212 +967,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    ImportSpy
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../importspy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../importspy/architecture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architecture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    B3DO
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    B3DO
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../b3do/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Unified Backend for Heterogeneous Data Sources (SAFE)
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Unified Backend for Heterogeneous Data Sources (SAFE)
+    Unified Backend Platform
   
 
           </label>
@@ -1357,17 +1144,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    IoT Data Aggregation Architecture for Digital Twin Systems
+    ImportSpy
   
 
     
@@ -1378,12 +1165,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    IoT Data Aggregation Architecture for Digital Twin Systems
+    ImportSpy
   
 
           </label>
@@ -1396,7 +1183,121 @@
   
   
     <li class="md-nav__item">
-      <a href="../iot-data-aggregation-digital-twin/" class="md-nav__link">
+      <a href="../importspy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../importspy/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tax software migration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tax software migration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agenzia-entrate-runtime-isolation/" class="md-nav__link">
         
   
   
@@ -1443,17 +1344,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
         
           
-          <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    End-to-End Real-Time Fleet Telemetry Backend (SAFE)
+    Real-Time Fleet Telemetry
   
 
     
@@ -1464,12 +1365,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    End-to-End Real-Time Fleet Telemetry Backend (SAFE)
+    Real-Time Fleet Telemetry
   
 
           </label>
@@ -1557,10 +1458,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
         
           
-          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
             
   
   
@@ -1578,8 +1479,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1643,17 +1544,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
         
           
-          <label class="md-nav__link" for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Runtime Compatibility and Isolation for Agenzia delle Entrate Applications
+    IoT Data Aggregation Architecture for Digital Twin Systems
   
 
     
@@ -1664,12 +1565,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Runtime Compatibility and Isolation for Agenzia delle Entrate Applications
+    IoT Data Aggregation Architecture for Digital Twin Systems
   
 
           </label>
@@ -1682,7 +1583,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agenzia-entrate-runtime-isolation/" class="md-nav__link">
+      <a href="../iot-data-aggregation-digital-twin/" class="md-nav__link">
         
   
   
@@ -1714,33 +1615,6 @@
           </ul>
         </nav>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../profile/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Profile
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1826,10 +1700,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#summary" class="md-nav__link">
+  <a href="#defining-the-scope-of-the-release" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Summary
+        Defining the scope of the release
       
     </span>
   </a>
@@ -1837,10 +1711,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#production-use" class="md-nav__link">
+  <a href="#separating-application-logic-from-aws-services" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Production Use
+        Separating application logic from AWS services
       
     </span>
   </a>
@@ -1848,10 +1722,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#architecture" class="md-nav__link">
+  <a href="#persistence-contracts-and-adapters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Architecture
+        Persistence contracts and adapters
       
     </span>
   </a>
@@ -1859,10 +1733,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#my-role-and-contributions" class="md-nav__link">
+  <a href="#production-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        My Role and Contributions
+        Production architecture
       
     </span>
   </a>
@@ -1870,60 +1744,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#infrastructure-independence" class="md-nav__link">
+  <a href="#local-execution-and-production-deployment" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Infrastructure Independence
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Infrastructure Independence">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#database" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Database
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#cloud" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cloud
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#web-server" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Web Server
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#aws-deployment" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        AWS Deployment
+        Local execution and production deployment
       
     </span>
   </a>
@@ -1931,10 +1755,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-it-demonstrates" class="md-nav__link">
+  <a href="#verifying-api-permissions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What It Demonstrates
+        Verifying API permissions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#portability-and-maintenance-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Portability and maintenance costs
       
     </span>
   </a>
@@ -1969,103 +1804,56 @@
 
 
 
-<h1 id="cloud-portable-fleet-management-platform">Cloud-Portable Fleet Management Platform</h1>
-<ul>
-<li><strong>Type:</strong> production fleet management application</li>
-<li><strong>Real use:</strong> used by <a href="https://studiolambda.net/">Studio Lambda</a></li>
-<li><strong>Supported process:</strong> vehicle turnover management for 50 employees</li>
-<li><strong>Role:</strong> Software Architect · Backend Engineer · Cloud Deployment</li>
-<li><strong>Period:</strong> 2026</li>
-<li><strong>Actual deployment:</strong> AWS</li>
-</ul>
+<h1 id="studio-lambda-python-backend-architecture-on-aws">Studio Lambda · Python backend architecture on AWS</h1>
+<p>From March to June 2026, I attended <a href="https://mtacademy.regione.basilicata.it/">MT Academy’s</a> <strong>AI &amp; Cloud Architecting on AWS</strong> programme. As part of the programme, I worked with <a href="https://studiolambda.net/">Studio Lambda</a> on its fleet management application. I designed the architecture, built the backend and frontend and deployed the system on AWS. <strong>Fifty employees now use it to manage 15 shared vehicles.</strong></p>
+<h2 id="defining-the-scope-of-the-release">Defining the scope of the release</h2>
+<p>My initial design separated fleet management from vehicle data collection. Studio Lambda prioritised the management application. I designed its APIs and persistence layer to work independently of a telemetry feed. Tracker integration remained a proposal.</p>
+<h2 id="separating-application-logic-from-aws-services">Separating application logic from AWS services</h2>
+<p>The backend runs as a web service under Uvicorn locally and on AWS Lambda in production. I kept one FastAPI application and isolated environment-specific behaviour in the components that handle HTTP requests, persistence and file storage.</p>
+<p>I built the frontend with React and TypeScript. The backend uses Pydantic for API data validation and JWT for authentication.</p>
+<h2 id="persistence-contracts-and-adapters">Persistence contracts and adapters</h2>
+<p>I defined data access operations through Python interfaces using <code>Protocol</code>. Application services depend on those interfaces. Repository implementations translate operations into DynamoDB calls and receive table settings through <code>DynamoDbConfig</code>.</p>
+<p>For files I defined a separate contract, <code>ReceiptPhotoStorage</code>. The <code>S3ReceiptPhotoStorage</code> adapter handles communication with the storage service. I use S3-compatible MinIO locally and Amazon S3 in production. I configure the endpoint for each environment without changing the service that requests the write.</p>
+<h2 id="production-architecture">Production architecture</h2>
+<p>The browser downloads the React frontend through CloudFront and sends requests to the FastAPI endpoints. On AWS Lambda, Mangum translates events to ASGI. The backend uses DynamoDB for application data and S3 for files.</p>
+<p><img alt="CloudFront serves the React frontend from S3. The browser calls the FastAPI endpoints on AWS Lambda, which access DynamoDB and S3." src="../../assets/images/case-studies/cloud-portable-fleet-platform/studio-lambda-production.png" /></p>
 <hr />
-<h2 id="summary">Summary</h2>
-<ul>
-<li><strong>Context:</strong> Studio Lambda needed an operational tool to manage vehicle turnover for 50 employees.</li>
-<li><strong>My role:</strong> I designed and implemented the application platform, including the FastAPI backend, React/TypeScript frontend integration, and AWS deployment.</li>
-<li><strong>Problem:</strong> the system had to support vehicles, reservations, trips, refueling, maintenance, documents, statistics, and reports without binding application logic to one infrastructure technology.</li>
-<li><strong>Intervention:</strong> I separated application logic, persistence, storage, runtime configuration, and HTTP exposure through explicit interfaces, adapters, and configuration.</li>
-<li><strong>Observed result:</strong> the Fleet Management System is used by Studio Lambda for vehicle turnover management for 50 employees and is deployed on AWS.</li>
-</ul>
-<p>This does not mean 50 active users, 50 concurrent users, or 50 vehicles. It describes the supported operational process: vehicle turnover for 50 employees.</p>
-<hr />
-<h2 id="production-use">Production Use</h2>
-<p>The system is used by Studio Lambda as an internal fleet management platform.</p>
-<p>The supported process is vehicle turnover management for 50 employees: assignments, availability, reservations, trips, refueling, maintenance, documents, and operational reporting.</p>
-<p>The actual deployment environment is AWS. I do not claim deployment on other cloud providers, validated migrations, or universal compatibility. The infrastructure independence described below is a design property of the code and architecture.</p>
-<hr />
-<h2 id="architecture">Architecture</h2>
-<p>The platform combines a React/TypeScript frontend, a FastAPI backend, persistence and storage layers separated from application logic, and an AWS deployment model based on managed services.</p>
-<p><img alt="AWS FastAPI architecture diagram for Luca Atella cloud-portable fleet management platform with Lambda, DynamoDB, S3, CloudFront and Docker local development" src="../../assets/images/case-studies/cloud-portable-fleet-platform/cloud-portable-fleet-management-platform-aws-fastapi-architecture.png" /></p>
-<pre class="mermaid"><code>flowchart TB
-    U[Studio Lambda] --&gt; CF[CloudFront]
-    CF --&gt; FE[S3 Static Frontend]
-    FE --&gt; API[FastAPI Backend]
-
-    API --&gt; DOMAIN[Application Logic]
-    DOMAIN --&gt; REPO[Repository Protocols]
-    DOMAIN --&gt; STORAGE[Storage Protocol]
-
-    REPO --&gt; DDB[DynamoDB Adapters]
-    STORAGE --&gt; S3[S3 Adapter]
-
-    API --&gt; LOGS[CloudWatch Logs]
-    LAMBDA[AWS Lambda via Mangum] --&gt; API
-    LOCAL[Docker / Uvicorn] --&gt; API</code></pre>
-<hr />
-<h2 id="my-role-and-contributions">My Role and Contributions</h2>
-<p>My work covered design, implementation, and deployment:</p>
-<ul>
-<li>modeled the main operational entities: users, vehicles, reservations, trips, refueling, maintenance, documents, statistics, and reports;</li>
-<li>built the FastAPI backend with routers, application services, Pydantic schemas, and JWT authentication;</li>
-<li>separated persistence behind repository contracts based on Python <code>Protocol</code>;</li>
-<li>implemented DynamoDB adapters for users, vehicles, trips, reservations, refueling, maintenance, and commits;</li>
-<li>implemented receipt/document storage through a dedicated storage interface and S3 adapter;</li>
-<li>configured local development with Docker Compose, DynamoDB Local, and MinIO;</li>
-<li>deployed the system on AWS with Lambda, ECR, DynamoDB, S3, CloudFront, CloudFormation, and CloudWatch;</li>
-<li>created Bash automation for deployment, admin seeding, and log inspection.</li>
-</ul>
-<hr />
-<h2 id="infrastructure-independence">Infrastructure Independence</h2>
-<p>The design portability concerns three distinct dimensions.</p>
-<h3 id="database">Database</h3>
-<p>Application logic depends on repository contracts, not directly on DynamoDB. In the codebase, these contracts are expressed with Python <code>Protocol</code> types for users, vehicles, trips, reservations, refueling, maintenance, commits, and application transactions.</p>
-<p>The <code>DynamoDb...Repository</code> classes implement those contracts as infrastructure adapters. Table configuration is separated into <code>DynamoDbConfig</code> and loaded from environment variables such as <code>USERS_TABLE_NAME</code>, <code>TRIPS_TABLE_NAME</code>, <code>CARS_TABLE_NAME</code>, <code>DYNAMODB_ENDPOINT_URL</code>, and <code>AWS_REGION</code>.</p>
-<p>This concentrates DynamoDB-specific code in adapters. It does not mean that changing database requires no work: new adapters, mappings, data migrations, and verification would still be needed.</p>
-<h3 id="cloud">Cloud</h3>
-<p>AWS is the real deployment environment. Cloud separation means keeping provider-specific services outside the domain and application logic.</p>
-<p>The backend uses configurable DynamoDB and S3 clients, while local development uses DynamoDB Local and MinIO through configurable endpoints. Receipt storage is accessed through a <code>ReceiptPhotoStorage</code> contract and implemented by <code>S3ReceiptPhotoStorage</code>.</p>
-<p>This reduces application-level lock-in, but it is not a claim that other cloud providers have already been deployed or validated. A cloud change would require adapters, configuration, equivalent infrastructure, tests, and migrations.</p>
-<h3 id="web-server">Web Server</h3>
-<p>The application logic is exposed as a FastAPI/ASGI application. Locally or in a container it can run through Uvicorn; on AWS it is adapted to Lambda through Mangum.</p>
-<p>This keeps the application code separate from the runtime or web server that exposes it. It is not a promise of zero-effort replacement: each runtime needs its own configuration, packaging, observability, and verification.</p>
-<hr />
-<h2 id="aws-deployment">AWS Deployment</h2>
-<p>The actual deployment uses:</p>
-<ul>
-<li>FastAPI backend packaged as a container image;</li>
-<li>image published to Amazon ECR;</li>
-<li>AWS Lambda backend runtime through Mangum;</li>
-<li>DynamoDB for application persistence;</li>
-<li>S3 for static frontend, documents, and receipts;</li>
-<li>CloudFront for frontend delivery;</li>
-<li>CloudFormation for Infrastructure as Code;</li>
-<li>CloudWatch for application logs and observability.</li>
-</ul>
-<hr />
-<h2 id="what-it-demonstrates">What It Demonstrates</h2>
-<p>This project shows the ability to turn a real operational need into a production application:</p>
-<ul>
-<li>understanding the process supported at Studio Lambda;</li>
-<li>direct design and implementation of backend, APIs, and deployment;</li>
-<li>separation between application logic and infrastructure choices;</li>
-<li>use of AWS as the production environment without letting cloud services shape the domain model;</li>
-<li>attention to configuration, local development, deployment, and maintenance.</li>
-</ul>
-<p>This project is distinct from the <a href="../fleet-tracking/">End-to-End Real-Time Fleet Telemetry Backend</a>, which describes the 80-tracker infrastructure I built at <a href="https://www.vemarsas.it/en">Vemar</a>.</p>
+<h2 id="local-execution-and-production-deployment">Local execution and production deployment</h2>
+<p>Docker Compose runs DynamoDB Local and MinIO during development. For releases, I package the backend as a container image, publish it to Amazon ECR and deploy it to AWS Lambda.</p>
+<p>I defined infrastructure in CloudFormation, configured logging in CloudWatch and automated deployment, administrator account initialization and log inspection with Bash scripts.</p>
+<h2 id="verifying-api-permissions">Verifying API permissions</h2>
+<p>Downloading a report involves two decisions. The application identifies the caller and determines whether that caller may access the specific document. To isolate the second decision, the FastAPI router tests use a simulated application service and vary the caller’s identity and role.</p>
+<table>
+<thead>
+<tr>
+<th>Trip report request</th>
+<th>Observed local result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A user requests their own report</td>
+<td>HTTP 200, PDF document</td>
+</tr>
+<tr>
+<td>An administrator requests another user’s report</td>
+<td>HTTP 200, PDF document</td>
+</tr>
+<tr>
+<td>A regular user requests another user’s report</td>
+<td>HTTP 403, access denied</td>
+</tr>
+</tbody>
+</table>
+<p>All three cases passed locally. For successful responses, the tests check both the content type and the PDF file header. These checks cover API behaviour with simulated data. AWS permissions and production persistence require separate verification.</p>
+<h2 id="portability-and-maintenance-costs">Portability and maintenance costs</h2>
+<p>The repository layer requires maintaining both contracts and implementations. In return, changes to table configuration stay within the persistence layer. The same application logic runs locally and on AWS.</p>
+<p>I verified the architecture in these two environments. Replacing DynamoDB with another database would require new adapters, data migration and checks that operations retain their semantics.</p>
 <h2 id="presentation">Presentation</h2>
-<p><strong><a href="https://www.ctematera.it/">CTE Matera — House of Emerging Technologies</a></strong> — Presentation connected to the Studio Lambda Fleet Management case study.</p>
+<p>On <strong>21 May 2026</strong> I presented the project at an MT Academy event at the <a href="https://www.ctematera.it/">Casa delle Tecnologie Emergenti in Matera</a>.</p>
 <p><a href="../../#talks-presentations">More talks and presentations</a></p>
+<p><strong>Designing a backend or considering a migration?</strong> Let’s discuss API constraints, infrastructure dependencies and deployment requirements.</p>
+<p><a class="md-button md-button--primary" href="mailto:info@atellaluca.com?subject=Studio%20Lambda">Email me</a> <a href="../../contact/">Other ways to reach me</a></p>
 
 
 
@@ -2121,7 +1909,7 @@
         
         
           
-          <a href="../importspy/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../unified-backend/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next

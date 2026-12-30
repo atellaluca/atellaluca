@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Luca Atella engineering methodology for backend architecture, explicit contracts, runtime validation, infrastructure boundaries, observability and maintainable platform systems.">
+        <meta name="description" content="How Luca Atella handles integration, dependencies and verification across Unified Backend Platform, ImportSpy, embedded systems and workstation migrations.">
       
       
         <meta name="author" content="Luca Atella">
@@ -33,7 +33,7 @@
     
     
   
-  <title>Engineering Methodology | Backend Architecture and Runtime Contracts · Luca Atella</title>
+  <title>Method | From diagnosis to verification · Luca Atella</title>
 
     
       <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
@@ -83,8 +83,8 @@
   
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Luca Atella">
-  <meta property="og:title" content="Engineering Methodology | Backend Architecture and Runtime Contracts">
-  <meta property="og:description" content="Luca Atella engineering methodology for backend architecture, explicit contracts, runtime validation, infrastructure boundaries, observability and maintainable platform systems.">
+  <meta property="og:title" content="Method | From diagnosis to verification">
+  <meta property="og:description" content="How Luca Atella handles integration, dependencies and verification across Unified Backend Platform, ImportSpy, embedded systems and workstation migrations.">
   <meta property="og:url" content="https://profile.atellaluca.com/methodology/">
   <meta property="og:image" content="https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png">
   
@@ -93,8 +93,8 @@
     <meta name="twitter:image:alt" content="Luca Atella engineering methodology for backend architecture">
   
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Engineering Methodology | Backend Architecture and Runtime Contracts">
-  <meta name="twitter:description" content="Luca Atella engineering methodology for backend architecture, explicit contracts, runtime validation, infrastructure boundaries, observability and maintainable platform systems.">
+  <meta name="twitter:title" content="Method | From diagnosis to verification">
+  <meta name="twitter:description" content="How Luca Atella handles integration, dependencies and verification across Unified Backend Platform, ImportSpy, embedded systems and workstation migrations.">
   <meta name="twitter:image" content="https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png">
   
   
@@ -104,8 +104,8 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "en",
-    "name": "Engineering Methodology | Backend Architecture and Runtime Contracts",
-    "description": "Luca Atella engineering methodology for backend architecture, explicit contracts, runtime validation, infrastructure boundaries, observability and maintainable platform systems.",
+    "name": "Method | From diagnosis to verification",
+    "description": "How Luca Atella handles integration, dependencies and verification across Unified Backend Platform, ImportSpy, embedded systems and workstation migrations.",
     "url": "https://profile.atellaluca.com/methodology/",
     "image": "https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png",
     
@@ -124,7 +124,7 @@
         "https://github.com/atellaluca",
         "https://www.linkedin.com/in/luca-atella/"
       ],
-      "jobTitle": "Software Architect and Backend Platform Engineer",
+      "jobTitle": "Software Architect",
       "knowsAbout": [
         "Backend architecture",
         "Platform engineering",
@@ -132,11 +132,10 @@
         "Cloud-portable backend systems",
         "FastAPI",
         "DynamoDB",
-        "Runtime contract validation",
+        "Python admission control",
         "Modular Python systems",
         "IoT backend architecture",
-        "Digital Twin architecture",
-        "Geospatial data pipelines"
+        "Digital Twin architecture"
       ]
     }
   }
@@ -161,7 +160,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#methodology" class="md-skip">
+        <a href="#how-i-work" class="md-skip">
           Skip to content
         </a>
       
@@ -194,7 +193,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Engineering Methodology | Backend Architecture and Runtime Contracts
+              Method | From diagnosis to verification
             
           </span>
         </div>
@@ -326,13 +325,32 @@
   
   
     <li class="md-tabs__item">
+      <a href="../profile/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Expertise
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../about/" class="md-tabs__link">
         
   
   
     
   
-  About
+  Experience
 
       </a>
     </li>
@@ -396,25 +414,6 @@
         </a>
       </li>
     
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../profile/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Profile
-
-      </a>
-    </li>
   
 
       
@@ -522,6 +521,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expertise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../about/" class="md-nav__link">
         
   
@@ -529,7 +555,7 @@
   <span class="md-ellipsis">
     
   
-    About
+    Experience
   
 
     
@@ -609,10 +635,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-start-from-invariants" class="md-nav__link">
+  <a href="#1-define-the-scope-of-the-system" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Start From Invariants
+        1. Define the scope of the system
       
     </span>
   </a>
@@ -620,10 +646,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-make-contracts-explicit" class="md-nav__link">
+  <a href="#2-decide-how-much-to-change" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Make Contracts Explicit
+        2. Decide how much to change
       
     </span>
   </a>
@@ -631,10 +657,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-design-for-extensibility-without-chaos" class="md-nav__link">
+  <a href="#3-locate-the-change" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Design for Extensibility Without Chaos
+        3. Locate the change
       
     </span>
   </a>
@@ -642,10 +668,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-fail-fast-fail-clearly" class="md-nav__link">
+  <a href="#4-make-verification-repeatable" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Fail Fast, Fail Clearly
+        4. Make verification repeatable
       
     </span>
   </a>
@@ -653,32 +679,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-treat-infrastructure-as-part-of-the-system" class="md-nav__link">
+  <a href="#5-prepare-for-operational-use" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Treat Infrastructure as Part of the System
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-prefer-predictability-over-cleverness" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Prefer Predictability Over Cleverness
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-continuous-refinement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Continuous Refinement
+        5. Prepare for operational use
       
     </span>
   </a>
@@ -738,10 +742,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -759,8 +763,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -816,17 +820,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Cloud-Portable Fleet Management Platform
+    Studio Lambda · Fleet management
   
 
     
@@ -837,12 +841,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Cloud-Portable Fleet Management Platform
+    Studio Lambda · Fleet management
   
 
           </label>
@@ -902,17 +906,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    ImportSpy
+    Unified Backend Platform
   
 
     
@@ -923,212 +927,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    ImportSpy
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../case-studies/importspy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../case-studies/importspy/architecture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architecture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    B3DO
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    B3DO
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../case-studies/b3do/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Unified Backend for Heterogeneous Data Sources (SAFE)
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Unified Backend for Heterogeneous Data Sources (SAFE)
+    Unified Backend Platform
   
 
           </label>
@@ -1300,17 +1104,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    IoT Data Aggregation Architecture for Digital Twin Systems
+    ImportSpy
   
 
     
@@ -1321,12 +1125,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    IoT Data Aggregation Architecture for Digital Twin Systems
+    ImportSpy
   
 
           </label>
@@ -1339,7 +1143,121 @@
   
   
     <li class="md-nav__item">
-      <a href="../case-studies/iot-data-aggregation-digital-twin/" class="md-nav__link">
+      <a href="../case-studies/importspy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-studies/importspy/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tax software migration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tax software migration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-studies/agenzia-entrate-runtime-isolation/" class="md-nav__link">
         
   
   
@@ -1386,17 +1304,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
         
           
-          <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    End-to-End Real-Time Fleet Telemetry Backend (SAFE)
+    Real-Time Fleet Telemetry
   
 
     
@@ -1407,12 +1325,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    End-to-End Real-Time Fleet Telemetry Backend (SAFE)
+    Real-Time Fleet Telemetry
   
 
           </label>
@@ -1500,10 +1418,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
         
           
-          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
             
   
   
@@ -1521,8 +1439,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1586,17 +1504,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
         
           
-          <label class="md-nav__link" for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Runtime Compatibility and Isolation for Agenzia delle Entrate Applications
+    IoT Data Aggregation Architecture for Digital Twin Systems
   
 
     
@@ -1607,12 +1525,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Runtime Compatibility and Isolation for Agenzia delle Entrate Applications
+    IoT Data Aggregation Architecture for Digital Twin Systems
   
 
           </label>
@@ -1625,7 +1543,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../case-studies/agenzia-entrate-runtime-isolation/" class="md-nav__link">
+      <a href="../case-studies/iot-data-aggregation-digital-twin/" class="md-nav__link">
         
   
   
@@ -1657,33 +1575,6 @@
           </ul>
         </nav>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../profile/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Profile
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1769,10 +1660,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-start-from-invariants" class="md-nav__link">
+  <a href="#1-define-the-scope-of-the-system" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Start From Invariants
+        1. Define the scope of the system
       
     </span>
   </a>
@@ -1780,10 +1671,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-make-contracts-explicit" class="md-nav__link">
+  <a href="#2-decide-how-much-to-change" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Make Contracts Explicit
+        2. Decide how much to change
       
     </span>
   </a>
@@ -1791,10 +1682,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-design-for-extensibility-without-chaos" class="md-nav__link">
+  <a href="#3-locate-the-change" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Design for Extensibility Without Chaos
+        3. Locate the change
       
     </span>
   </a>
@@ -1802,10 +1693,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-fail-fast-fail-clearly" class="md-nav__link">
+  <a href="#4-make-verification-repeatable" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Fail Fast, Fail Clearly
+        4. Make verification repeatable
       
     </span>
   </a>
@@ -1813,32 +1704,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-treat-infrastructure-as-part-of-the-system" class="md-nav__link">
+  <a href="#5-prepare-for-operational-use" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Treat Infrastructure as Part of the System
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-prefer-predictability-over-cleverness" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Prefer Predictability Over Cleverness
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-continuous-refinement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Continuous Refinement
+        5. Prepare for operational use
       
     </span>
   </a>
@@ -1862,103 +1731,18 @@
 
 
 
-<h1 id="methodology">Methodology</h1>
-<p>My approach to software engineering is <strong>architecture-first</strong> rather than feature-first.</p>
-<p>I focus on defining <strong>execution models, contracts, and invariants</strong> before writing business logic, in order to reduce long-term complexity and make systems easier to evolve.</p>
-<hr />
-<h2 id="1-start-from-invariants">1. Start From Invariants</h2>
-<p>Before building features, I identify:</p>
-<ul>
-<li>what must always remain true  </li>
-<li>what assumptions the system makes  </li>
-<li>what conditions are required for correctness  </li>
-<li>what failures are unacceptable  </li>
-</ul>
-<p>These invariants are then:</p>
-<ul>
-<li>documented  </li>
-<li>enforced structurally  </li>
-<li>validated at runtime when possible  </li>
-</ul>
-<p>This reduces the risk of implicit coupling and undefined behavior.</p>
-<hr />
-<h2 id="2-make-contracts-explicit">2. Make Contracts Explicit</h2>
-<p>I prefer systems where:</p>
-<ul>
-<li>interfaces are formalized  </li>
-<li>assumptions are machine-verifiable  </li>
-<li>components fail early when incompatible  </li>
-</ul>
-<p>This often takes the form of:</p>
-<ul>
-<li>declarative schemas  </li>
-<li>structural validation rules  </li>
-<li>runtime contracts  </li>
-<li>versioned compatibility checks  </li>
-</ul>
-<p>Instead of trusting documentation alone, I design systems that <strong>enforce their own assumptions</strong>.</p>
-<hr />
-<h2 id="3-design-for-extensibility-without-chaos">3. Design for Extensibility Without Chaos</h2>
-<p>I treat extensibility as an architectural problem, not as a plugin mechanism.</p>
-<p>That means:</p>
-<ul>
-<li>defining clear extension points  </li>
-<li>isolating plugin execution contexts  </li>
-<li>validating third-party components  </li>
-<li>avoiding hidden side effects  </li>
-<li>preventing ungoverned coupling  </li>
-</ul>
-<p>The goal is to support growth without turning the system into an unmaintainable collection of patches.</p>
-<hr />
-<h2 id="4-fail-fast-fail-clearly">4. Fail Fast, Fail Clearly</h2>
-<p>I prefer deterministic failures over silent corruption.</p>
-<p>When something goes wrong:</p>
-<ul>
-<li>the system should fail early  </li>
-<li>the error should be structured  </li>
-<li>the cause should be diagnosable  </li>
-<li>the failure should not propagate unpredictably  </li>
-</ul>
-<p>This principle heavily influences how I design validation layers, error models, and runtime checks.</p>
-<hr />
-<h2 id="5-treat-infrastructure-as-part-of-the-system">5. Treat Infrastructure as Part of the System</h2>
-<p>I do not separate “application code” from “infrastructure concerns”.</p>
-<p>For me, infrastructure is:</p>
-<ul>
-<li>part of the execution model  </li>
-<li>part of the reliability strategy  </li>
-<li>part of the security boundary  </li>
-</ul>
-<p>This includes:</p>
-<ul>
-<li>containerization  </li>
-<li>orchestration  </li>
-<li>secrets management  </li>
-<li>networking  </li>
-<li>deployment automation  </li>
-</ul>
-<p>All of these are treated as first-class architectural elements.</p>
-<hr />
-<h2 id="6-prefer-predictability-over-cleverness">6. Prefer Predictability Over Cleverness</h2>
-<p>I optimize for:</p>
-<ul>
-<li>clarity over shortcuts  </li>
-<li>determinism over magic  </li>
-<li>maintainability over micro-optimizations  </li>
-</ul>
-<p>A system that is slightly slower but predictable and debuggable is preferable to one that is fast but opaque and fragile.</p>
-<hr />
-<h2 id="7-continuous-refinement">7. Continuous Refinement</h2>
-<p>I treat architecture as an evolving discipline.</p>
-<p>That means:</p>
-<ul>
-<li>refactoring structures when invariants change  </li>
-<li>revisiting assumptions periodically  </li>
-<li>paying down architectural debt  </li>
-<li>improving observability and diagnostics  </li>
-</ul>
-<p>Architecture is not something you “finish”.<br />
-It is something you <strong>maintain intentionally over time</strong>.</p>
+<h1 id="how-i-work">How I work</h1>
+<h2 id="1-define-the-scope-of-the-system">1. Define the scope of the system</h2>
+<p>I start with the operations the system must support at launch and identify their dependencies. For <a href="../case-studies/cloud-portable-fleet-platform/">Studio Lambda</a>, separating fleet management from vehicle data collection allowed me to deliver the functions the company prioritised independently of the proposed tracker service.</p>
+<h2 id="2-decide-how-much-to-change">2. Decide how much to change</h2>
+<p>I weigh the cost of the intervention and future maintenance. At an accounting firm it was sufficient to isolate the Java versions required by different tax applications. I later adapted the method to <a href="../case-studies/agenzia-entrate-runtime-isolation/#reuse">migrate a second firm’s workstation</a>.</p>
+<h2 id="3-locate-the-change">3. Locate the change</h2>
+<p>A change in temperature encoding may only affect the sensor adapter. A change in the unit of measurement calls for a review of how applications interpret it. This guides how I <a href="../case-studies/unified-backend/plugin-system/">divide responsibilities between plugins and shared services</a>.</p>
+<h2 id="4-make-verification-repeatable">4. Make verification repeatable</h2>
+<p>I define an input, an expected result and an existing case that must still work. With <a href="../case-studies/importspy/">ImportSpy</a> I also check for unintended behaviour. The check must finish without running the module, even when it meets all requirements.</p>
+<h2 id="5-prepare-for-operational-use">5. Prepare for operational use</h2>
+<p>For a web service I consider configuration, deployment and access to logs. For a workstation I agree with the user which records to reopen, which files to check and how to recover data if something goes wrong. The final check depends on the work people need to resume.</p>
+<p><a href="../contact/">Discuss your situation</a> · <a href="../case-studies/">Case studies</a></p>
 
 
 
@@ -1997,7 +1781,7 @@ It is something you <strong>maintain intentionally over time</strong>.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../about/" class="md-footer__link md-footer__link--prev" aria-label="Previous: About">
+          <a href="../about/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Experience">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2007,7 +1791,7 @@ It is something you <strong>maintain intentionally over time</strong>.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                About
+                Experience
               </div>
             </div>
           </a>

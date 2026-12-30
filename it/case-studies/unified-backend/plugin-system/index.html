@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Approfondimento sul plugin system per unified backend architecture: extension point, confini runtime, integrazioni con dispositivi e platform design governato.">
+        <meta name="description" content="Contratti e ciclo di vita dei plugin in un modello di riferimento generalizzato: validazione, interfacce normalizzate, diagnosi degli errori e isolamento dei contesti.">
       
       
         <meta name="author" content="Luca Atella">
@@ -33,7 +33,7 @@
     
     
   
-  <title>Plugin System Architecture | Backend Integration Platform Governata · Luca Atella</title>
+  <title>Unified Backend Platform | Sistema di plugin · Luca Atella</title>
 
     
       <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
@@ -83,8 +83,8 @@
   
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Luca Atella">
-  <meta property="og:title" content="Plugin System Architecture | Backend Integration Platform Governata">
-  <meta property="og:description" content="Approfondimento sul plugin system per unified backend architecture: extension point, confini runtime, integrazioni con dispositivi e platform design governato.">
+  <meta property="og:title" content="Unified Backend Platform | Sistema di plugin">
+  <meta property="og:description" content="Contratti e ciclo di vita dei plugin in un modello di riferimento generalizzato: validazione, interfacce normalizzate, diagnosi degli errori e isolamento dei contesti.">
   <meta property="og:url" content="https://profile.atellaluca.com/it/case-studies/unified-backend/plugin-system/">
   <meta property="og:image" content="https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png">
   
@@ -93,8 +93,8 @@
     <meta name="twitter:image:alt" content="Plugin system architecture per backend integration platform">
   
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Plugin System Architecture | Backend Integration Platform Governata">
-  <meta name="twitter:description" content="Approfondimento sul plugin system per unified backend architecture: extension point, confini runtime, integrazioni con dispositivi e platform design governato.">
+  <meta name="twitter:title" content="Unified Backend Platform | Sistema di plugin">
+  <meta name="twitter:description" content="Contratti e ciclo di vita dei plugin in un modello di riferimento generalizzato: validazione, interfacce normalizzate, diagnosi degli errori e isolamento dei contesti.">
   <meta name="twitter:image" content="https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png">
   
   
@@ -104,8 +104,8 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "it",
-    "name": "Plugin System Architecture | Backend Integration Platform Governata",
-    "description": "Approfondimento sul plugin system per unified backend architecture: extension point, confini runtime, integrazioni con dispositivi e platform design governato.",
+    "name": "Unified Backend Platform | Sistema di plugin",
+    "description": "Contratti e ciclo di vita dei plugin in un modello di riferimento generalizzato: validazione, interfacce normalizzate, diagnosi degli errori e isolamento dei contesti.",
     "url": "https://profile.atellaluca.com/it/case-studies/unified-backend/plugin-system/",
     "image": "https://profile.atellaluca.com/assets/luca-atella-software-architect-backend-platform-engineer.png",
     
@@ -124,7 +124,7 @@
         "https://github.com/atellaluca",
         "https://www.linkedin.com/in/luca-atella/"
       ],
-      "jobTitle": "Software Architect and Backend Platform Engineer",
+      "jobTitle": "Software Architect",
       "knowsAbout": [
         "Backend architecture",
         "Platform engineering",
@@ -132,11 +132,10 @@
         "Cloud-portable backend systems",
         "FastAPI",
         "DynamoDB",
-        "Runtime contract validation",
+        "Python admission control",
         "Modular Python systems",
         "IoT backend architecture",
-        "Digital Twin architecture",
-        "Geospatial data pipelines"
+        "Digital Twin architecture"
       ]
     }
   }
@@ -161,7 +160,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#plugin-system" class="md-skip">
+        <a href="#unified-backend-platform-sistema-di-plugin" class="md-skip">
           Vai al contenuto
         </a>
       
@@ -194,7 +193,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Plugin System Architecture | Backend Integration Platform Governata
+              Unified Backend Platform | Sistema di plugin
             
           </span>
         </div>
@@ -326,13 +325,32 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../../profile/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Competenze
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../../about/" class="md-tabs__link">
         
   
   
     
   
-  Chi sono
+  Esperienza
 
       </a>
     </li>
@@ -391,30 +409,11 @@
           
   
   
-  Casi Studio
+  Casi studio
 
         </a>
       </li>
     
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../../profile/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Profilo
-
-      </a>
-    </li>
   
 
       
@@ -522,6 +521,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Competenze
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../about/" class="md-nav__link">
         
   
@@ -529,7 +555,7 @@
   <span class="md-ellipsis">
     
   
-    Chi sono
+    Esperienza
   
 
     
@@ -619,17 +645,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Casi Studio
+    Casi studio
   
 
     
@@ -640,12 +666,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Casi Studio
+    Casi studio
   
 
           </label>
@@ -697,17 +723,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Piattaforma Fleet Cloud-Portable
+    Studio Lambda · Gestione della flotta
   
 
     
@@ -718,12 +744,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Piattaforma Fleet Cloud-Portable
+    Studio Lambda · Gestione della flotta
   
 
           </label>
@@ -769,6 +795,330 @@
                 
   
   
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Backend Platform
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unified Backend Platform
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panoramica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema di plugin
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema di plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#il-contratto-fra-plugin-e-nucleo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il contratto fra plugin e nucleo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#il-ciclo-di-vita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il ciclo di vita
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limiti-della-validazione-e-contratti-a-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limiti della validazione e contratti a runtime
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#isolamento-dei-contesti-di-esecuzione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Isolamento dei contesti di esecuzione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gestione-degli-errori-e-confinamento-dei-guasti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestione degli errori e confinamento dei guasti
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flusso-di-collaudo-dei-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flusso di collaudo dei plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opzioni-di-scalabilita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opzioni di scalabilità
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfacce dichiarative
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambienti e collaudo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
   
   
     
@@ -783,10 +1133,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
         
           
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
             
   
   
@@ -804,8 +1154,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -897,17 +1247,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
         
           
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    B3DO
+    Migrazione degli applicativi fiscali
   
 
     
@@ -918,12 +1268,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    B3DO
+    Migrazione degli applicativi fiscali
   
 
           </label>
@@ -936,362 +1286,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../b3do/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Panoramica
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Backend Unificato per Sorgenti Eterogenee
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Backend Unificato per Sorgenti Eterogenee
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Panoramica
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../architecture/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architettura
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Sistema Plugin
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Sistema Plugin
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Indice">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Indice
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#obiettivi" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Obiettivi
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#valore" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Valore
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ui-schema/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Schema UI Dichiarativo
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../operations/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Operations e Developer Experience
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Architettura IoT per Digital Twin
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Architettura IoT per Digital Twin
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../iot-data-aggregation-digital-twin/" class="md-nav__link">
+      <a href="../../agenzia-entrate-runtime-isolation/" class="md-nav__link">
         
   
   
@@ -1338,17 +1333,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
         
           
-          <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Backend Telemetria Fleet Real-Time
+    Telemetria della flotta
   
 
     
@@ -1359,12 +1354,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Backend Telemetria Fleet Real-Time
+    Telemetria della flotta
   
 
           </label>
@@ -1452,10 +1447,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
         
           
-          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
             
   
   
@@ -1473,8 +1468,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1538,17 +1533,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
         
           
-          <label class="md-nav__link" for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Compatibilità runtime Agenzia delle Entrate
+    Architettura IoT per Digital Twin
   
 
     
@@ -1559,12 +1554,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Compatibilità runtime Agenzia delle Entrate
+    Architettura IoT per Digital Twin
   
 
           </label>
@@ -1577,7 +1572,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agenzia-entrate-runtime-isolation/" class="md-nav__link">
+      <a href="../../iot-data-aggregation-digital-twin/" class="md-nav__link">
         
   
   
@@ -1609,33 +1604,6 @@
           </ul>
         </nav>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../profile/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Profilo
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1721,10 +1689,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#obiettivi" class="md-nav__link">
+  <a href="#il-contratto-fra-plugin-e-nucleo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Obiettivi
+        Il contratto fra plugin e nucleo
       
     </span>
   </a>
@@ -1732,10 +1700,65 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#valore" class="md-nav__link">
+  <a href="#il-ciclo-di-vita" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Valore
+        Il ciclo di vita
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limiti-della-validazione-e-contratti-a-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limiti della validazione e contratti a runtime
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#isolamento-dei-contesti-di-esecuzione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Isolamento dei contesti di esecuzione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gestione-degli-errori-e-confinamento-dei-guasti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestione degli errori e confinamento dei guasti
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flusso-di-collaudo-dei-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flusso di collaudo dei plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opzioni-di-scalabilita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opzioni di scalabilità
       
     </span>
   </a>
@@ -1759,22 +1782,67 @@
 
 
 
-<h1 id="plugin-system">Plugin System</h1>
-<p>Il plugin system è il cuore architetturale della piattaforma.</p>
-<p>Permette al backend di integrare nuove sorgenti dati o famiglie di dispositivi senza trasformare il core in un insieme di eccezioni e codice specifico.</p>
-<hr />
-<h2 id="obiettivi">Obiettivi</h2>
+<h1 id="unified-backend-platform-sistema-di-plugin">Unified Backend Platform · Sistema di plugin</h1>
+<p>Nel <a href="../">framework backend di Delis</a> che ho sviluppato in Vemar, il plugin traduce i dati di un dispositivo nel formato atteso dalle applicazioni. Per valutare una nuova integrazione separo due domande: il plugin sa leggere il messaggio e il risultato rispetta il contratto del backend? Un messaggio sintatticamente valido può ancora avere un’unità di misura errata.</p>
+<p>Il modello di riferimento seguente illustra opzioni progettuali senza esporre dettagli implementativi o configurazioni interne.</p>
+<h2 id="il-contratto-fra-plugin-e-nucleo">Il contratto fra plugin e nucleo</h2>
+<p>Il plugin è un componente che conosce il protocollo della propria sorgente. La sua interfaccia verso il nucleo definisce identificativi stabili delle risorse, proprietà interpretabili, operazioni disponibili e, quando necessario, sottoscrizioni agli eventi e uno schema dichiarativo di presentazione.</p>
+<p>Il nucleo può utilizzare queste astrazioni senza conoscere il protocollo di origine. Separare i compiti permette di testare la traduzione di un messaggio indipendentemente dal client. Una variazione del significato di un campo richiede comunque una revisione del contratto fra plugin, API e applicazioni che lo utilizzano.</p>
+<h2 id="il-ciclo-di-vita">Il ciclo di vita</h2>
+<p>Un ciclo di vita ripetibile permette di esaminare le stesse categorie di vincoli per ogni nuova integrazione.</p>
+<pre class="mermaid"><code>flowchart TB
+  P[Plugin e configurazione] --&gt; V[Verifica del contratto]
+  V --&gt;|valido| I[Inizializzazione contesto]
+  V --&gt;|non valido| R[Rifiuto e diagnostica]
+  I --&gt; D[Individuazione dispositivi]
+  D --&gt; M[Mappatura proprietà e azioni]
+  M --&gt; O[Pubblicazione risorse normalizzate]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Domanda da verificare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configurazione e contratto</td>
+<td>Sono presenti impostazioni, strutture e metodi del ciclo di vita richiesti?</td>
+</tr>
+<tr>
+<td>Inizializzazione e individuazione</td>
+<td>La sorgente è raggiungibile e i dispositivi sono identificabili?</td>
+</tr>
+<tr>
+<td>Mappatura</td>
+<td>Proprietà, unità e azioni rispettano lo schema concordato?</td>
+</tr>
+<tr>
+<td>Pubblicazione</td>
+<td>Risorse valide e aggiornamenti sono esposti ai consumatori corretti?</td>
+</tr>
+</tbody>
+</table>
+<p>Alla disconnessione occorre distinguere una sorgente temporaneamente irraggiungibile da una configurazione incompatibile. Ripetere l’operazione senza cambiarla può essere utile nel primo caso, non nel secondo. Il ciclo di vita è illustrativo e i suoi controlli non implicano che sia sicuro importare codice arbitrario di un plugin.</p>
+<p><span id="limiti-della-validazione"></span><span id="una-domanda-comune-a-importspy"></span></p>
+<h2 id="limiti-della-validazione-e-contratti-a-runtime">Limiti della validazione e contratti a runtime</h2>
+<p>Nel modello, i contratti possono imporre vincoli a metadati, metodi richiesti, tipi delle proprietà, strutture delle azioni e <a href="../ui-schema/">schemi dichiarativi delle interfacce</a>. Un valore del tipo corretto può rappresentare la misura sbagliata. Per individuare l’errore va confrontato con un messaggio di cui si conosce il significato.</p>
+<p>Una domanda collegata ha motivato <a href="../../importspy/">ImportSpy</a>: quando l’applicazione ospitante può sapere se un modulo Python soddisfa le sue aspettative? ImportSpy affronta l’ammissione prima dell’esecuzione in un progetto distinto. L’analogia non implica che la sua pipeline sia stata distribuita in Delis.</p>
+<h2 id="isolamento-dei-contesti-di-esecuzione">Isolamento dei contesti di esecuzione</h2>
+<p>Configurazione e stato di integrazione separati riducono le dipendenze accidentali. Conflitti fra librerie, credenziali e risorse di processo dipendono dall’ambiente di esecuzione e richiedono verifiche indipendenti. Un’architettura a plugin non è, da sola, una sandbox di sicurezza.</p>
+<h2 id="gestione-degli-errori-e-confinamento-dei-guasti">Gestione degli errori e confinamento dei guasti</h2>
+<p>Per esaminare un guasto, invierei un messaggio malformato a un’integrazione e osserverei:</p>
 <ul>
-<li>extension point chiari</li>
-<li>isolamento della logica device-specific</li>
-<li>contratti tra plugin e core</li>
-<li>validazione dei plugin</li>
-<li>errori contenuti</li>
-<li>sviluppo indipendente delle integrazioni</li>
+<li>l’esito della validazione e la relativa diagnostica;</li>
+<li>lo stato salvato per la risorsa interessata;</li>
+<li>se un’altra integrazione continua a pubblicare lo stato atteso.</li>
 </ul>
-<hr />
-<h2 id="valore">Valore</h2>
-<p>Il plugin system rende il backend una piattaforma estendibile ma governata: l’estendibilità non avviene a scapito della prevedibilità.</p>
+<p>La prova verifica un percorso di errore specifico. Per sostenere proprietà più ampie di isolamento sotto carico o in presenza di un guasto intenzionale servono evidenze dall’ambiente di esercizio.</p>
+<h2 id="flusso-di-collaudo-dei-plugin">Flusso di collaudo dei plugin</h2>
+<p>Un flusso ripetibile può combinare verifiche dei contratti, prove a runtime controllate, simulazione degli eventi del ciclo di vita e test delle azioni in un ambiente diverso dalla produzione. Ogni prova dovrebbe documentare la versione del plugin, la configurazione, l’ingresso e il risultato atteso, includendo un messaggio già supportato.</p>
+<h2 id="opzioni-di-scalabilita">Opzioni di scalabilità</h2>
+<p>Distribuzione indipendente, esecuzione senza stato quando possibile, operazioni idempotenti e distribuzione asincrona delle variazioni di stato sono opzioni del modello. Possono ridurre l’accoppiamento, al costo di gestire esplicitamente tentativi successivi, ordinamento e limiti delle code. Le conseguenze vanno misurate nell’ambiente pertinente.</p>
+<p><a href="../operations/">Ambienti e collaudo</a> · <a href="../">Torna al caso studio Unified Backend Platform</a></p>
 
 
 
@@ -1830,13 +1898,13 @@
         
         
           
-          <a href="../ui-schema/" class="md-footer__link md-footer__link--next" aria-label="Successivo: Schema UI Dichiarativo">
+          <a href="../ui-schema/" class="md-footer__link md-footer__link--next" aria-label="Successivo: Interfacce dichiarative">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Successivo
               </span>
               <div class="md-ellipsis">
-                Schema UI Dichiarativo
+                Interfacce dichiarative
               </div>
             </div>
             <div class="md-footer__button md-icon">
