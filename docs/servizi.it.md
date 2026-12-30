@@ -11,11 +11,12 @@ hide:
 <div class="portfolio-services" markdown>
 <p class="portfolio-eyebrow">SERVIZI PROFESSIONALI · BASILICATA E DA REMOTO</p>
 
-# Tecnologia affidabile, per il lavoro di ogni giorno.
+# Software, integrazioni e continuità operativa
 
-<p class="services-lead">Infrastrutture, software e automazione progettati sulle esigenze reali di professionisti, studi professionali, piccole e medie imprese e team tecnici.</p>
+<p class="services-lead">Affianco imprese e studi professionali quando gli strumenti in uso rallentano il lavoro o devono essere sostituiti.</p>
 
-Sono **Luca Atella, Software Architect e Backend Engineer**. Parto da **come lavori oggi**, dai dati che devi proteggere e dai problemi che vuoi risolvere. Progetto la soluzione, la realizzo e la verifico con attenzione a sicurezza, manutenzione, costi e possibilità di crescita.
+Se due reparti ricopiano gli stessi dati, valuto come collegare le applicazioni. Se occorre sostituire una postazione, verifico quali programmi, documenti e accessi servono per riprendere il lavoro. Prima di proporre un intervento confronto con te le alternative, i costi e le verifiche da eseguire.
+
 
 [Parlami della tua esigenza](mailto:info@atellaluca.com?subject=Richiesta%20servizi%20IT){ .md-button .md-button--primary }
 [Scopri i progetti realizzati](case-studies/index.md){ .md-button }
@@ -58,7 +59,7 @@ File e servizi aziendali devono essere disponibili alle persone autorizzate e re
 <div class="portfolio-card" markdown>
 <p class="portfolio-eyebrow">02 · ASSISTENZA E OTTIMIZZAZIONE</p>
 
-### Sistemi sotto controllo, interventi motivati
+### Diagnostica e migrazione delle postazioni
 
 Un computer lento, un'applicazione legacy o un backup mai verificato possono rallentare l'intero studio. Individuo le cause, miglioro ciò che può essere recuperato e organizzo una gestione più prevedibile.
 
@@ -86,12 +87,12 @@ Quando le applicazioni non comunicano o i dati vengono ricopiati a mano, svilupp
 
 <p class="portfolio-stack">Python · FastAPI · API REST · Docker · AWS</p>
 
-[Un esempio: piattaforma Fleet Cloud-Portable →](case-studies/cloud-portable-fleet-platform/index.md)
+[Come ho integrato dispositivi diversi nel backend di Delis →](case-studies/unified-backend/index.md)
 </div>
 <div class="portfolio-card" markdown>
 <p class="portfolio-eyebrow">04 · AI E AUTOMAZIONE</p>
 
-### Meno attività ripetitive, più tempo per il lavoro utile
+### Automazione e analisi dei documenti
 
 Valuto se un'automazione tradizionale o un modello AI possa aiutare a classificare, estrarre, organizzare o consultare informazioni, tenendo conto dei dati trattati. Il percorso parte da una verifica di fattibilità e da un prototipo per misurare benefici e limiti.
 
@@ -129,9 +130,19 @@ Documentazione essenziale, passaggio di consegne ed eventuale manutenzione conco
 </div>
 </div>
 
+## Come si migra una postazione di lavoro?
+
+**Prima della migrazione.** Individuiamo i programmi indispensabili, la posizione dei dati e il tempo di fermo sostenibile. Controllo lo stato del disco e, sui portatili, l’usura della batteria. Decidiamo insieme cosa conservare, aggiornare o sostituire.
+
+**Durante il trasferimento.** Conservo una copia di recupero e verifico permessi, cartelle di rete e dipendenze dei programmi. Per gli interventi sui server controllo anche gli accessi remoti e le destinazioni dei backup.
+
+**Prima della consegna.** Apriamo un documento di lavoro, eseguiamo un’attività abituale e proviamo a recuperare un file campione dal backup concordato. Documento i problemi rimasti aperti e i passaggi per tornare alla configurazione precedente.
+
+[Caso pratico · Migrazione completata in uno studio di commercialisti →](about.md#continuity)
+
 ## Esempi del mio approccio
 
-I casi studio descrivono problemi, decisioni e risultati effettivamente documentati. Mostrano il mio approccio all'integrazione e alla compatibilità del software; ogni soluzione proposta viene valutata sulle esigenze del singolo progetto.
+Per valutare una collaborazione, puoi partire dal caso più vicino alla tua attività.
 
 [Compatibilità software per uno studio professionale](case-studies/agenzia-entrate-runtime-isolation/index.md) · [Piattaforma cloud per la gestione flotte](case-studies/cloud-portable-fleet-platform/index.md) · [ImportSpy: controllo di ammissione Python](case-studies/importspy/index.md)
 

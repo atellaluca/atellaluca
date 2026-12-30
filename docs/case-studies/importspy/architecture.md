@@ -8,6 +8,8 @@ schema_type: "TechArticle"
 
 # ImportSpy — Architecture
 
+How can a host tell whether the code it checked is the code it chose to load?
+
 ImportSpy’s central design choice is to separate **learning about a module**, **deciding whether its facts satisfy policy**, and **executing it**. Each step has a different trust boundary. Keeping them explicit makes the admission result useful to a developer, a CI job or a plugin host without making execution an incidental part of validation.
 
 The [case study](index.md) presents the project context; this page examines the architectural tradeoffs of **ImportSpy 0.5.0**.

@@ -1,47 +1,31 @@
 ---
-title: "Metodo di Engineering | Backend Architecture e Runtime Contracts"
-description: "Metodo di Luca Atella per backend architecture, contratti espliciti, runtime validation, confini infrastrutturali, osservabilità e piattaforme manutenibili."
+title: "Metodo | Dalla diagnosi alla verifica"
+description: "Come Luca Atella affronta integrazioni, dipendenze e verifiche in Unified Backend Platform, ImportSpy, sistemi embedded e migrazioni professionali."
 image: "assets/luca-atella-software-architect-backend-platform-engineer.png"
 image_alt: "Metodo di Luca Atella per backend architecture"
 schema_type: "TechArticle"
 ---
 
-# Metodo
+# Come lavoro
 
-Il mio approccio è architecture-first: non significa progettare tutto in anticipo, ma chiarire presto i confini che permettono al sistema di evolvere.
+## 1. Definire il perimetro del sistema
 
----
+Parto dalle operazioni che il sistema deve sostenere al rilascio e verifico da quali servizi dipendono. Con [Studio Lambda](case-studies/cloud-portable-fleet-platform/index.md) la distinzione tra gestione della flotta e acquisizione dei dati di bordo ha permesso di circoscrivere il progetto alle funzionalità scelte dall’azienda.
 
-## 1. Partire dagli Invarianti
+## 2. Scegliere quanto cambiare
 
-Prima delle funzionalità identifico cosa deve restare vero: assunzioni, requisiti minimi, errori inaccettabili e condizioni di correttezza. Quando possibile, questi invarianti vengono documentati, modellati e validati a runtime.
+Valuto il costo dell’intervento e quello della manutenzione successiva. In uno studio di commercialisti bastava isolare le versioni di Java richieste dai diversi programmi fiscali. Ho poi adattato il metodo per [migrare la postazione di un secondo studio](case-studies/agenzia-entrate-runtime-isolation/index.md#reuse).
 
----
+## 3. Stabilire dove intervenire
 
-## 2. Rendere Espliciti i Contratti
+Se cambia la codifica di una temperatura, posso correggere il componente che legge il sensore. Se cambia l’unità di misura, devo verificare anche come la interpretano le applicazioni. È il criterio che uso per definire [il confine tra plugin e servizi comuni](case-studies/unified-backend/plugin-system.md).
 
-Preferisco sistemi in cui interfacce, assunzioni e compatibilità siano verificabili. Questo può avvenire tramite schemi dichiarativi, regole di validazione, runtime contracts o controlli di versione.
+## 4. Rendere la verifica ripetibile
 
----
+Definisco un dato di partenza, il risultato atteso e un caso che deve continuare a funzionare. Per [ImportSpy](case-studies/importspy/index.md) verifico anche un effetto indesiderato. Il controllo deve concludersi senza eseguire il codice del modulo, anche quando il modulo soddisfa i requisiti.
 
-## 3. Estendibilità Senza Caos
+## 5. Preparare il passaggio in esercizio
 
-Un sistema estendibile non è solo un sistema con plugin. Servono extension point chiari, contesti isolati, validazione dei componenti e prevenzione del coupling nascosto.
+Per un servizio web considero configurazione, rilascio e disponibilità dei log. Per una postazione concordo con l’utente quali pratiche riaprire, quali file verificare e come recuperare i dati se qualcosa va storto. La prova finale dipende dal lavoro che le persone devono poter riprendere.
 
----
-
-## 4. Fallire Presto e Chiaramente
-
-Un errore deterministico e diagnosticabile è preferibile a una corruzione silenziosa. Questo principio guida il modo in cui progetto validazione, modello degli errori e controlli runtime.
-
----
-
-## 5. Trattare l’Infrastruttura Come Parte del Sistema
-
-Container, deployment, networking, secrets, logging e modello dei permessi non sono dettagli esterni. Fanno parte del modello di esecuzione e della strategia di affidabilità.
-
----
-
-## 6. Preferire la Prevedibilità alle Soluzioni Furbe
-
-Ottimizzo per chiarezza, determinismo e manutenibilità. Un sistema leggermente meno elegante ma più leggibile e debuggabile spesso è una scelta migliore.
+[Parliamo della tua situazione](contact.md) · [Casi studio](case-studies/index.md)

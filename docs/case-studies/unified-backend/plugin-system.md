@@ -1,280 +1,76 @@
 ---
-title: "Plugin System Architecture | Governed Backend Integration Platform"
-description: "Plugin system deep dive for a unified backend architecture: extension points, runtime boundaries, device integrations and governed backend platform design."
+title: "Unified Backend Platform | Plugin system"
+description: "Plugin contracts and lifecycle in a generalized reference model: validation, normalized interfaces, failure diagnosis and context isolation."
 image: "assets/luca-atella-software-architect-backend-platform-engineer.png"
 image_alt: "Plugin system architecture for governed backend integration platform"
 schema_type: "TechArticle"
 ---
 
-# Plugin System  
-## Unified Backend for Heterogeneous Data Sources (SAFE)
+# Unified Backend Platform · Plugin system
 
-## Why the Plugin System Matters
+In the [Delis backend framework](index.md) I developed at Vemar, each plugin translates device data into the format applications expect. I ask two questions about an integration: can it parse the message, and does the result satisfy the backend contract? A syntactically valid message can still carry the wrong unit.
 
-The plugin system is the architectural core of the platform.
+The following reference model illustrates design options rather than disclosing internal implementation or deployment details.
 
-It transforms the backend from a static application into a **governed integration platform**
-capable of evolving as new device families, protocols, and ecosystems are introduced.
+<span id="why-the-plugin-system-matters"></span><span id="design-goals"></span><span id="plugin-as-a-first-class-component"></span><span id="unified-interface-to-the-core"></span>
 
-Rather than embedding device-specific logic directly into the core,
-all heterogeneity is isolated into plugins that follow a **formal lifecycle and contract model**.
+## The contract between plugin and core
 
-This design ensures that:
+A plugin is a component that understands the protocol of its source. Its interface to the core defines stable resource identifiers, interpretable properties, available operations and, where needed, event subscriptions and a declarative presentation schema.
 
-- new integrations are repeatable rather than bespoke  
-- failures remain localized  
-- platform invariants are preserved over time  
-- integration complexity does not leak into core services  
-
----
-
-## Design Goals
-
-The plugin system was designed around the following goals:
-
-- **Isolation**  
-  Prevent device-specific logic from polluting the platform core.
-
-- **Repeatability**  
-  Ensure every new integration follows the same lifecycle and rules.
-
-- **Governance**  
-  Enforce explicit contracts and invariants at runtime.
-
-- **Scalability**  
-  Allow the ecosystem to grow without exponential maintenance cost.
-
-- **Portability**  
-  Support deployment across heterogeneous runtime targets.
-
----
-
-## Plugin as a First-Class Component
-
-In this platform, a plugin is not a script or a configuration file.
-It is a **first-class architectural component**.
-
-Each plugin:
-
-- extends the platform core  
-- defines its own execution context  
-- encapsulates all device-specific behavior  
-- exposes a normalized interface to the rest of the system  
-
-Conceptually, a plugin is responsible for:
-
-1. discovering devices in an external domain  
-2. mapping raw data into the unified device model  
-3. exposing actions and subscriptions  
-4. emitting events into the platform eventing layer  
-
-The platform core never depends on device-specific assumptions.
-
----
+The core can use those abstractions without knowing the source protocol. The separation allows the mapping of a message to be tested independently from the client. A change to the meaning of a field still requires a contract review across plugin, API and consuming applications.
 
 ## Plugin Lifecycle
 
-Every plugin follows a formal lifecycle.
-
-This lifecycle is intentionally explicit and invariant across all integrations.
+A repeatable lifecycle makes it possible to review the same classes of constraints for each new integration.
 
 ```mermaid
-flowchart LR
-  P[Plugin Package] --> CV[Contract Validation]
-  CV -->|valid| INIT[Initialize Context]
-  CV -->|invalid| REJ[Reject Plugin]
-
-  INIT --> DISC[Discovery Phase]
-  DISC --> MAP[Mapping Phase]
-  MAP --> UDM[Unified Device Model]
-  UDM --> UIX[UI Schema Widget DSL]
-  UDM --> API[REST API]
-  UDM --> WS[WebSocket Updates]
-  UDM --> EV[PubSub Events]
-
-  CV -.->|runtime contracts| GOV[Governance Rules]
-  GOV -.->|enforced across lifecycle| DISC
-  GOV -.->|enforced across lifecycle| MAP
-
+flowchart TB
+  P[Plugin and configuration] --> V[Check required contract]
+  V -->|valid| I[Initialize context]
+  V -->|invalid| R[Reject and report]
+  I --> D[Discover devices]
+  D --> M[Map properties and actions]
+  M --> O[Publish normalized resources]
 ```
 
-The key phases are:
+| Phase | Question to verify |
+| --- | --- |
+| Configuration and contract | Are required settings, structures and lifecycle methods present? |
+| Initialization and discovery | Can the source be reached and its devices identified? |
+| Mapping | Do properties, units and actions match the agreed schema? |
+| Publication | Are valid resources and updates exposed to the correct consumers? |
 
-- **Contract Validation**  
-  The plugin is checked against runtime contracts before it can execute.
-
-- **Initialization**  
-  A dedicated execution context is created for the plugin.
-
-- **Discovery**  
-  The plugin enumerates and identifies devices in its external domain.
-
-- **Mapping**  
-  Raw device data is transformed into the unified internal model.
-
-- **Publication**  
-  Normalized devices are exposed through REST, WebSocket, and pub/sub.
-
----
+On disconnection, distinguish a temporarily unavailable source from an incompatible configuration. Retrying without changing the configuration may help in the first case, not the second. The lifecycle is illustrative, and its checks do not imply that importing arbitrary plugin code is safe.
 
 ## Runtime Contracts and Governance
 
-Plugins are governed by **runtime contracts** that define what a valid integration looks like.
+In this model, contracts can constrain metadata, required methods, property types, action structures and [declarative UI schemas](ui-schema.md). A correctly typed value can still represent the wrong measurement. To identify that error, compare the result against a source message with known semantics.
 
-Contracts specify:
-
-- required plugin metadata  
-- mandatory lifecycle methods  
-- structural rules for device models  
-- constraints on exposed actions  
-- invariants for UI schema generation  
-
-These contracts are enforced at runtime using a dedicated validation subsystem.
-
-This guarantees that:
-
-- malformed plugins are rejected early  
-- integration drift is detected immediately  
-- downstream services remain protected from inconsistent inputs  
-
-Governance is treated as a platform concern, not as a documentation convention.
-
----
+A related question motivated [ImportSpy](../importspy/index.md): when can the host know whether a Python module satisfies its expectations? ImportSpy addresses pre-execution admission in a separate project. The analogy does not imply that its admission pipeline was deployed in Delis.
 
 ## Execution Context Isolation
 
-Each plugin executes inside its own **isolated context**.
-
-Context isolation covers:
-
-- configuration and environment variables  
-- credentials and secrets  
-- runtime assumptions  
-- integration state  
-- resource usage boundaries  
-
-This isolation model prevents:
-
-- accidental cross-plugin coupling  
-- configuration leakage  
-- dependency conflicts  
-- unpredictable side effects during integration  
-
-and enables safe parallel execution of heterogeneous integrations.
-
----
-
-## Unified Interface to the Core
-
-Plugins never expose raw vendor-specific models to the platform.
-
-Instead, every plugin must produce:
-
-- a unified device representation  
-- a declarative UI schema  
-- a normalized action surface  
-- a consistent event stream  
-
-The platform core interacts only with these normalized abstractions.
-
-This ensures that:
-
-- frontends remain device-agnostic  
-- business logic remains stable  
-- integrations can evolve independently  
-- the platform can scale horizontally  
-
-without architectural degradation.
-
----
+Separate configuration and integration state reduce accidental coupling. Dependency conflicts, credentials and process resources depend on the execution environment and require independent verification. A plugin architecture alone is not a security sandbox.
 
 ## Error Handling and Failure Containment
 
-The plugin system is designed for **failure containment**.
+To investigate a failure, I would send a malformed message to one integration and observe:
 
-Key failure-handling properties include:
+- the validation result and its diagnostics;
+- the stored state for the affected resource;
+- whether a different integration continues to publish the expected state.
 
-- early rejection of invalid plugins  
-- structured validation errors  
-- localized runtime failures  
-- isolation of misbehaving integrations  
-- deterministic failure semantics  
-
-A faulty plugin:
-
-- cannot crash the platform core  
-- cannot corrupt the unified device model  
-- cannot leak invalid state into other integrations  
-
-This supports long-term stability in heterogeneous environments.
-
----
+This tests a particular failure path. Stronger claims of isolation under load or under an adversarial failure require evidence from the deployed runtime.
 
 ## Plugin Testing and Validation Workflow
 
-Plugins are validated and tested through a **repeatable workflow**.
+A repeatable workflow can combine contract checks, controlled runtime tests, simulated lifecycle events and tests of actions against a non-production environment. Each check should record the plugin version, configuration, input and expected output, including a previously supported message.
 
-This workflow includes:
-
-- static contract checks  
-- runtime validation in controlled environments  
-- safe execution of device actions  
-- lifecycle simulation without production side effects  
-
-The goal is to surface integration errors **before deployment**,
-rather than after devices are already connected.
-
-This significantly reduces onboarding risk for new device families.
-
----
+<span id="lessons-learned"></span>
 
 ## Scalability Characteristics
 
-The plugin system is designed to scale both technically and organizationally.
+Independent deployment, stateless execution where feasible, idempotent operations and asynchronous delivery of state changes are reference options. They can reduce coupling, at the cost of explicit handling of retries, ordering and queue limits. The consequences must be measured in the relevant deployment.
 
-Technical scalability is achieved through:
-
-- isolated execution contexts  
-- stateless plugin design where possible  
-- idempotent lifecycle phases  
-- event-driven state propagation  
-- independent deployment of integrations  
-
-Organizational scalability is achieved through:
-
-- explicit integration contracts  
-- repeatable onboarding workflows  
-- minimal coupling between teams  
-- predictable failure modes  
-
-This makes the platform resilient to ecosystem growth.
-
----
-
-## Lessons Learned
-
-Key architectural lessons from this plugin system:
-
-- Plugins must be governed, not just loaded.  
-- Runtime contracts prevent long-term integration decay.  
-- Context isolation is essential in heterogeneous platforms.  
-- Unified models protect downstream consumers.  
-- Declarative integration surfaces reduce frontend complexity.  
-- Repeatability beats one-off integrations.  
-
----
-
-## SAFE Disclosure
-
-This case study intentionally omits:
-
-- product identifiers and company references  
-- real plugin APIs, flags, and command names  
-- proprietary protocols and implementation details  
-
-The focus is exclusively on:
-
-- architectural governance  
-- plugin lifecycle design  
-- runtime contracts and isolation  
-- transferable platform engineering principles  
+[Operations and testing](operations.md) · [Back to the Unified Backend Platform case study](index.md)

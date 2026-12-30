@@ -18,11 +18,17 @@ class Document(HTMLParser):
         self.ids: set[str] = set()
         self.duplicates: set[str] = set()
         self.references: list[str] = []
+        self.article_links: list[str] = []
+        self.in_article = False
         self.missing_alt = 0
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "article":
+            self.in_article = True
+        if self.in_article and tag == "a" and attrs.get("href"):
+            self.article_links.append(attrs["href"])
         identifier = attrs.get("id")
         if identifier:
             if identifier in self.ids:
@@ -41,6 +47,10 @@ class Document(HTMLParser):
         if attrs.get("srcset") and "data:" not in attrs["srcset"]:
             self.references.extend(item.strip().split()[0]
                                    for item in attrs["srcset"].split(",") if item.strip())
+
+    def handle_endtag(self, tag):
+        if tag == "article":
+            self.in_article = False
 
 
 def check(site: Path) -> None:
@@ -81,6 +91,35 @@ def check(site: Path) -> None:
             errors.add(f"{relative}: {document.missing_alt} images without an alt attribute")
         for resource in document.references:
             validate(path, resource)
+
+    # A valid link can still serve the wrong language. Check the actual target.
+    for prefix, filename in (("", "Luca-Atella-CV.pdf"), ("it", "Luca-Atella-CV-IT.pdf")):
+        expected = site / "assets" / "cv" / filename
+        if not expected.is_file() or not expected.read_bytes().startswith(b"%PDF-"):
+            errors.add(f"Missing or invalid CV: {filename}")
+        for slug in ("", "contact", "cv"):
+            source = site / prefix / slug / "index.html"
+            if source not in documents:
+                errors.add(f"Missing page: {source}")
+                continue
+            targets = {(source.parent / unquote(urlsplit(ref).path)).resolve()
+                       for ref in documents[source].references if "Luca-Atella-CV" in ref}
+            if targets != {expected.resolve()}:
+                errors.add(f"{source}: expected only {filename} as the CV download")
+        for slug in ("", "profile", "case-studies"):
+            source = site / prefix / slug / "index.html"
+            for project in ("unified-backend", "importspy", "humax-guardian"):
+                target = site / prefix / "case-studies" / project
+                if source not in documents or not any(
+                    (source.parent / urlsplit(ref).path).resolve() == target.resolve()
+                    for ref in documents[source].article_links
+                ):
+                    errors.add(f"{source}: missing project link to {project}")
+
+    legacy = site / "assets" / "Luca-Atella-CV.pdf"
+    linked = legacy.parent / "cv" / legacy.name
+    if not legacy.is_file() or not linked.is_file() or legacy.read_bytes() != linked.read_bytes():
+        errors.add("English CV copies differ")
 
     css_files = sorted(site.rglob("*.css"))
     for path in css_files:

@@ -8,6 +8,8 @@ schema_type: "TechArticle"
 
 # ImportSpy — Architettura
 
+Come si garantisce che il codice controllato sia quello che l’applicazione ha deciso di caricare?
+
 ImportSpy separa **la raccolta di informazioni sul modulo**, **la decisione sulla conformità alle policy** e **l’esecuzione**. Ogni passaggio ha un diverso confine di fiducia. Questa separazione permette a sviluppatori, pipeline CI e sistemi di plugin di usare il risultato senza rendere l’esecuzione una conseguenza implicita della validazione.
 
 Il [case study](index.md) presenta il contesto; questa pagina approfondisce i compromessi architetturali di **ImportSpy 0.5.0**.

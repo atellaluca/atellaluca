@@ -1,242 +1,92 @@
 ---
 title: "Fleet Telemetry Architecture | Real-Time GPS and CAN Bus Backend"
-description: "Architecture deep dive for a real-time fleet telemetry backend with GPS tracking, CAN bus normalization, event-driven processing, APIs and secure communication."
+description: "Reference architecture for GPS and CAN bus telemetry: ingestion, normalization, event distribution, access control and failure diagnosis."
 image: "assets/luca-atella-software-architect-backend-platform-engineer.png"
 image_alt: "Fleet telemetry architecture for real-time GPS and CAN bus backend"
 schema_type: "TechArticle"
 ---
 
-# Architecture  
-## End-to-End Real-Time Fleet Telemetry Backend (SAFE)
+# Telemetry backend architecture
 
-This system is a **real-time telemetry backend** designed to ingest, normalize, validate,
-and expose fleet data from heterogeneous tracking devices.
+For the [80-tracker project](index.md), I separated connections, message interpretation and access to readings. Each step supports a distinct diagnostic check.
 
-It is structured as an event-driven pipeline with explicit separation between:
+The production experience described in the case study is separate from the reference architecture in this article. Event routing, stream processing and scaling strategies illustrate options for similar systems; the diagrams omit internal protocols and deployment details.
 
-- ingestion over persistent connections  
-- protocol adaptation and parsing  
-- normalization into a unified event model  
-- runtime validation and governance  
-- pub/sub routing for fan-out  
-- query and streaming interfaces for clients  
-
-The architecture is presented in a SAFE form, focusing on transferable patterns
-rather than implementation-specific details.
-
----
-
-## High-Level Architecture
-
-At a high level, the system consists of:
-
-- **Ingestion Gateway** for persistent connections and protocol adapters  
-- **Normalization & Validation** to enforce a unified telemetry contract  
-- **Event Bus (Pub/Sub)** to decouple producers and consumers  
-- **Processing Workers** for state aggregation, alerts, and analytics  
-- **Service Layer** providing REST APIs and real-time streams  
-
-```mermaid
-flowchart TB
-  DEV[Tracking Devices] --> NET[Mobile Networks]
-  NET --> ING[Ingestion Gateway - Persistent Connections]
-
-  ING --> ADAPT[Protocol Adapters - Parsing and Framing]
-  ADAPT --> NORM[Normalization - Unified Telemetry Model]
-  NORM --> VAL[Validation - Runtime Contracts]
-  VAL --> BUS[Event Bus - PubSub]
-
-  BUS --> STATE[State Aggregation - Current Fleet State]
-  BUS --> ALERT[Alerting and Rules]
-  BUS --> ANALYT[Analytics and Reporting]
-
-  STATE --> API[Service Layer - REST APIs]
-  ANALYT --> API
-  ALERT --> API
-
-  API --> UI[Frontends and Dashboards]
-  API --> INT[External Integrations]
-  BUS --> STREAM[Real-time Streams]
-  STREAM --> UI
-
-```
-
----
+<span id="end-to-end-real-time-fleet-telemetry-backend"></span><span id="protocol-adaptation-and-parsing"></span>
 
 ## Ingestion Gateway and Persistent Connections
 
-The ingestion gateway terminates persistent connections from telemetry sources.
+A socket connection transports messages, while the component that knows the protocol reconstructs frames and extracts GPS and CAN fields. An active connection does not establish that the reading was interpreted correctly.
 
-Design considerations include:
+For a reference gateway, intermittent mobile networks, message bursts, acknowledgements and bounded queues are important constraints. Flow control and recovery after disconnection need to be designed and tested; persistent connections alone do not guarantee low latency.
 
-- handling intermittent connectivity  
-- supporting high-frequency message bursts  
-- minimizing handshake overhead  
-- acknowledging messages and controlling flow  
-- providing backpressure under load  
-
-Protocol-specific logic is isolated into adapter components
-to keep the gateway stable while supporting heterogeneous sources.
-
----
-
-## Protocol Adaptation and Parsing
-
-A dedicated adapter layer handles:
-
-- message framing and parsing  
-- protocol-specific field extraction  
-- preliminary sanity checks  
-- conversion into an internal intermediate representation  
-
-Adapters are intentionally isolated to prevent vendor/protocol complexity
-from leaking into the core pipeline.
-
----
+<span id="runtime-validation-and-governance"></span>
 
 ## Unified Telemetry Model and Normalization
 
-All telemetry is normalized into a unified model that standardizes:
+To compare readings from different sources, the normalized record can contain a stable source identifier, observation time, reception time, measurement units, event type and schema version. For example, before comparing speed readings I check the unit and the time they refer to.
 
-- identifiers (fleet, vehicle, device)  
-- timestamps and ordering semantics  
-- units of measure and naming conventions  
-- event types and payload structure  
-- schema versioning  
+Runtime validation can check required fields, types, permissible ranges and schema versions. A structurally valid but semantically incorrect reading still requires comparison with known input. Invalid events should be reported with diagnostics without being promoted to valid current state.
 
-Normalization occurs early so that downstream consumers operate on stable semantics
-and remain insulated from upstream changes.
+<span id="service-layer-query-and-streaming-interfaces"></span>
 
----
+## Persistence and query interfaces
 
-## Runtime Validation and Governance
+In the original project the normalized data was stored and exposed through REST APIs. When a client shows an earlier position, I compare the stored record with the API response: this identifies the step requiring investigation.
 
-Before events enter the core event bus,
-they are validated against explicit runtime contracts.
+The reference model also allows real-time streams or subscriptions for live dashboards. These interfaces must share the same interpretation of the underlying state with REST.
 
-Validation rules enforce:
+## From a reading to the current state
 
-- required structural fields  
-- type correctness  
-- acceptable ranges and invariants  
-- timestamp consistency  
-- schema version compatibility  
+This reference model distinguishes observation time from arrival time. It illustrates an option for systems similar to the Vemar backend using synthetic values.
 
-Invalid events are rejected early and translated into structured diagnostics.
+| Event | Observed | Received | Expected result |
+| --- | --- | --- | --- |
+| A | 10:02 | 10:03 | Update current state |
+| B | 10:01 | 10:04 | Keep history without moving current state backwards |
+| A repeated | 10:02 | 10:05 | Avoid a second update |
 
-This prevents:
+Ordering by arrival would incorrectly favour B. Comparing observations requires reliable timestamps for the same source. Detecting retransmissions also requires stable event identity because distinct messages may share a timestamp.
 
-- silent data corruption  
-- propagation of invalid state  
-- downstream inconsistency across consumers  
+<span id="event-bus-and-fan-out"></span><span id="processing-pipelines"></span>
 
----
+## High-Level Architecture
 
-## Event Bus and Fan-Out
+```mermaid
+flowchart TB
+  A[Device connections] --> B[Protocol adapters]
+  B --> C[Normalization and validation]
+  C --> D[Event bus]
+  D --> E[Current state]
+  D --> F[History and analytics]
+  D --> G[Notifications]
+  E --> H[Query API]
+  F --> H
+  D --> I[Live streams]
+```
 
-Validated events are published to an internal pub/sub bus.
+A gateway assembles messages from received socket data. An adapter interprets protocol fields; normalization assigns source, unit and time information. Separation distinguishes incomplete transmission from a formally valid but inconsistent reading.
 
-This provides:
-
-- decoupling between ingestion and consumers  
-- scalable fan-out to multiple services  
-- asynchronous processing of heavy workloads  
-- the ability to add new consumers without touching ingestion logic  
-
-The event bus becomes the stable backbone of the system.
-
----
-
-## Processing Pipelines
-
-Consumers of telemetry typically include:
-
-- **State aggregation**  
-  Maintain a current view of fleet state (location, last telemetry, status flags).
-
-- **Alerting and rule evaluation**  
-  Trigger notifications based on event patterns and thresholds.
-
-- **Historical analytics and reporting**  
-  Support time-window queries, trend analysis, and summaries.
-
-These pipelines remain independent and can be scaled separately.
-
----
-
-## Service Layer: Query and Streaming Interfaces
-
-The service layer exposes telemetry through two complementary surfaces:
-
-- **REST APIs**  
-  For historical queries, fleet state inspection, and integration workflows.
-
-- **Real-time streams**  
-  For live dashboards and reactive clients.
-
-This combination supports diverse client needs
-while keeping ingestion complexity hidden from consumers.
-
----
-
-## Security and Trust Boundaries
-
-The platform defines explicit trust boundaries:
-
-- authentication for ingestion clients  
-- scoped authorization for fleet resources  
-- isolation between tenant contexts  
-- controlled exposure of streaming interfaces  
-
-Security is treated as part of architecture,
-not as a peripheral concern.
-
----
+A pub/sub bus can route validated events to independent consumers for current state, notifications and historical analysis, while streams can support live dashboards. The cost is explicit handling of delays, duplicates, retries and recovery after interruptions. Each consumer needs a defined delivery and ordering policy.
 
 ## Resilience and Failure Modes
 
-The system is designed for unreliable networks and partial failures.
+With an intermittent source, the number of open connections says little about data freshness. I would compare the age of the last valid observation with the delay between reception and the update of current state. The first directs attention to the source, the second to processing capacity.
 
-Key resilience strategies include:
-
-- idempotent event handling where possible  
-- bounded retries and circuit-breaking strategies  
-- backpressure under load  
-- graceful degradation for unstable sources  
-- isolation of faulty adapters  
-- structured diagnostics and observability hooks  
-
-The objective is predictable behavior under stress.
-
----
+Bounded retries, idempotent handlers, backpressure and structured diagnostics are reference options for predictable degradation. Their effectiveness depends on the failure path, queue limits and measured processing behaviour.
 
 ## Scalability Strategy
 
-Scalability is achieved through:
+Independent scaling of a gateway and the consumers is one option. Partitioning events by source identifier may preserve per-device ordering, but a few busy devices can overload a single worker. A useful test is to slow one consumer and observe its queue depth and delays in the other streams.
 
-- stateless ingestion adapters (where feasible)  
-- horizontal scaling of ingestion gateways  
-- independent scaling of processing consumers  
-- partitioning by fleet, vehicle, or device identifiers  
-- asynchronous fan-out via pub/sub  
+The project’s 80 trackers are a scope figure, not evidence that these scaling or resilience properties were verified under a specified workload.
 
-This allows growth in telemetry volume
-without forcing tight coupling or monolithic scaling.
+## Security and Trust Boundaries
 
----
+Identifying the device transmitting a reading and authorizing the client querying it are distinct decisions. In the proposed model, service endpoints check which fleet resources the requester can access; live subscriptions need the same scope checks. Where separate tenant contexts are required, test their isolation explicitly. This is a security requirement for the proposed model, not an audit of the production project.
 
-## SAFE Disclosure
+## Technical scope
 
-This case study intentionally omits:
+The reference design omits proprietary protocols and message formats, tracker brands and models, customer identifiers and deployment-specific information.
 
-- product identifiers and company references  
-- tracker brands and hardware models  
-- proprietary protocols and message formats  
-- implementation-specific deployment details  
-
-The focus is exclusively on:
-
-- architectural patterns for real-time telemetry ingestion  
-- normalization and runtime validation  
-- event-driven fan-out and service interfaces  
-- transferable reliability and scalability principles  
+[My diagnostic method](../../methodology.md) · [Back to the telemetry case study](index.md)

@@ -75,12 +75,12 @@ additional disclosure.
 | --- | --- |
 | `README.md`, `mkdocs.yml` | Project context, navigation, Material theme, i18n, extensions, hooks, and CSS. |
 | `pyproject.toml`, `poetry.lock` | Poetry configuration and locked dependencies; Python >=3.13, CI on 3.13. |
-| `docs/` | Bilingual content, eight case-study directories, assets, CV sources, `CNAME`, robots, and image sitemap. |
+| `docs/` | Bilingual content, case-study directories, assets, CV sources, `CNAME`, robots, and image sitemap. |
 | `docs/stylesheets/` | Portfolio and services layouts, responsive styling, CV and print rules. |
 | `overrides/main.html`, `overrides/404.html` | Titles, social metadata, JSON-LD, and the custom error page. |
 | `hooks/seo.py` | Services localization, search exclusions, canonical handling, sitemap/gzip, hreflang, and legacy redirects. |
 | `scripts/` | SEO, static-site and browser checks, plus CV PDF export scripts. |
-| `.github/workflows/deploy.yml` | Locked dependency installation, strict build, SEO validation, then publication of the validated site. |
+| `.github/workflows/deploy.yml` | Locked dependency installation, strict build, SEO and static checks, then publication of the validated site. |
 | `reports/seo/` | Previous audits and indexing-recovery reports. |
 | `site/` | Ignored, generated build output; never edit it manually. |
 
@@ -126,23 +126,20 @@ basic article accessibility. They intercept the production origin to serve the
 local build; fonts and Mermaid's CDN still need network access. Optional review
 screenshots: `--screenshots /tmp/portfolio-qa`.
 
-CI currently enforces the strict build and SEO check only; do not assume the
-static-site or browser checks ran in CI. These checks do not establish full
+CI enforces the strict build, SEO and static checks. Run browser checks locally. These checks do not establish full
 accessibility compliance, translation equivalence, or professional claim accuracy.
 Report actual commands and outcomes; never claim an unexecuted check passed.
 Separate pre-existing failures, new regressions, and environment limitations.
 
 For authorized CV changes:
 
-1. Keep `docs/cv.md`, `docs/cv.it.md`, and the separately maintained English print
-   source `docs/cv-pdf.md` consistent. Both languages currently link the same
-   English PDF; there is no separate Italian print source.
-2. With Playwright and Chromium available, run:
-   `poetry run python scripts/export_cv_pdf.py`.
-   It builds `site/cv-pdf/index.html`, prints A4 through Chromium, writes
-   `docs/assets/Luca-Atella-CV.pdf`, and copies it to the linked path
-   `docs/assets/cv/Luca-Atella-CV.pdf`.
-3. Inspect the PDF content and pagination and verify both copies match. Rebuild
+1. Keep both online CVs and both print sources (`docs/cv-pdf.md` and
+   `docs/cv-pdf.it.md`) aligned. Link each locale to its own PDF.
+2. Run `poetry run python scripts/export_cv_pdf.py` with Chromium installed.
+   This builds the site and prints English and Italian A4 files to
+   `docs/assets/cv/Luca-Atella-CV.pdf` and `docs/assets/cv/Luca-Atella-CV-IT.pdf`.
+   It preserves the original English copy at `docs/assets/Luca-Atella-CV.pdf`.
+3. Inspect the PDF content and pagination and verify both English copies match. Rebuild
    with `poetry run mkdocs build --strict` afterward: the export builds before
    writing the PDFs, so its initial site output contains the previous assets.
    Run the SEO/static checks and the browser check when relevant.

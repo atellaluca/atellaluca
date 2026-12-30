@@ -1,92 +1,35 @@
 ---
-title: "Runtime Compatibility for Italian Tax Applications | Case Study"
-description: "Professional intervention by Luca Atella on Java runtime isolation and compatibility for Agenzia delle Entrate desktop applications in an accounting firm."
+title: "Migrating tax applications | Two accounting firms"
+description: "How I resolved Java version conflicts and applied the same approach to migrate tax software at a second accounting firm."
 image: "assets/luca-atella-software-architect-backend-platform-engineer.png"
 image_alt: "Case study on runtime isolation and legacy application compatibility"
 schema_type: "TechArticle"
 ---
 
-# Runtime Compatibility and Isolation for Agenzia delle Entrate Applications
+# Moving a workstation while retaining access to tax applications
 
-- **Type:** professional intervention on a legacy operational environment
-- **Context:** accounting firm, tax filing tools and compliance-related workflows
-- **Role:** technical diagnosis, runtime isolation, coexistence verification
-- **Technologies:** Windows · Java runtime · JNLP · LaunchAnywhere · Desktop Telematico / Entratel
+I completed a Windows workstation migration at an accounting firm. To transfer applications from the Italian Revenue Agency, I adapted a procedure I had developed at another firm. Both firms needed to continue working with records from previous tax years.
 
----
+## The first firm and the Java version conflict
 
-## Summary
+One workstation ran IRAP applications for 2019–2021, ISA, Desktop Telematico and Entratel. Some required different versions of Java, the software environment they run in. Changing the system default to launch one application could prevent another from working.
 
-- **Context:** an accounting firm needed to keep Agenzia delle Entrate applications from different years usable in the same Windows environment.
-- **My role:** I diagnosed the incompatibilities, isolated Java runtimes per application, and verified coexistence across the tools.
-- **Problem:** one global Java configuration could not satisfy every application; fixing one program could break another.
-- **Intervention:** I separated runtimes, startup modes, and the specific requirements of Desktop Telematico / Entratel, including TLS and truststore needs.
-- **Observed result:** newer and historical applications could coexist in the same working environment without depending on a single global Java setup.
+I traced how each program started and which Java version it used. The acceptance criterion was that staff could switch between applications without reconfiguring the workstation each time.
 
----
+## Verifying that the applications could run side by side
 
-## Operational Context
+I assigned each application its own Java runtime and configured JNLP launchers separately from applications packaged with LaunchAnywhere. For Desktop Telematico and Entratel I also considered TLS connection requirements and the trusted certificate store.
 
-The environment was Windows and included applications from different years and families, including:
+I then cross-checked the applications. Software for different tax years could run on the same Windows system independently of a single global Java configuration.
 
-- IRAP 2019-2021;
-- ISA;
-- Desktop Telematico / Entratel;
-- other applications with different Java dependencies.
+## Moving to a new workstation at the second firm { #reuse }
 
-The need was not to build a new product, but to preserve operational continuity for tools already used by the firm.
+The second firm needed to move the working environment to a different computer. Access to the records depended on transferring the applications that could read them, along with their dependencies and launch settings.
 
----
+I adapted the isolation procedure to the new workstation and completed the migration, including the tax applications. My work at the first firm helped me distinguish application-specific settings from those that depended on the destination computer.
 
-## Problem
+This engagement covered technical compatibility. Read more about [how I approach workstation migrations](../../about.md#continuity).
 
-The applications did not share the same runtime requirements. A global Java configuration could make one program work while breaking another.
+**Replacing a workstation?** Tell me which applications must remain available and when downtime would cause the most disruption. Application names are enough for a first conversation. Please leave out client data.
 
-The problem involved:
-
-- different Java versions;
-- different launch modes;
-- applications started through JNLP;
-- applications packaged with LaunchAnywhere;
-- specific communication, TLS and truststore requirements for Desktop Telematico / Entratel.
-
----
-
-## My Intervention
-
-I worked on diagnosis, isolation, and verification:
-
-- isolated Java runtimes per application;
-- handled JNLP and LaunchAnywhere startup differences;
-- treated Desktop Telematico / Entratel requirements separately;
-- removed the dependency on a single global Java configuration;
-- ran cross-checks to verify application functionality and coexistence.
-
----
-
-## Skills Demonstrated
-
-This intervention shows a method that also applies to larger software systems:
-
-- diagnosing incompatibilities in legacy environments;
-- managing and isolating dependencies;
-- integrating third-party software;
-- paying attention to regressions;
-- supporting operational continuity;
-- choosing interventions proportionate to the client’s needs.
-
----
-
-## Scope
-
-The work concerns infrastructure, compatibility, and coexistence of tools used for tax filing workflows.
-
-It does not imply tax consulting, regulatory certification, auditor work, or compliance officer responsibilities. Runtime isolation is not presented as a guarantee of security, legal compliance, or official support for legacy applications.
-
----
-
-## Method Connection
-
-This case is different from backend projects, but it follows the same principle: governing the relationships between components, dependencies, and execution environments while considering the effects of changes on the whole system.
-
-The same thread appears in [ImportSpy](../importspy/index.md), where static preflight and policy evaluation produce structured admission decisions before explicit Python execution, and in the [Cloud-Portable Fleet Management Platform](../cloud-portable-fleet-platform/index.md), where application logic is separated from infrastructure services.
+[Email me](mailto:info@atellaluca.com?subject=Migrazione%20workstation){ .md-button .md-button--primary } [Other ways to reach me](../../contact.md)

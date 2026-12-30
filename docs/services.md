@@ -11,11 +11,12 @@ hide:
 <div class="portfolio-services" markdown>
 <p class="portfolio-eyebrow">PROFESSIONAL SERVICES · BASILICATA & REMOTE</p>
 
-# Technology that supports real work.
+# Software, integration and business continuity
 
-<p class="services-lead">IT infrastructure, software and automation tailored to independent professionals, professional firms, small and medium-sized businesses and engineering teams.</p>
+<p class="services-lead">I help businesses and professional firms when their tools slow work down or need replacing.</p>
 
-I am **Luca Atella, Software Architect and Backend Engineer**. I start with **your existing workflows, the data you need to protect and the problems you need to solve**. From planning to implementation and verification, I focus on maintainability, security, practical costs and room to grow.
+If two departments re-enter the same data, I assess how to connect their applications. When replacing a workstation, I identify which programs, files and permissions people need to resume work. We compare options, costs and acceptance checks before deciding how to proceed.
+
 
 [Discuss your needs](mailto:info@atellaluca.com?subject=IT%20services%20enquiry){ .md-button .md-button--primary }
 [See selected projects](case-studies/index.md){ .md-button }
@@ -58,7 +59,7 @@ Business files and services should be available to authorized users and recovera
 <div class="portfolio-card" markdown>
 <p class="portfolio-eyebrow">02 · SUPPORT & OPTIMIZATION</p>
 
-### Diagnose issues and improve daily work
+### Workstation diagnostics and migration
 
 Slow computers, legacy applications and untested backups can interrupt daily work. I diagnose the issue, improve equipment worth keeping, and help establish predictable operations.
 
@@ -86,12 +87,12 @@ When applications cannot exchange information, or teams repeatedly copy data by 
 
 <p class="portfolio-stack">Python · FastAPI · REST APIs · Docker · AWS</p>
 
-[Example: cloud-portable fleet platform →](case-studies/cloud-portable-fleet-platform/index.md)
+[How I integrated different devices into the Delis backend →](case-studies/unified-backend/index.md)
 </div>
 <div class="portfolio-card" markdown>
 <p class="portfolio-eyebrow">04 · AI & AUTOMATION</p>
 
-### Reduce repetitive work, responsibly
+### Automation and document analysis
 
 I evaluate whether conventional automation or AI could help classify, extract, organize or retrieve information, taking the business data involved into account. Work starts with a feasibility assessment and a prototype to check benefits and limitations.
 
@@ -128,6 +129,16 @@ I build and test the agreed solution, including access and recovery checks where
 Practical documentation, handover and, if needed, separately agreed maintenance.
 </div>
 </div>
+
+## What happens during a workstation migration?
+
+**Before migration.** We identify essential applications, data locations and acceptable downtime. I check drive health and, for laptops, battery wear. We agree on what to keep, replace or upgrade.
+
+**During migration.** I keep a recovery copy and check that user permissions, network shares and application dependencies transfer correctly. For server work, I also check remote access and backup destinations.
+
+**Before handover.** We open a representative file, run a routine task and test recovery of a sample file from the agreed backup. I document any unresolved issues and the steps for reverting the change.
+
+[Field work · Completed migration at an accounting firm →](about.md#continuity)
 
 ## Work you can review
 

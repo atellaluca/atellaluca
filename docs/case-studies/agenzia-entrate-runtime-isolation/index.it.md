@@ -1,92 +1,35 @@
 ---
-title: "Compatibilità runtime Agenzia delle Entrate | Caso Studio"
-description: "Intervento di Luca Atella su compatibilità e isolamento dei runtime Java per applicativi Agenzia delle Entrate in uno studio commercialista."
+title: "Migrazione degli applicativi fiscali | Due studi di commercialisti"
+description: "Come ho risolto le incompatibilità tra versioni di Java e completato la migrazione degli applicativi fiscali in un secondo studio di commercialisti."
 image: "assets/luca-atella-software-architect-backend-platform-engineer.png"
 image_alt: "Caso studio su isolamento runtime e compatibilità applicativi legacy"
 schema_type: "TechArticle"
 ---
 
-# Compatibilità e isolamento dei runtime per gli applicativi Agenzia delle Entrate
+# Migrare una postazione senza perdere l’accesso agli applicativi fiscali
 
-- **Tipo:** intervento professionale su ambiente operativo legacy
-- **Contesto:** studio commercialista, adempimenti fiscali e strumenti di compliance
-- **Ruolo:** diagnosi tecnica, isolamento runtime, verifica di coesistenza
-- **Tecnologie:** Windows · Java runtime · JNLP · LaunchAnywhere · Desktop Telematico / Entratel
+Ho completato la migrazione di una postazione Windows in uno studio di commercialisti. Per trasferire gli applicativi dell’Agenzia delle Entrate ho riutilizzato una procedura che avevo sviluppato in un altro studio. I due interventi avevano obiettivi diversi e un vincolo comune. Lo studio doveva poter lavorare anche sulle pratiche degli anni precedenti.
 
----
+## Il primo studio e il conflitto tra versioni di Java
 
-## Sintesi
+Sulla stessa postazione convivevano programmi per diverse annualità, tra cui IRAP 2019–2021, ISA e gli strumenti Desktop Telematico ed Entratel. Alcuni richiedevano versioni diverse di Java, l’ambiente software che permette di eseguirli. Cambiare la versione predefinita di Windows per avviare un programma poteva impedire il funzionamento di un altro.
 
-- **Contesto:** uno studio commercialista doveva mantenere utilizzabili applicativi Agenzia delle Entrate di diverse annualità nello stesso ambiente Windows.
-- **Mio ruolo:** ho analizzato le incompatibilità, isolato i runtime Java per applicazione e verificato la coesistenza degli strumenti.
-- **Problema:** una configurazione Java globale non soddisfaceva tutti gli applicativi; sistemare un programma poteva compromettere gli altri.
-- **Intervento:** ho separato runtime, modalità di avvio e requisiti specifici di Desktop Telematico / Entratel, incluse esigenze TLS e truststore.
-- **Risultato osservato:** gli applicativi nuovi e storici hanno potuto coesistere nello stesso ambiente di lavoro senza dipendere da una singola configurazione Java globale.
+Ho quindi esaminato come si avviava ogni applicazione e quale versione di Java utilizzava. Il criterio di riuscita era poter passare da un programma all’altro senza dover riconfigurare la postazione ogni volta.
 
----
+## Come ho verificato la coesistenza dei programmi
 
-## Contesto Operativo
+Ho associato a ciascun applicativo il proprio ambiente Java e configurato separatamente i programmi avviati tramite JNLP e quelli distribuiti con LaunchAnywhere. Per Desktop Telematico ed Entratel ho considerato anche i requisiti delle connessioni TLS e dell’archivio dei certificati attendibili.
 
-L’ambiente era Windows e includeva applicativi di annualità e famiglie diverse, fra cui:
+Dopo le modifiche ho eseguito verifiche incrociate sugli applicativi. I programmi di annualità diverse hanno potuto funzionare sullo stesso sistema Windows senza dipendere da un’unica configurazione globale di Java.
 
-- IRAP 2019-2021;
-- ISA;
-- Desktop Telematico / Entratel;
-- altri applicativi con dipendenze Java differenti.
+## La migrazione nel secondo studio { #reuse }
 
-La necessità non era progettare un nuovo sistema, ma garantire continuità operativa a strumenti già usati nello studio.
+Questa volta occorreva trasferire l’ambiente di lavoro su un altro computer. Oltre ai dati servivano i programmi in grado di utilizzarli, con le rispettive dipendenze e modalità di avvio.
 
----
+Ho adattato la procedura di isolamento alla configurazione della nuova postazione e completato la migrazione, compresi gli applicativi fiscali. L’esperienza del primo intervento mi ha permesso di distinguere quali impostazioni riguardavano il singolo programma e quali dipendevano dal computer di destinazione.
 
-## Problema
+L’intervento ha riguardato la compatibilità tecnica dei programmi. Per approfondire il mio lavoro con gli studi professionali puoi leggere [come pianifico le migrazioni](../../about.md#continuity).
 
-Gli applicativi non condividevano gli stessi requisiti di runtime. Una configurazione Java globale poteva far funzionare un programma e bloccarne un altro.
+**Stai sostituendo una postazione dello studio?** Indicami quali programmi devono restare disponibili e in quali periodi un fermo creerebbe più difficoltà. Per il primo confronto bastano i nomi degli applicativi, senza dati dei clienti.
 
-Il problema coinvolgeva:
-
-- versioni Java diverse;
-- modalità di avvio differenti;
-- applicazioni avviate via JNLP;
-- applicazioni impacchettate con LaunchAnywhere;
-- requisiti specifici di comunicazione, TLS e truststore per Desktop Telematico / Entratel.
-
----
-
-## Intervento Personale
-
-Ho lavorato su diagnosi, isolamento e verifica:
-
-- isolamento dei runtime Java per applicazione;
-- gestione delle specificità di avvio legate a JNLP e LaunchAnywhere;
-- trattamento separato delle esigenze di Desktop Telematico / Entratel;
-- rimozione della dipendenza da un’unica configurazione Java globale;
-- verifiche incrociate di funzionamento e coesistenza degli applicativi.
-
----
-
-## Competenze Dimostrate
-
-Questo intervento mostra un metodo applicabile anche a sistemi software più ampi:
-
-- diagnosi delle incompatibilità in ambienti legacy;
-- gestione e isolamento delle dipendenze;
-- integrazione di software di terze parti;
-- attenzione alle regressioni;
-- supporto alla continuità operativa;
-- scelta di interventi proporzionati alle necessità del cliente.
-
----
-
-## Perimetro
-
-Il lavoro riguarda infrastruttura, compatibilità e coesistenza degli strumenti utilizzati per gli adempimenti fiscali.
-
-Non riguarda consulenza fiscale, certificazione di conformità normativa, attività da auditor o responsabilità da compliance officer. L’isolamento dei runtime non è presentato come garanzia di sicurezza, conformità normativa o supporto ufficiale degli applicativi legacy.
-
----
-
-## Collegamento al Metodo
-
-Questo caso è diverso dai progetti backend, ma segue lo stesso principio: governare le relazioni fra componenti, dipendenze e ambiente di esecuzione considerando gli effetti delle modifiche sull’intero sistema.
-
-Lo stesso filo conduttore appare in [ImportSpy](../importspy/index.md), dove preflight statico e valutazione delle policy producono decisioni strutturate di ammissione prima dell’esecuzione esplicita di codice Python, e nella [Piattaforma Fleet Cloud-Portable](../cloud-portable-fleet-platform/index.md), dove la logica applicativa è separata dai servizi infrastrutturali.
+[Scrivimi](mailto:info@atellaluca.com?subject=Migrazione%20workstation){ .md-button .md-button--primary } [Altri modi per contattarmi](../../contact.md)

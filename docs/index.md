@@ -1,6 +1,6 @@
 ---
 title: "Luca Atella | Software Architect & Backend Engineer"
-description: "Luca Atella, Software Architect and Python backend engineer based in Italy. Explore FastAPI, AWS and IoT projects, architecture case studies and CV."
+description: "Luca Atella, Software Architect & Backend Engineer in Italy. Python frameworks, IoT integration, AWS platforms and systems engineering."
 image: "assets/luca-atella-portrait.jpg"
 image_alt: "Portrait of Luca Atella, Software Architect and Backend Engineer"
 schema_type: "ProfilePage"
@@ -12,128 +12,118 @@ hide:
 <div class="portfolio-home" markdown>
 <div class="portfolio-hero" markdown>
 <div class="portfolio-hero-copy" markdown>
-<p class="portfolio-eyebrow">TECH LEAD · BACKEND ENGINEER · PLATFORM ENGINEER</p>
+<p class="portfolio-eyebrow">Software Architect &amp; Backend Engineer</p>
 
 # Luca Atella
 
-<p class="portfolio-lead">From architecture to software<br>that works in production.</p>
+<p class="portfolio-lead">I design Python backends, modular frameworks and APIs for distributed systems.</p>
 
-I design and build Python backends, APIs and cloud platforms directly. At [Vemar](https://www.vemarsas.it/en) I worked as Tech Lead, coordinating a 4-person team and building backend systems used in real operational contexts.
+At Vemar I led a team of four and built the [Delis backend framework](case-studies/unified-backend/index.md) to integrate IoT devices using different communication protocols. Today I design APIs and cloud services for companies and software teams. For [Studio Lambda](case-studies/cloud-portable-fleet-platform/index.md) I took a fleet management application from architecture to deployment on AWS.
 
 <p class="portfolio-location">Basilicata, Italy · Open to remote and hybrid work conversations</p>
 
-[Discuss an opportunity](contact.md){ .md-button .md-button--primary }
+[Discuss a project](contact.md){ .md-button .md-button--primary }
 [Explore the projects](#selected-projects){ .md-button }
 
-[Services for businesses](services.md) · [Read my CV](cv.md) · [LinkedIn](https://www.linkedin.com/in/luca-atella/) · [Versione italiana](/it/)
+[Services for businesses](services.md) · [Read my CV](cv.md) · [Versione italiana](/it/)
 
 </div>
 <div class="portfolio-identity" markdown>
 ![Portrait of Luca Atella, Software Architect and Backend Engineer](assets/luca-atella-portrait.jpg){ width="1032" height="1280" fetchpriority="high" loading="eager" decoding="async" }
-<p>Clear boundaries.<br>Reliable integrations.<br>Software that can evolve.</p>
+<p>Software Architect · Basilicata, Italy</p>
 </div>
 </div>
 
 <div class="portfolio-proof-grid" markdown>
 <div class="portfolio-proof" markdown>
-**Production experience**
+**50 employees**
 
-Fleet Management System used by [Studio Lambda](https://studiolambda.net/) for vehicle turnover management for 50 employees.
+use the [Studio Lambda platform](case-studies/cloud-portable-fleet-platform/index.md) to manage 15 shared vehicles.
 </div>
 <div class="portfolio-proof" markdown>
-**Tech Lead at Vemar**
+**80 trackers**
 
-Continuous technical coordination of a 4-person team, an infrastructure for 80 trackers, and the framework behind [delis.app](https://www.delis.app/).
+connected to the [telemetry backend](case-studies/fleet-tracking/index.md) I built at Vemar.
 </div>
 <div class="portfolio-proof" markdown>
-**Direct engineering and diagnosis**
+**4 team members**
 
-Backends, infrastructure, isolated runtimes and explicit contracts: from implementation to operational verification.
+under my [technical coordination](about.md) at Vemar, 2021–2024.
 </div>
 </div>
 
 ## Selected projects
 
-The problem, the design decisions and the resulting system. Each case study distinguishes production work, open-source projects and reference architectures.
-
 <div class="portfolio-card-grid" markdown>
 <div class="portfolio-card" markdown>
-<p class="portfolio-eyebrow">01 / PRODUCTION PLATFORM</p>
+<p class="portfolio-eyebrow">01 / Production framework</p>
 
-### Cloud-Portable Fleet Management Platform
+### Delis · Backend framework at Vemar
 
-**The context:** Fleet Management System used by Studio Lambda to manage vehicle turnover for 50 employees.
+At Vemar I conceived, designed, built and tested the backend framework for Delis. I isolated device protocols so new sensors could share authentication and data services.
 
-**The work:** FastAPI backend, React/TypeScript frontend, repository and storage abstraction, reproducible local development and actual AWS deployment.
+<p class="portfolio-stack">Python · Plugin · REST · WebSocket</p>
 
-<p class="portfolio-stack">Python · FastAPI · DynamoDB · S3 · Lambda</p>
-
-[Architecture and project decisions →](case-studies/cloud-portable-fleet-platform/index.md)
+[Explore the framework →](case-studies/unified-backend/index.md)
 </div>
 <div class="portfolio-card" markdown>
-<p class="portfolio-eyebrow">02 / VEMAR EXPERIENCE</p>
+<p class="portfolio-eyebrow">02 / Open source</p>
 
-### Real-Time Fleet Telemetry Backend
+### ImportSpy
 
-**The context:** infrastructure I personally designed and implemented at Vemar for 80 trackers.
+I designed and built an open-source tool for checking Python plugins before loading them. As its sole developer, I built the analysis engine that evaluates source code and dependencies against explicit policies and explains each decision.
 
-**The work:** socket communication, CAN bus data, persistence, normalization and REST APIs to make operational data available.
+<p class="portfolio-stack">Python · Policy-as-code · JSON · SARIF</p>
 
-<p class="portfolio-stack">Python · Socket · CAN bus · REST API</p>
-
-[Read the telemetry case study →](case-studies/fleet-tracking/index.md)
+[Follow a decision →](case-studies/importspy/index.md)
 </div>
 <div class="portfolio-card" markdown>
-<p class="portfolio-eyebrow">03 / OPEN-SOURCE PROJECT</p>
+<p class="portfolio-eyebrow">03 / Production platform</p>
 
-### ImportSpy 0.5 — Policy-as-code admission for Python
+### Studio Lambda · Python backend on AWS
 
-**The problem:** Python imports can execute code before a system decides whether a module and its dependencies satisfy policy.
+I separated application rules from DynamoDB and S3 access. The same FastAPI backend runs under Uvicorn locally and on AWS Lambda in production.
 
-**The work:** static preflight, dependency identity and evidence-based policy evaluation, with structured ADMIT / DENY decisions before explicit execution.
+<p class="portfolio-stack">FastAPI · React · AWS Lambda · DynamoDB</p>
 
-<p class="portfolio-stack">Python · Policy-as-code · Dependency policy · Developer tooling</p>
-
-[Read the ImportSpy case study →](case-studies/importspy/index.md)
+[Explore the platform →](case-studies/cloud-portable-fleet-platform/index.md)
 </div>
 <div class="portfolio-card" markdown>
-<p class="portfolio-eyebrow">04 / PROFESSIONAL INTERVENTION</p>
+<p class="portfolio-eyebrow">04 / Field work</p>
 
-### Runtime isolation for Italian tax applications
+### Tax applications at two accounting firms
 
-**The problem:** Agenzia delle Entrate applications from different years required Java runtimes and launch modes that could not be handled by one global setup.
+I completed a workstation migration that retained access to tax software for multiple years. I adapted the Java isolation approach I had developed at another firm.
 
-**The work:** isolated runtimes, JNLP/LaunchAnywhere handling, separate Desktop Telematico/Entratel treatment, and coexistence checks.
+<p class="portfolio-stack">Windows · Java · JNLP</p>
 
-<p class="portfolio-stack">Windows · Java runtime · JNLP · Entratel</p>
-
-[Read the compatibility case study →](case-studies/agenzia-entrate-runtime-isolation/index.md)
-</div>
-<div class="portfolio-card" markdown>
-<p class="portfolio-eyebrow">05 / GEOSPATIAL PIPELINE · UNPUBLISHED</p>
-
-### B3DO: Basilicata’s terrain in three dimensions
-
-A pipeline that turns public terrain datasets into 3D models: raster clipping, levels of detail, meshes and textures, through a command-line workflow.
-
-<p class="portfolio-stack">Python · GDAL · Rasterio · NumPy · PyVista</p>
-
-[From public data to 3D models →](case-studies/b3do/index.md)
-</div>
-<div class="portfolio-card" markdown>
-<p class="portfolio-eyebrow">06 / REFERENCE ARCHITECTURE</p>
-
-### Making IoT data useful for Digital Twins
-
-An edge-to-cloud architecture for integrating sensors, devices and heterogeneous sources: acquisition, aggregation and access to data through explicit boundaries.
-
-<p class="portfolio-stack">IoT · Edge/cloud · GraphQL · Data integration</p>
-
-[Explore the Digital Twin architecture →](case-studies/iot-data-aggregation-digital-twin/index.md)
+[See the compatibility checks →](case-studies/agenzia-entrate-runtime-isolation/index.md)
 </div>
 </div>
 
-[Explore all case studies →](case-studies/index.md)
+[All case studies](case-studies/index.md) · [Telemetry](case-studies/fleet-tracking/index.md) · [Embedded research](case-studies/humax-guardian/index.md) · [Digital twins](case-studies/iot-data-aggregation-digital-twin/index.md)
+
+## What I bring to a team
+
+<div class="portfolio-proof-grid" markdown>
+<div class="portfolio-proof" markdown>
+### Process analysis
+
+I work with users to identify manual steps, duplicated data and operations that need to remain available during a change.
+</div>
+<div class="portfolio-proof" markdown>
+### Architecture decisions
+
+I weigh the cost of adapting existing software against building and maintaining a new integration. I define contracts between the systems involved.
+</div>
+<div class="portfolio-proof" markdown>
+### Technical leadership
+
+At Vemar I defined APIs for frontend and backend integration and introduced Docker to make development environments reproducible across the team.
+</div>
+</div>
+
+[Professional services](services.md) · [My methodology](methodology.md) · [Technical profile](profile.md) · [Experience and certifications in my CV](cv.md) · [About me](about.md)
 
 ## Talks & Presentations { #talks-presentations }
 
@@ -145,43 +135,21 @@ An edge-to-cloud architecture for integrating sensors, devices and heterogeneous
 [Original presentation — Italian (PDF) →](assets/talks/importspy-gdg-basilicata-it.pdf) · [Event details](https://gdg.community.dev/events/details/google-gdg-basilicata-presents-flash-talks-arena/)
 </div>
 <div class="portfolio-proof" markdown>
-### Fleet Management — [CTE Matera](https://www.ctematera.it/) / Studio Lambda
+### Studio Lambda · MT Academy
 
-The Studio Lambda Fleet Management case study: vehicle turnover for 50 employees, application boundaries and AWS deployment.
+**21 May 2026 · [Casa delle Tecnologie Emergenti, Matera](https://www.ctematera.it/)** — I presented the fleet management application developed with Studio Lambda during MT Academy’s cloud programme. The company now uses the application in production.
 
 [Read the accompanying Fleet Management case study →](case-studies/cloud-portable-fleet-platform/index.md)
 </div>
 
-## What I bring to a team
-
-<div class="portfolio-proof-grid" markdown>
-<div class="portfolio-proof" markdown>
-### Backends and APIs
-
-Python, FastAPI, data modeling and modular systems. Clear boundaries between business logic, integrations and persistence.
-</div>
-<div class="portfolio-proof" markdown>
-### Cloud and operations
-
-AWS, Docker and Infrastructure as Code. Reproducible environments, deployment and observability designed alongside the application.
-</div>
-<div class="portfolio-proof" markdown>
-### Documented decisions
-
-Explicit contracts, understandable failures and reasoned choices. A system should be maintainable by the people who join later.
-</div>
-</div>
-
-[Professional services](services.md) · [My methodology](methodology.md) · [Technical profile](profile.md) · [Experience and certifications in my CV](cv.md) · [About me](about.md)
-
 <div class="portfolio-contact" markdown>
 <p class="portfolio-eyebrow">THE NEXT PROJECT</p>
 
-## Looking for a backend engineer or software architect?
+## Looking for a backend engineer or technical lead?
 
-I am interested in backend engineering, platform engineering and software architecture opportunities. Tell me about the product, the team and the problem to solve.
+I work with teams building Python platforms, integrating existing systems and bringing services into production. Tell me about your product and the first technical decision we would tackle together.
 
-[Get in touch by email](mailto:info@atellaluca.com){ .md-button .md-button--primary }
+[Email me](mailto:info@atellaluca.com){ .md-button .md-button--primary }
 [Download my CV as PDF](assets/cv/Luca-Atella-CV.pdf){ .md-button }
 
 Or [connect with me on LinkedIn](https://www.linkedin.com/in/luca-atella/).
