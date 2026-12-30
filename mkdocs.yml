@@ -1,5 +1,5 @@
 site_name: "Luca Atella"
-site_description: "Luca Atella portfolio: software architect and backend platform engineer focused on AWS, FastAPI, cloud-portable backend architecture, policy-as-code admission for Python, IoT and Digital Twin systems."
+site_description: "Luca Atella designs Python backends, AWS applications and connected systems. Explore production work, open-source tooling and embedded research."
 site_author: "Luca Atella"
 site_url: "https://profile.atellaluca.com/"
 
@@ -45,24 +45,24 @@ plugins:
           name: Italiano
           build: true
           site_name: "Luca Atella"
-          site_description: "Portfolio di Luca Atella: software architect e backend platform engineer lucano, focalizzato su AWS, FastAPI, architetture backend cloud-portable, controllo di ammissione Python con policy-as-code, IoT e Digital Twin."
+          site_description: "Luca Atella progetta backend Python, applicazioni AWS e sistemi connessi. Progetti in produzione, strumenti open source e ricerca embedded."
           nav_translations:
             Home: Home
-            About: Chi sono
+            Experience: Esperienza
             Methodology: Metodo
             Services: Servizi
-            Case Studies: Casi Studio
+            Case Studies: Casi studio
             Overview: Panoramica
-            Cloud-Portable Fleet Management Platform: Piattaforma Fleet Cloud-Portable
+            Studio Lambda · Fleet management: Studio Lambda · Gestione della flotta
             Architecture: Architettura
-            Unified Backend for Heterogeneous Data Sources (SAFE): Backend Unificato per Sorgenti Eterogenee
-            Plugin System (Deep Dive): Sistema Plugin
-            Declarative UI Schema (Widget DSL): Schema UI Dichiarativo
-            Operations & DX: Operations e Developer Experience
+            Unified Backend Platform: Unified Backend Platform
+            Plugin System (Deep Dive): Sistema di plugin
+            Declarative UI Schema (Widget DSL): Interfacce dichiarative
+            Operations & DX: Ambienti e collaudo
             IoT Data Aggregation Architecture for Digital Twin Systems: Architettura IoT per Digital Twin
-            End-to-End Real-Time Fleet Telemetry Backend (SAFE): Backend Telemetria Fleet Real-Time
-            Runtime Compatibility and Isolation for Agenzia delle Entrate Applications: Compatibilità runtime Agenzia delle Entrate
-            Profile: Profilo
+            Real-Time Fleet Telemetry: Telemetria della flotta
+            Tax software migration: Migrazione degli applicativi fiscali
+            Expertise: Competenze
             CV: CV
             Contact: Contatti
 
@@ -87,41 +87,34 @@ extra_css:
 
 nav:
   - Home: index.md
-  - About: about.md
+  - Expertise: profile.md
+  - Experience: about.md
   - Methodology: methodology.md
   - Services: services.md
 
   - Case Studies:
       - Overview: case-studies/index.md
-      - Cloud-Portable Fleet Management Platform:
+      - Studio Lambda · Fleet management:
           - Overview: case-studies/cloud-portable-fleet-platform/index.md
-      - ImportSpy:
-          - Overview: case-studies/importspy/index.md
-          - Architecture: case-studies/importspy/architecture.md
-
-      - B3DO:
-          - Overview: case-studies/b3do/index.md
-
-      - Unified Backend for Heterogeneous Data Sources (SAFE):
+      - Unified Backend Platform:
           - Overview: case-studies/unified-backend/index.md
           - Architecture: case-studies/unified-backend/architecture.md
           - Plugin System (Deep Dive): case-studies/unified-backend/plugin-system.md
           - Declarative UI Schema (Widget DSL): case-studies/unified-backend/ui-schema.md
           - Operations & DX: case-studies/unified-backend/operations.md
-
-      - IoT Data Aggregation Architecture for Digital Twin Systems:
-          - Overview: case-studies/iot-data-aggregation-digital-twin/index.md
-
-      - End-to-End Real-Time Fleet Telemetry Backend (SAFE):
+      - ImportSpy:
+          - Overview: case-studies/importspy/index.md
+          - Architecture: case-studies/importspy/architecture.md
+      - Tax software migration:
+          - Overview: case-studies/agenzia-entrate-runtime-isolation/index.md
+      - Real-Time Fleet Telemetry:
           - Overview: case-studies/fleet-tracking/index.md
           - Architecture: case-studies/fleet-tracking/architecture.md
       - HumaxGuardian:
           - Overview: case-studies/humax-guardian/index.md
+      - IoT Data Aggregation Architecture for Digital Twin Systems:
+          - Overview: case-studies/iot-data-aggregation-digital-twin/index.md
 
-      - Runtime Compatibility and Isolation for Agenzia delle Entrate Applications:
-          - Overview: case-studies/agenzia-entrate-runtime-isolation/index.md
-
-  - Profile: profile.md
   - CV: cv.md
   - Contact: contact.md
 

@@ -6,22 +6,31 @@ image_alt: "Luca Atella, creatore di ImportSpy per l’admission control Python"
 schema_type: "SoftwareSourceCode"
 ---
 
-# ImportSpy — Admission Control Python con Policy-as-Code
+# ImportSpy · Verificare un modulo Python prima di eseguirlo
 
-**Versione documentata: 0.5.0 · 23 settembre 2026.** È l’ultima release elencata su [PyPI](https://pypi.org/project/importspy/) alla verifica del 16 ottobre 2026. La generazione attuale è una pipeline di ammissione *prima* dell’esecuzione, non il vecchio validatore di contratti runtime eseguito intorno all’import.
+Un’applicazione che accetta plugin deve stabilire se può caricarli. In Python anche la semplice importazione può eseguire codice. Se il controllo delle dipendenze avviene dopo, un plugin incompatibile potrebbe avere già prodotto effetti.
 
-**Tipo:** strumento open-source per sviluppatori Python<br>
-**Ruolo:** creatore e maintainer · architettura e implementazione<br>
-**Dominio:** Python · Developer Tooling · Policy-as-Code · Software Supply Chain<br>
-**Codice e riferimento aggiornato:** [ImportSpy su GitHub](https://github.com/atellaluca/ImportSpy) · [Rilascio 0.5.0 su PyPI](https://pypi.org/project/importspy/0.5.0/)
+Ho sviluppato ImportSpy da ottobre 2024 ad agosto 2026. Il punto di partenza è stato il lavoro sui contratti tra moduli Python. Come **autore e unico sviluppatore** ho poi spostato il controllo prima del caricamento del modulo. Ho realizzato il motore di analisi statica, la libreria e gli strumenti da riga di comando, curando anche test, documentazione e rilasci.
 
-ImportSpy decide se un modulo Python e le dipendenze osservate rispettano le policy **prima di ammettere il modulo all’esecuzione**. Ho progettato e implementato la pipeline di admission, dall’ispezione statica e dalla risoluzione delle dipendenze alla diagnostica strutturata e al loader esplicito.
+La versione [0.5.0](https://pypi.org/project/importspy/0.5.0/), pubblicata a settembre 2026, valuta le regole definite dallo sviluppatore e restituisce una decisione motivata. L’applicazione mantiene la responsabilità di avviare il modulo.
 
-## Il problema: importare significa già eseguire
+[Documentazione](https://importspy.atellaluca.com/) · [Codice sorgente](https://github.com/atellaluca/ImportSpy) · [Architettura](architecture.md)
 
-Un sistema a plugin può importare un modulo per scoprirne le funzioni, ispezionarne le dipendenze o verificarne la compatibilità. A quel punto, Python potrebbe aver già eseguito il codice al livello principale del modulo. Un componente rifiutato può quindi aver prodotto effetti prima che il sistema decida se accettarlo.
+## Un plugin che stampa un messaggio all’importazione
 
-ImportSpy è nato per rendere esplicite le assunzioni tra moduli Python. Quel lavoro ha fatto emergere un confine più fondamentale: la validazione successiva all’import non può impedire l’esecuzione già avvenuta. La domanda architetturale è diventata: **come può un sistema Python ragionare su un modulo prima di fidarsi abbastanza da eseguirlo?**
+Immagina un plugin con una chiamata `print("loaded")` a livello di modulo e una dipendenza in una versione vietata dall’applicazione. Un normale import potrebbe stampare il messaggio prima di rilevare l’incompatibilità. Ho progettato `importspy check` per decidere senza importare il plugin.
+
+| Informazioni a disposizione della policy | Decisione | Output del plugin |
+| --- | --- | --- |
+| Versione installata fuori dall’intervallo ammesso | `DENY` | Nessuno |
+| Un requisito obbligatorio resta indimostrato | `DENY` | Nessuno |
+| Tutti i requisiti sono soddisfatti | `ADMIT` | Nessuno |
+
+La pipeline CI può pubblicare la segnalazione in SARIF o leggere la decisione in JSON. L’applicazione decide separatamente se caricare il plugin. L’ammissione conferma il rispetto delle regole selezionate e non offre isolamento durante l’esecuzione.
+
+### Come riprodurre il controllo
+
+La [guida pratica di ImportSpy](https://importspy.atellaluca.com/intro/quickstart/) include il modulo e la regola da provare. Il controllo segnala la violazione `ISPY-D101`, restituisce `DENY` ed esce con codice 1. La stampa prevista nel corpo del modulo non compare. La prova verifica sia la decisione sia l’assenza di quell’effetto durante il controllo.
 
 ## Cosa è cambiato con la versione 0.5
 

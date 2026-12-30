@@ -1,55 +1,62 @@
 ---
-title: "Backend Unificato per Sorgenti Eterogenee | Framework delis.app"
-description: "Caso studio SAFE sul framework backend sviluppato da Luca Atella in Vemar e alla base di delis.app, con integrazioni eterogenee, plugin architecture, REST API e WebSocket."
+title: "Unified Backend Platform · Il framework backend di Delis"
+description: "Luca Atella ha concepito, progettato, realizzato e testato il framework backend di Delis in Vemar. Plugin IoT, API REST e WebSocket."
 image: "assets/luca-atella-software-architect-backend-platform-engineer.png"
 image_alt: "Unified backend architecture per sorgenti dati IoT eterogenee"
 schema_type: "TechArticle"
 ---
 
-# Unified Backend for Heterogeneous Data Sources (SAFE)
+# Unified Backend Platform · Il framework backend di Delis
 
-## Sintesi
+[Delis](https://www.delis.app/) è un progetto di [Vemar S.a.s.](https://www.vemarsas.it/en) per l’integrazione di dispositivi connessi. Ho concepito, progettato, realizzato e testato il **framework che ne gestisce il backend**. Come Tech Lead ho coordinato un team di quattro persone e definito i contratti tra le integrazioni e le API.
 
-- **Contesto:** in [Vemar](https://www.vemarsas.it/en) serviva un framework backend capace di collegare sorgenti dati eterogenee e dispositivi diversi dietro API e modelli coerenti.
-- **Mio ruolo:** come Tech Lead ho sviluppato il framework su cui si fonda [delis.app](https://www.delis.app/) e ho coordinato tecnicamente un team di 4 persone.
-- **Problema:** integrazioni e protocolli diversi rischiavano di produrre logica duplicata, accoppiamenti nascosti e diagnosi difficili.
-- **Intervento:** ho progettato confini plugin-based, contratti di integrazione, API REST/WebSocket e separazione tra core e adapter.
-- **Risultato osservato:** il framework è diventato la base tecnica di delis.app.
+## Come far dialogare dispositivi diversi con la stessa applicazione
 
-Questo caso è presentato in forma SAFE: descrive il framework e le scelte architetturali trasferibili, senza attribuire automaticamente a delis.app ogni generalizzazione o proprietà astratta illustrata nella pagina.
+Il backend riceve dati dai dispositivi e li rende disponibili alle applicazioni. Due sensori possono misurare la stessa grandezza e trasmetterla con protocolli e formati diversi. Se ogni nuova integrazione impone di modificare autenticazione, persistenza e client, il costo di aggiungere un dispositivo si distribuisce su tutta l’applicazione.
 
-## Contesto
+## La scelta progettuale
 
-Le piattaforme moderne devono spesso integrare sorgenti dati molto diverse: dispositivi IoT, API esterne, stream di eventi, sistemi legacy e sensori domain-specific.
+Per aggiungere una famiglia di dispositivi ho previsto tre livelli di integrazione.
 
-Questo caso studio parte dal framework che ho sviluppato in Vemar e su cui si fonda delis.app. La pagina astrae nomi, dettagli proprietari e implementazioni sensibili, ma mantiene riconoscibile il contributo concreto: sviluppo del framework, responsabilità tecnica e separazione delle integrazioni.
+- **Plugin.** Ogni integrazione interpreta il protocollo della sorgente e traduce i dati nel modello comune.
+- **Nucleo del framework.** Ho centralizzato autenticazione, logica condivisa e accesso ai dati. Il codice specifico dei dispositivi rimane nei rispettivi adattatori.
+- **API.** Ho definito interfacce REST e WebSocket per interrogare le risorse e ricevere gli aggiornamenti.
 
----
+**Il compromesso.** Un modello comune semplifica il lavoro dei client, ma richiede di decidere quali caratteristiche appartengono a tutti i dispositivi e quali devono restare specifiche dei plugin.
 
-## Obiettivi
+## Evoluzione dei contratti tra backend e frontend
 
-- integrare producer eterogenei
-- normalizzare formati incompatibili
-- validare dati in ingresso
-- isolare la logica di ingestion
-- evolvere schema e plugin senza destabilizzare il core
-- migliorare osservabilità e developer experience
+La decisione più delicata riguarda il punto in cui una modifica del dispositivo diventa una modifica dell’API. Una diversa codifica della stessa misura si può gestire nel plugin. Se un dispositivo comincia a inviare una media su un intervallo al posto di un valore istantaneo, il formato numerico può restare identico mentre cambia il significato della lettura.
 
----
+In questo secondo caso occorre decidere come rappresentare l’intervallo e cosa restituire ai client che conoscono solo la misura istantanea. Riutilizzare lo stesso campo potrebbe produrre grafici formalmente validi ma fuorvianti. L’esempio è illustrativo e omette i dettagli interni di Delis.
 
-## Architettura
+[Prova di compatibilità in Python con dati sintetici](architecture.md#prova-di-compatibilita-tra-versioni)
 
-Il sistema è organizzato in layer:
+## Coordinamento tecnico e collaudo
 
-1. ingestion plugin
-2. normalizzazione
-3. runtime validation
-4. service layer e API
+Come Tech Lead ho definito le interfacce tra frontend e backend e introdotto Docker per condividere gli ambienti di sviluppo. Per valutare una modifica al contratto considero insieme il messaggio di origine, la rappresentazione esposta dall’API e l’interpretazione del client.
 
-Ogni layer è progettato per essere testabile, sostituibile e scalabile.
+Per rendere la verifica ripetibile da un collega servono la versione del plugin, la configurazione, il messaggio in ingresso e il risultato atteso. Al nuovo formato affianco un caso già supportato per controllare che le integrazioni esistenti conservino il comportamento previsto.
 
----
+## Approfondimenti
 
-## Valore
+[Architettura](architecture.md) · [Plugin](plugin-system.md) · [Interfacce dichiarative](ui-schema.md) · [Ambienti e test](operations.md)
 
-L’architettura trasforma un backend statico in una piattaforma di integrazione governata, dove nuove sorgenti dati possono essere aggiunte senza riscrivere il core.
+## Modello di riferimento per sorgenti eterogenee
+
+Le quattro responsabilità seguenti generalizzano il progetto per sistemi di integrazione analoghi. Sono **opzioni progettuali, non una descrizione di tutte le funzionalità distribuite in Delis**.
+
+| Responsabilità | Scopo | Cosa verificare |
+| --- | --- | --- |
+| Acquisizione e adattatori | Interpretare i protocolli e identificare la sorgente | Gli ingressi noti producono le letture attese |
+| Normalizzazione e validazione | Concordare unità, semantica e versioni del contratto | Le letture non valide o ambigue sono rifiutate o segnalate |
+| Servizi condivisi | Gestire accesso, persistenza e stato | Un errore specifico di una sorgente non compromette i dati delle altre |
+| Interfacce di servizio | Esporre risorse tramite REST e aggiornamenti tramite WebSocket | I client precedenti continuano a interpretare correttamente i campi supportati |
+
+La pubblicazione delle variazioni tramite un’interfaccia comune a eventi o la scalabilità indipendente dell’acquisizione sono possibili estensioni. Né il rilascio senza interruzioni né il confinamento dei guasti derivano automaticamente da un modello a plugin: dipendono dall’ambiente di esecuzione, dal modello dello stato e dalle relative prove.
+
+L’[approfondimento architetturale](architecture.md) esamina questi confini attraverso un esempio di compatibilità e distingue le verifiche che richiedono un ambiente di esercizio.
+
+**Il tuo team sta integrando una nuova famiglia di dispositivi?** Scrivimi che cosa cambia nei dati in ingresso e quali applicazioni devono continuare a riceverli.
+
+[Scrivimi](mailto:info@atellaluca.com?subject=Delis){ .md-button .md-button--primary } [Altri modi per contattarmi](../../contact.md)

@@ -11,17 +11,9 @@ date: "2026-09-19"
 
 # HumaxGuardian
 
-<p class="portfolio-lead">From an undocumented UART to a verified firmware image.</p>
+In this independent research project I studied a digital receiver’s startup and verified a copy of its memory before analysis. I wanted to distinguish a reliable observation from an interpretation that still needed confirmation.
 
-A controlled reverse-engineering workflow for an MStar-based embedded system, combining an ESP32 policy boundary, MBoot interaction, verified SPI acquisition and offline firmware analysis.
-
-**Type:** Case Study / Open Source Tooling<br>
-**Role:** Independent Research & Engineering<br>
-**Period:** 2026<br>
-**Domain:** Embedded Systems · Firmware · Reverse Engineering<br>
-**Repository:** [HumaxGuardian on GitHub](https://github.com/atellaluca/humax-mstar-guardian)
-
----
+I developed C++ and Python tools to document operations and compare results. The [HumaxGuardian source code](https://github.com/atellaluca/humax-mstar-guardian) is public.
 
 ## The challenge
 

@@ -1,54 +1,50 @@
 ---
-title: "About Luca Atella | Backend Architecture and Platform Engineering"
-description: "About Luca Atella: Tech Lead, Software Architect and Backend/Platform Engineer from Italy designing backends, integrations, AWS infrastructure and maintainable systems."
+title: "Professional experience | Luca Atella"
+description: "Luca Atella, Software Architect and Backend Engineer. Independent practice, Studio Lambda on AWS, ImportSpy development and technical leadership at Vemar."
 image: "assets/luca-atella-portrait.jpg"
 image_alt: "Portrait of Luca Atella, Software Architect and Backend Engineer"
 schema_type: "AboutPage"
 ---
 
-# About
+# Professional experience
 
-I am a Tech Lead and Backend/Platform Engineer. I design and build software for systems that need to work in real operational contexts, not only prove an idea.
+I design software that connects applications, devices and cloud services. At Vemar I defined interfaces that allowed a team to develop separate parts of one system. Today I also work with the people who use and maintain software to decide which components to retain, change or replace.
 
-At [Vemar](https://www.vemarsas.it/en), I coordinated a 4-person technical team, personally designed and implemented the infrastructure for 80 trackers, and developed the framework on which [delis.app](https://www.delis.app/) is based. In other contexts, I worked on a fleet management platform used by [Studio Lambda](https://studiolambda.net/), isolated runtimes for Agenzia delle Entrate desktop applications, and open-source tooling such as ImportSpy.
+## Independent practice · September 2026 – present { #independent }
 
-I care about the point where code meets its environment: data, services, protocols, runtimes, deployment, dependencies, and the people who will maintain the system after release.
+I design and build Python backends, APIs and systems integrations. I define data models, component interfaces and deployment strategies, configure environments and verify compatibility.
 
----
+I develop desktop applications for small and medium-sized businesses to streamline everyday document work. I start by identifying tasks that involve repeated steps across multiple files. For PDF workflows, for example, I bring text recognition for scanned documents, page editing and annotation together in one application.
 
-## How I Approach Problems
+### Business continuity for professional firms { #continuity }
 
-I start from the context: which process must be supported, which constraints already exist, which parts cannot break, and which information is confirmed.
+Replacing a workstation can disrupt access to previous years’ records. At one accounting firm I isolated the Java versions required by different Italian Revenue Agency applications. I then adapted the procedure to [complete a migration at a second firm](case-studies/agenzia-entrate-runtime-isolation/index.md#reuse).
 
-Then I work through diagnosis and boundaries:
+I also work on diagnostics and refurbishment. I developed and tested a tool that automates PC health checks. When evaluating whether to upgrade or replace a machine, I weigh the findings against application requirements and the cost of the work.
 
-- separating application logic, persistence, and infrastructure when the system needs to last;
-- making contracts and expectations between modules explicit;
-- isolating dependencies when multiple runtimes need to coexist;
-- designing APIs and adapters with maintainability in mind;
-- verifying the effects of changes on the whole environment, not only on the modified point.
+## Studio Lambda · Architecture and delivery on AWS { #mt-academy }
 
-This approach appears across different projects: the telemetry backend for 80 trackers, the framework behind delis.app, the Studio Lambda platform deployed on AWS, and Windows environments with legacy desktop applications.
+**March – June 2026 · MT Academy, Matera.** During the [AI & Cloud Architecting on AWS](https://mtacademy.regione.basilicata.it/) programme, I worked with Studio Lambda on fleet management. The company set the operational priorities. I designed the architecture, developed the FastAPI endpoints and React frontend in TypeScript, and deployed the system on AWS.
 
----
+The proposal separated fleet management from onboard data collection. This allowed me to deliver the application the company selected independently of the proposed tracker integration. Today 50 employees use the [platform to manage 15 shared vehicles](case-studies/cloud-portable-fleet-platform/index.md).
 
-## What I Am Looking For
+## ImportSpy · Creator and sole developer · October 2024 – August 2026
 
-I am interested in opportunities where direct engineering, architecture, and technical responsibility matter:
+I developed [ImportSpy](case-studies/importspy/index.md) to address a question for extensible Python applications. How can a host check an external component before allowing it to run?
 
-- Python backends and APIs;
-- modular and plugin-based systems;
-- cloud platforms and AWS;
-- integrations with devices, protocols, or third-party software;
-- runtime governance and contract validation;
-- incompatibility diagnosis and maintainable evolution.
+In May 2025 I presented the early runtime checks at [GDG Basilicata](index.md#talks-presentations). In 2026, with version 0.5, I separated preflight analysis from module loading. I handled architecture, implementation, regression testing, [technical documentation](https://importspy.atellaluca.com/) and PyPI releases, including version 0.5.0 in September 2026.
 
-I am from Basilicata, Italy, and I am open to remote or hybrid collaborations.
+## Tech Lead · Vemar S.a.s.
 
----
+**April 2021 – October 2024** · I led a team of four, defined the interfaces between backend and frontend and introduced Docker so colleagues could reproduce development environments.
 
-## Why This Portfolio Exists
+I conceived, designed, built and tested [the framework that powers the Delis backend](case-studies/unified-backend/index.md). I also designed and built the [telemetry system for 80 vehicle trackers](case-studies/fleet-tracking/index.md), from message ingestion to API access.
 
-This portfolio is not a list of technologies. It is meant to show what I built, which responsibilities I had, which technical decisions I made, and which limits are declared.
+## Working together
 
-Each case study tries to distinguish observed facts, personal contribution, design goals, and architectural generalizations.
+I am based in Basilicata, Italy, and available for remote and hybrid work. I am particularly interested in evolving existing applications, integrating devices and bringing new services into production.
+
+[Discuss a project](contact.md){ .md-button .md-button--primary }
+[Read my CV](cv.md){ .md-button }
+
+[Engineering skills](profile.md) · [Services](services.md) · [How I work](methodology.md)

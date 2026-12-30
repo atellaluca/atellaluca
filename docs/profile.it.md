@@ -1,70 +1,33 @@
 ---
-title: "Profilo Tecnico - Luca Atella"
-description: "Profilo tecnico di Luca Atella, Tech Lead e Backend/Platform Engineer focalizzato su backend modulari, AWS, runtime governance, integrazioni e sistemi operativi reali."
+title: "Competenze tecniche | Luca Atella"
+description: "Competenze di Luca Atella documentate con Unified Backend Platform, integrazioni IoT, AWS, strumenti Python, sistemi embedded e diagnostica."
 image: "assets/luca-atella-portrait.jpg"
 image_alt: "Ritratto di Luca Atella, Software Architect e Backend Engineer"
 schema_type: "ProfilePage"
 ---
 
-# Luca Atella — Tech Lead, Backend & Platform Engineer
+# Architettura software e ingegneria dei sistemi
 
-Progetto e costruisco backend, API e piattaforme software per prodotti che devono restare comprensibili, verificabili e manutenibili nel tempo.
+Progetto backend Python per sistemi in cui dispositivi, servizi e interfacce utente evolvono con tempi diversi. Definisco i dati che ciascun componente può scambiare, le operazioni disponibili e le condizioni che richiedono una modifica dei client.
 
-In [Vemar](https://www.vemarsas.it/en) sono stato Tech Lead da aprile 2021 a ottobre 2024, con responsabilità continuativa di coordinamento tecnico di un team di 4 persone. In quel contesto ho progettato e realizzato personalmente l’infrastruttura per 80 tracker e ho sviluppato il framework su cui si fonda [delis.app](https://www.delis.app/).
+## Progettazione e coordinamento tecnico
 
-Il mio lavoro tende a concentrarsi sui confini: dove finisce la logica applicativa, dove inizia l’infrastruttura, come comunicano componenti e servizi, quali dipendenze possono cambiare e quali effetti una modifica può avere sull’intero sistema.
+In Vemar ho coordinato quattro persone e definito i contratti tra frontend e backend. Quando cambia il formato di un messaggio, verifico quali componenti devono adeguarsi e quali interfacce possono restare stabili. Nel [framework di Delis](case-studies/unified-backend/index.md) questa scelta ha determinato la struttura dei plugin e dei servizi condivisi.
 
-Vivo in Basilicata, in Italia, e sono aperto a collaborazioni da remoto o in modalità ibrida in cui backend engineering, platform engineering, deployment AWS, runtime validation o sistemi ricchi di integrazioni siano centrali.
+## Sviluppo e rilascio
 
-[LinkedIn](https://www.linkedin.com/in/luca-atella/) · [GitHub](https://github.com/atellaluca) · [Email](mailto:info@atellaluca.com)
+Sviluppo API Python con FastAPI e Flask. Uso PostgreSQL, MongoDB e DynamoDB e lavoro anche sulle interfacce React e TypeScript. Nella [piattaforma di Studio Lambda](case-studies/cloud-portable-fleet-platform/index.md) ho separato la logica applicativa dai servizi di archiviazione e definito l’infrastruttura AWS con CloudFormation.
 
----
+Come autore e unico sviluppatore di [ImportSpy](case-studies/importspy/index.md) seguo anche la distribuzione di software per altri sviluppatori. Qui contano la stabilità delle interfacce, la leggibilità dei messaggi di errore e i test di regressione a ogni rilascio.
 
-## Evidenze Principali
+## Integrazione e diagnosi
 
-- **Tech Lead in Vemar:** coordinamento tecnico continuativo di un team di 4 persone.
-- **Backend Telemetria Fleet Real-Time:** infrastruttura per 80 tracker progettata e realizzata personalmente, con comunicazione socket, dati CAN bus, persistenza e API REST.
-- **Backend Unificato per Sorgenti Eterogenee:** framework sviluppato in Vemar e alla base di delis.app, con integrazioni separate e contratti espliciti.
-- **Piattaforma Fleet Cloud-Portable:** Fleet Management System in uso presso [Studio Lambda](https://studiolambda.net/) per il turnover dei veicoli di 50 dipendenti, deployato su AWS.
-- **ImportSpy:** progetto open source di admission control per Python con policy-as-code, preflight statico e decisioni strutturate prima dell’esecuzione esplicita.
-- **Applicativi Agenzia delle Entrate:** isolamento di runtime Java e coesistenza di strumenti legacy in uno studio commercialista.
+Per localizzare un’anomalia seguo il percorso del dato. Nel [sistema di telemetria di Vemar](case-studies/fleet-tracking/index.md) questo significa confrontare il messaggio del localizzatore, il dato normalizzato e la risposta dell’API.
 
----
+Gestisco sistemi Linux e Windows, ambienti virtuali KVM/QEMU e servizi basati su Docker, Nginx, VPN e Nextcloud. Durante una [migrazione](case-studies/agenzia-entrate-runtime-isolation/index.md) conservo una copia di recupero e verifico con l’utente file, permessi e accesso alle applicazioni.
 
-## Aree di Lavoro
+## Ricerca e sperimentazione
 
-- Backend architecture e platform design
-- Sistemi modulari e plugin-based
-- Runtime validation e contract enforcement
-- Architetture backend cloud-portable
-- AWS serverless e managed services
-- Backend di integrazione, API, protocolli e dispositivi
-- IoT, telemetria, edge/cloud computing
-- Diagnosi di incompatibilità e isolamento dipendenze
-- Pipeline geospaziali e generazione di modelli 3D
+Con [HumaxGuardian](case-studies/humax-guardian/index.md) ho combinato firmware C++ su ESP32 e strumenti Python per acquisire e verificare una copia della memoria flash. Ho inoltre documentato un [modello di riferimento per sistemi IoT](case-studies/iot-data-aggregation-digital-twin/index.md).
 
----
-
-## Metodo
-
-Affronto i problemi partendo dal contesto operativo: chi usa il sistema, quale processo deve supportare, quali parti non possono rompersi e quali vincoli tecnici sono già presenti.
-
-Da lì passo alla diagnosi, alla definizione dei confini, alla progettazione di contratti espliciti, all’implementazione e alla verifica. Questo metodo ricorre nei backend modulari, nelle infrastrutture per dispositivi, nelle piattaforme AWS e anche negli interventi su ambienti legacy.
-
-Il filo conduttore è governare le relazioni fra componenti, dati e ambienti, considerando gli effetti delle modifiche sull’intero sistema.
-
----
-
-## Come Leggere il Portfolio
-
-La [home](index.md) riassume il posizionamento. I [casi studio](case-studies/index.md) raccolgono le evidenze tecniche.
-
-Gli esempi più rappresentativi sono:
-
-- [Backend Unificato per Sorgenti Eterogenee](case-studies/unified-backend/index.md), per framework, integrazioni e delis.app;
-- [Backend Telemetria Fleet Real-Time](case-studies/fleet-tracking/index.md), per infrastruttura real-time e 80 tracker in Vemar;
-- [Cloud-Portable Fleet Management Platform](case-studies/cloud-portable-fleet-platform/index.md), per Studio Lambda, AWS e indipendenza infrastrutturale progettuale;
-- [ImportSpy](case-studies/importspy/index.md), per preflight statico, identità delle dipendenze e decisioni di ammissione basate su evidenze;
-- [Compatibilità runtime Agenzia delle Entrate](case-studies/agenzia-entrate-runtime-isolation/index.md), per diagnosi legacy e isolamento dipendenze.
-
-Per una sintesi professionale compatta, vedi il [CV](cv.md). Per una conversazione tecnica o progettuale, usa [Contatti](contact.md).
+[Esperienza professionale](about.md) · [CV](cv.md) · [Contatti](contact.md)

@@ -18,7 +18,7 @@ SEO-relevant files and folders found:
 - `docs/index.md`, `docs/profile.md`, `docs/about.md`, `docs/methodology.md`, `docs/contact.md`, `docs/cv.md`, `docs/cv-pdf.md`: main English pages.
 - `docs/index.it.md`, `docs/profile.it.md`, `docs/about.it.md`, `docs/methodology.it.md`, `docs/contact.it.md`, `docs/cv.it.md`: Italian localized pages.
 - `docs/case-studies/index.md` and `docs/case-studies/index.it.md`: case-study hub pages.
-- `docs/case-studies/**`: case-study pages for cloud-portable fleet platform, ImportSpy, B3DO, unified backend, IoT data aggregation/digital twin, and fleet tracking.
+- `docs/case-studies/**`: case-study pages for cloud-portable fleet platform, ImportSpy, unified backend, IoT data aggregation/digital twin, and fleet tracking.
 - `docs/assets/**`: images, favicons, talks PDFs, and CV PDFs referenced by the site.
 - `pyproject.toml` and `poetry.lock`: MkDocs dependencies and build toolchain.
 
@@ -161,7 +161,6 @@ The sitemap includes:
 - `/methodology/`
 - `/profile/`
 - `/case-studies/`
-- `/case-studies/b3do/overview/`
 - `/case-studies/cloud-portable-fleet-platform/overview/`
 - `/case-studies/fleet-tracking/architecture/`
 - `/case-studies/fleet-tracking/overview/`
@@ -234,13 +233,13 @@ Home:
 Profile:
 
 - Clear H1 and description.
-- Good topical coverage for architecture, platform engineering, AWS, runtime validation, IoT, edge/cloud, and geospatial work.
+- Good topical coverage for architecture, platform engineering, AWS, runtime validation, IoT and edge/cloud.
 - Links to LinkedIn, GitHub, email, and selected case studies.
 - Structured-data placement should be improved by using `mainEntity` with `Person`.
 
 Case Studies:
 
-- Hub page is clear and links all main case studies: cloud-portable fleet platform, ImportSpy, B3DO, unified backend, IoT data aggregation/digital twin, and fleet tracking.
+- Hub page is clear and links all main case studies: cloud-portable fleet platform, ImportSpy, unified backend, IoT data aggregation/digital twin, and fleet tracking.
 - Individual overview pages have strong titles, descriptions, H1s, and topical focus.
 - Some deep-dive case-study pages are indexable and included in sitemap, which may be fine, but should be intentional.
 - URL shape uses `/overview/` for canonical case-study landing pages rather than shorter project root URLs.
@@ -279,7 +278,7 @@ Homepage links:
 
 Case studies index:
 
-- Links all main case studies found in nav: cloud-portable fleet platform, ImportSpy, B3DO, unified backend, IoT data aggregation/digital twin, and fleet tracking.
+- Links all main case studies found in nav: cloud-portable fleet platform, ImportSpy, unified backend, IoT data aggregation/digital twin, and fleet tracking.
 
 CV and Contact:
 

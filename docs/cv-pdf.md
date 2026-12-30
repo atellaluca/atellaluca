@@ -1,141 +1,62 @@
 ---
-title: Luca Atella CV (PDF Version)
+title: Luca Atella · Curriculum Vitae
 robots: noindex, nofollow
 ---
 
-<!-- This page is intentionally excluded from search indexing -->
+<div class="cv-pdf" markdown>
 
-<div class="cv-pdf"></div>
+# Luca Atella
 
-<h1 class="cv-name">Luca Atella</h1>
+**Software Architect & Backend Engineer · AWS Certified**
 
-<div class="cv-header">
-  <div class="cv-header__left">
-    <div class="cv-title">
-      <strong>Software Architect</strong> · <strong>Backend & Platform Engineering</strong> · <strong>AWS Certified</strong>
-    </div>
-    <div class="cv-meta">Basilicata, Italy</div>
-  </div>
+Basilicata · [info@atellaluca.com](mailto:info@atellaluca.com) · [profile.atellaluca.com](https://profile.atellaluca.com/) · [github.com/atellaluca](https://github.com/atellaluca)
 
-  <div class="cv-header__right">
-    <div><span class="cv-label">Email:</span> info@atellaluca.com</div>
-    <div><span class="cv-label">GitHub:</span> github.com/atellaluca</div>
-  </div>
+I design Python backends and frameworks that connect devices, applications and cloud services. I have led a development team and taken systems from API design to production deployment.
+
+## Relevant professional experience
+
+### Independent Software Architect & Systems Engineer · September 2026 – present
+
+I design Python backends and APIs with FastAPI and Flask, integrate existing applications and automate AWS deployments. For small and medium-sized businesses, I build desktop software that combines PDF editing with text recognition for scanned documents. I also migrate Windows applications and have built and tested a tool for automated PC diagnostics.
+
+### Studio Lambda · Project with MT Academy · March – June 2026
+
+I designed and built a fleet management application with FastAPI, React and TypeScript and deployed the backend on AWS Lambda. **50 employees** use it to manage **15 shared vehicles**.
+
+### ImportSpy · Creator and sole developer · October 2024 – August 2026
+
+I designed and built [ImportSpy](https://importspy.atellaluca.com/), an open-source tool that checks a Python module and its dependencies before execution. I handled the architecture, regression tests, documentation and PyPI releases.
+
+### Tech Lead · Vemar S.a.s. · April 2021 – October 2024
+
+I led a **team of four**, defined the interfaces between backend and frontend and introduced Docker to standardize development environments. I conceived, designed, built and tested the framework that powers the **Delis** backend and developed the telemetry infrastructure for **80 vehicle trackers**.
+
+## Core skills
+
+**Architecture and integration** · Requirements analysis, API design, modular systems and IoT integration.
+
+**Backend development** · Python, FastAPI, Flask, REST, WebSocket, PostgreSQL, MongoDB and DynamoDB.
+
+**Cloud and infrastructure** · AWS Lambda, S3, CloudFormation, Docker, Linux, Windows, backups and migrations.
+
+## Portfolio case studies
+
+[Delis · Backend framework for connected devices](https://profile.atellaluca.com/case-studies/unified-backend/)
+
+[ImportSpy · Static analysis and admission of Python modules](https://profile.atellaluca.com/case-studies/importspy/)
+
+[Studio Lambda · FastAPI architecture and deployment on AWS](https://profile.atellaluca.com/case-studies/cloud-portable-fleet-platform/)
+
+## Certifications and education
+
+**AWS Certified** · Solutions Architect – Associate, Cloud Practitioner, AI Practitioner.
+
+**Cisco Networking Academy** · Three CCNA training modules.
+
+**University of Basilicata** · Computer Science and Technology (L-31), in progress since 2018.
+
+**I.I.S. Einstein-De Lorenzo, Potenza** · Diploma in Electronics, Electrical Engineering and Automation, 2018.
+
+**Languages** · Italian (native), English (B1).
+
 </div>
-
----
-
-## Summary
-
-Software Architect, Tech Lead, and Backend/Platform Engineer focused on **modular systems**, **cloud-portable architectures**, **runtime governance**, and **long-lived backend platforms**.
-
-I design and directly build backends, APIs, and application infrastructure. At [Vemar](https://www.vemarsas.it/en), from April 2021 to October 2024, I worked as Tech Lead with continuous technical coordination responsibility for a 4-person team, personally designed and implemented the infrastructure for 80 trackers, and developed the framework on which [delis.app](https://www.delis.app/) is based.
-
----
-
-## Certifications
-
-- AWS Certified Solutions Architect - Associate
-- AWS Certified Cloud Practitioner
-- AWS Certified AI Practitioner
-- Cisco Networking Academy - CCNA path
-
----
-
-## Core Strengths
-
-- Backend and platform architecture for integration-heavy systems
-- AWS serverless deployment and managed-service architectures
-- Cloud-portable application design and infrastructure abstraction
-- Modular systems, plugin-based architectures, and runtime governance
-- Docker / Docker Compose local environments and deployment automation
-- IoT, edge/cloud integration, and Digital Twin architecture concepts
-- Geospatial data processing and 3D terrain model generation
-
----
-
-## Professional Experience
-
-### Tech Lead / Backend & Platform Engineer — Vemar S.A.S.
-**April 2021 - October 2024**
-
-- Continuously coordinated a 4-person technical team
-- Developed the plugin-based backend framework on which delis.app is based
-- Personally designed and implemented the infrastructure for 80 trackers
-- Worked on socket communication, CAN bus data, persistence, and REST API exposure
-- Centralized application logic, authentication, API exposure, and persistence concerns
-- Defined REST API contracts and backend structure
-- Designed plugin loading and execution boundaries
-- Introduced Docker-based development and deployment workflows
-
----
-
-## Selected Projects
-
-### Cloud-Portable Fleet Management Platform
-
-- Fleet Management System used by [Studio Lambda](https://studiolambda.net/) to manage vehicle turnover for 50 employees
-- Built a FastAPI backend and worked on React/TypeScript frontend integration
-- Abstracted persistence and object storage through repository and storage contracts
-- Used Docker Compose, DynamoDB Local, and MinIO for local development
-- Deployed to AWS using Lambda, ECR, DynamoDB, S3, CloudFront, CloudFormation, and CloudWatch
-
-### Real-Time Fleet Telemetry Backend
-
-- Infrastructure distinct from the Studio Lambda platform
-- Personally designed and implemented at Vemar for 80 trackers
-- Included socket communication, CAN bus data, persistence, and REST API exposure
-
-### Unified Backend for Heterogeneous Data Sources
-
-- Plugin-based backend framework I developed at Vemar and on which delis.app is based
-- Integration separation, explicit contracts, and unified API model presented in SAFE form
-- Does not attribute every architectural generalization to delis.app itself
-
-### ImportSpy — Policy-as-Code Admission for Python
-
-- Created and maintain an open-source admission layer that evaluates Python code and dependencies before explicit execution
-- Static preflight, dependency identity analysis, and evidence/policy evaluation with structured admission decisions
-- 15,000+ PyPI downloads across project releases
-- Talk on explicit module contracts at GDG Basilicata, 20 May 2025
-
-### B3DO — Basilicata 3D Open
-
-- Unpublished geospatial processing pipeline for transforming public Basilicata terrain datasets into 3D terrain models
-- CLI-driven workflow for DTM merging, boundary extraction, raster clipping, resampling, LOD mesh generation, and textured previews
-- Uses GDAL, Rasterio, NumPy, PyVista, Fiona, and Typer
-- Separates raw data, processed datasets, build artifacts, and model outputs for reproducible data-to-model processing
-
-### IoT Data Aggregation Architecture for Digital Twin Systems
-
-- Conceptual edge-to-cloud architecture for heterogeneous IoT data acquisition and aggregation
-- Includes BLE/Zigbee mesh, gateway ingestion, GraphQL API, data-specific layers, microfrontends, storage gateway, and AI-assisted processing
-
-### Runtime Compatibility for Agenzia delle Entrate Applications
-
-- Professional intervention in an accounting firm Windows environment
-- Isolated Java runtimes for IRAP 2019-2021, ISA, Desktop Telematico / Entratel, and other tools
-- Handled JNLP/LaunchAnywhere startup modes and Entratel TLS/truststore requirements
-- Infrastructure and compatibility work, not tax consulting or regulatory certification
-
----
-
-## Education
-
-**BSc in Computer Science and Technology (L-31)** — University of Basilicata  
-2018 - Present
-
-**High School Diploma in Electronics, Electrical Engineering, and Automation**  
-2013 - 2018
-
----
-
-## Languages
-
-Italian: native · English: B1, actively improving
-
----
-
-## Tech
-
-Python · FastAPI · React · AWS · Lambda · DynamoDB · S3 · CloudFront · CloudFormation · Docker · Docker Compose · Kubernetes · Linux · Networking · Runtime Governance · GDAL · Rasterio · PyVista

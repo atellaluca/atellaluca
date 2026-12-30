@@ -1,155 +1,54 @@
 ---
-title: "Backend Operations and Developer Experience | Unified IoT Platform"
-description: "Operations and developer experience for a unified backend platform: deployment workflows, Docker environments, repeatability, maintainability and integration-heavy systems."
+title: "Unified Backend Platform | Operations and testing"
+description: "Delis backend at Vemar: reproducible development environments, controlled integration testing and reference deployment options."
 image: "assets/luca-atella-software-architect-backend-platform-engineer.png"
 image_alt: "Backend operations and developer experience for unified IoT platform"
 schema_type: "TechArticle"
 ---
 
-# Operations and Developer Experience  
-## Unified Backend for Heterogeneous Data Sources (SAFE)
+# Unified Backend Platform · Operations and testing
 
-## Why Operations is Part of the Architecture
+An integration that runs only on its author’s machine is hard for a colleague to diagnose. I use a generalized example from the [Delis backend framework](index.md) I built at Vemar.
 
-For integration-heavy backends, architecture is not only about runtime components,
-but also about **how the system is operated**.
+Reproducing an integration failure requires a known configuration, repeatable input and an expected result. I introduced Docker workflows at Vemar to help the team share development environments. The workflows below explore reference options; they do not disclose the company's internal procedures.
 
-This platform treats operations as a first-class concern by providing:
+<span id="why-operations-is-part-of-the-architecture"></span>
 
-- a consistent CLI-driven workflow
-- repeatable testing for modeled devices
-- standardized packaging and deployment pipelines
-- portability across heterogeneous runtime targets
+## Reproducing an integration failure
 
-The goal is to make device integration predictable:
-the same principles that govern runtime behavior
-also govern **development, testing, and deployment**.
+For an integration that fails only with a specific device family, I prepare a representative message and compare the expected value with the output returned by the plugin. I repeat it after a change with the same input and include a previously working case.
 
----
-
-## CLI as the Control Plane
-
-The platform provides a CLI that acts as a control plane for developers and integrators.
-
-Through the CLI, it is possible to:
-
-- bootstrap a development environment
-- validate integration constraints before running plugins
-- test modeled devices and actions safely in isolated environments
-- build container images for deployable units
-- deploy to Kubernetes in development-oriented mode
-
-This approach reduces operational friction and avoids ad-hoc scripts
-that quickly diverge across teams and environments.
-
----
+| Variable | What to keep or change |
+| --- | --- |
+| Source message and expected output | Keep fixed |
+| Configuration and runtime dependencies | Record and reproduce |
+| Plugin version | Change one version at a time |
+| Previously supported message | Retest to detect regressions |
 
 ## Safe Device Testing via Action Sandbox
 
-A core operational requirement is the ability to test device behavior
-without risking unsafe operations in production.
+Reading state and sending a command have different consequences. In a reference test environment, I would route state-changing actions to a controlled substitute: this can check request parameters and expected responses before an interaction with the actual device. A simulation of a device cannot establish all of its real behaviour; separate real-device verification is required when control semantics matter.
 
-The CLI supports **safe action testing** by enabling:
+## CLI as the Control Plane
 
-- execution of device actions in a controlled test environment
-- validation of action contracts and expected outcomes
-- isolation of side effects during integration and debugging
+A repeatable CLI can organize environment setup, contract validation, controlled device tests, Compose lifecycle operations and the construction of deployable artifacts. Development-oriented orchestration, such as a Kubernetes environment, is a further option in the reference design, not an asserted production deployment.
 
-This is particularly valuable when onboarding heterogeneous device families,
-where action semantics and state transitions can vary significantly.
+The goal is that a colleague can repeat a check using the recorded configuration, plugin version, input and expected output, without relying on manual setup kept only on the author's machine.
 
----
+<span id="containerization-and-development-deployments"></span>
 
 ## Packaging Model: Deployable Units
 
-The effective deployable unit is **framework + plugin**.
-
-This packaging strategy provides:
-
-- independent deployment and versioning of connectors
-- clear boundaries between platform core and device-specific logic
-- a repeatable way to ship integrations across environments
-- simplified rollback and controlled upgrades
-
-Combined with contract-based validation, this reduces the risk of deploying
-non-conforming integrations into an otherwise stable backend.
-
----
-
-## Containerization and Development Deployments
-
-To ensure consistent environments, the platform supports:
-
-- container image creation for deployable units
-- reproducible local execution in development mode
-- Kubernetes-oriented deployment workflows for development
-
-The focus is on reducing configuration drift between:
-
-- local development
-- staging-like environments
-- heterogeneous target infrastructures
-
-This makes the integration workflow portable across teams and machines.
-
----
+One option is to package the framework and its plugin as a deployable unit, with separate configuration for each integration. Container images and reproducible local execution help control version and configuration drift. Independent upgrades and rollback require compatible contracts, preserved configuration and a tested recovery process; packaging alone does not guarantee them.
 
 ## Context Isolation
 
-Each plugin executes with its own **isolated runtime context**.
+A useful test is to run two integrations with distinct configuration and inputs, then change the state of only one source and observe which resource receives the update. It can identify accidental shared state. Stronger isolation of credentials, libraries and process resources has to be assessed in the target environment.
 
-Isolation covers:
-
-- configuration
-- credentials
-- execution assumptions
-- operational boundaries
-
-This prevents:
-
-- cross-plugin configuration leakage
-- accidental coupling through shared state
-- dependency conflicts across heterogeneous connectors
-
-and enables the system to scale as the number of supported devices grows.
-
----
+<span id="lessons-learned"></span>
 
 ## Portability Across Heterogeneous Targets
 
-The platform is designed with portability in mind, including deployments on:
+The same operational approach can guide a server-class deployment or a resource-constrained target. Memory, queue sizes, processing latency, controlled concurrency and dependency compatibility are distinct constraints. I would test the expected workload and recovery from interrupted communication before drawing a conclusion about portability.
 
-- server-class machines
-- resource-constrained embedded systems
-
-This influences architectural decisions such as:
-
-- bounded resource usage
-- controlled concurrency and predictable workloads
-- strict validation of integration invariants
-- consistent operational workflows regardless of the target
-
-Portability is treated as a design constraint, not as an afterthought.
-
----
-
-## Lessons Learned
-
-- Operational workflows must be part of the architecture.
-- A CLI control plane dramatically improves repeatability.
-- Safe testing environments reduce onboarding risk for heterogeneous devices.
-- Deployable-unit boundaries help scalability and long-term evolvability.
-- Portability requires explicit constraints and predictable runtime behavior.
-
----
-
-## SAFE Disclosure
-
-This page intentionally omits:
-
-- product identifiers and company references
-- real command names, flags, and operational scripts
-- implementation-specific deployment details
-
-The focus is on transferable operational patterns
-for integration-heavy, plugin-based backend platforms.
+[Architecture and compatibility checks](architecture.md) · [Back to the Unified Backend Platform case study](index.md)

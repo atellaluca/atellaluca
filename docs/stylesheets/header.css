@@ -70,3 +70,50 @@
   .portfolio-identity { display: none; }
   .portfolio-card, .portfolio-contact { background: white; padding: .5rem; break-inside: avoid; }
 }
+
+/* Project index and engineering profile share the same reading rhythm. */
+.md-typeset .portfolio-card h2 {
+  margin: 0 0 .65rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.08rem;
+  line-height: 1.32;
+}
+.portfolio-card { min-width: 0; overflow-wrap: anywhere; }
+.portfolio-card:focus-within { border-color: #11685e; }
+.portfolio-home .portfolio-eyebrow { text-transform: uppercase; }
+.portfolio-hero + .portfolio-proof-grid {
+  background: #152c32;
+  color: #f8faf9;
+  padding: 1.2rem 1.5rem;
+  border-radius: .65rem;
+  margin-top: 0;
+}
+.portfolio-hero + .portfolio-proof-grid .portfolio-proof {
+  border: 0;
+  padding: .25rem .5rem;
+}
+.portfolio-hero + .portfolio-proof-grid strong {
+  font-size: 1.3rem;
+  letter-spacing: -.025em;
+  color: #c1e9d8;
+}
+.portfolio-hero + .portfolio-proof-grid a {
+  color: white;
+  text-decoration: underline;
+}
+@media screen and (min-width: 48em) {
+  .portfolio-hero + .portfolio-proof-grid .portfolio-proof + .portfolio-proof {
+    border-left: 1px solid #ffffff40;
+    padding-left: 1.2rem;
+  }
+}
+@media screen and (max-width: 47.99em) {
+  .portfolio-hero + .portfolio-proof-grid { padding: .75rem; }
+  .portfolio-home .portfolio-hero .md-button { width: 100%; text-align: center; }
+}
+@media screen {
+  .portfolio-hero { padding-top: .5rem; }
+  .portfolio-home .portfolio-lead { text-wrap: balance; }
+  .portfolio-home .portfolio-hero-copy > .portfolio-eyebrow { margin-top: 0; }
+}

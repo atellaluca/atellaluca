@@ -1,13 +1,13 @@
 # Luca Atella
 
-**Software Architect · Backend Engineer · Systems Designer**
+**Software Architect · Systems Engineering · Backend Development**
 
 This repository contains my technical portfolio: selected case studies, architecture notes, and profile material.
 
 I design and build backend and platform systems with a focus on:
 
 - modular and plugin-based architectures
-- runtime validation and contract-driven design
+- static analysis, dependency policy and explicit plugin loading
 - cloud-portable backend platforms
 - reliability, observability, and clear failure semantics
 - developer tooling and system foundations
@@ -18,12 +18,12 @@ My work sits at the intersection of software architecture, production backend en
 
 ## Areas of Focus
 
-- Runtime contracts and validation systems
+- Python admission control and software supply chain policy
 - Plugin-based and modular backends
 - Declarative DSLs for system governance
 - Fault isolation and fail-fast design
 - Data ingestion and validation pipelines
-- Distributed and cluster-ready architectures
+- Embedded diagnostics and workstation compatibility
 - Unified backends for heterogeneous data sources
 - Backend platforms for IoT and smart environments
 - Developer tooling for reliability and safety
@@ -32,7 +32,14 @@ My work sits at the intersection of software architecture, production backend en
 
 ## Selected Work
 
-### ImportSpy
+### [Unified Backend Platform](https://profile.atellaluca.com/case-studies/unified-backend/)
+
+At Vemar I conceived, designed, built and tested the backend framework for
+[Delis](https://www.delis.app/). Device plugins handle source-specific
+protocols while the framework centralizes authentication and persistence.
+The public case study uses generalized examples to explain those decisions.
+
+### [ImportSpy](https://importspy.atellaluca.com/)
 A policy-as-code admission layer for Python code and dependencies.
 
 It separates static inspection, evidence collection, and policy evaluation from explicit code execution, making admission decisions inspectable before loading a target.
@@ -79,7 +86,9 @@ poetry run python scripts/check_seo.py site
 poetry run python scripts/check_site.py site
 ```
 
-The deployment workflow already requires the strict build and SEO check. The additional site check covers every generated HTML file, local fragments, image alt attributes and CSS resources.
+Deployment requires all three checks. Static checks cover local resources, fragments, image alt attributes, project links and localized CV downloads.
+
+To regenerate the two A4 resumes, run `poetry run python scripts/export_cv_pdf.py` with Chromium installed, then repeat the build and validation commands above.
 
 For browser verification with the existing Playwright development dependency:
 

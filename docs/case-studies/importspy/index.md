@@ -6,22 +6,31 @@ image_alt: "Luca Atella, creator of ImportSpy for Python admission control"
 schema_type: "SoftwareSourceCode"
 ---
 
-# ImportSpy — Python Admission Control with Policy-as-Code
+# ImportSpy · Checking a Python module before execution
 
-**Version covered: 0.5.0 · September 23, 2026.** This is the latest release listed on [PyPI](https://pypi.org/project/importspy/) as of October 16, 2026. The current generation is an admission pipeline *before* execution, not the earlier runtime-contract validator wrapped around importing.
+An application that accepts plugins needs to decide whether to load them. In Python, importing a plugin can run code. By the time the application checks its dependencies, an incompatible plugin may already have caused side effects.
 
-**Type:** open-source Python developer tooling<br>
-**Role:** creator and maintainer · architecture and implementation<br>
-**Domain:** Python · Developer Tooling · Policy-as-Code · Software Supply Chain<br>
-**Current source and reference:** [ImportSpy on GitHub](https://github.com/atellaluca/ImportSpy) · [0.5.0 on PyPI](https://pypi.org/project/importspy/0.5.0/)
+I developed ImportSpy from October 2024 to August 2026. My initial goal was to define runtime contracts between Python modules. As **creator and sole developer**, I later moved the admission check ahead of module loading. I built the static analysis engine, library and command-line tools and handled testing, documentation and releases.
 
-ImportSpy decides whether a Python module and its observed dependencies satisfy policy **before admitting the module for execution**. I designed and implemented the admission pipeline, from static inspection and dependency resolution to structured diagnostics and an explicit loader.
+[Version 0.5.0](https://pypi.org/project/importspy/0.5.0/), released in September 2026, evaluates developer-defined policies and explains its decision. The host application remains responsible for running the module.
 
-## The problem: importing is already execution
+[Documentation](https://importspy.atellaluca.com/) · [Source code](https://github.com/atellaluca/ImportSpy) · [Architecture](architecture.md)
 
-A plugin host may import a module to discover its functions, inspect its dependencies or check compatibility. By then, Python may already have run the module's top-level code. A rejected component can therefore have produced effects before the host decides whether it belongs in the system.
+## A plugin that prints on import
 
-ImportSpy started by making assumptions between Python modules explicit. That work exposed a more fundamental boundary: validation performed after import cannot prevent earlier execution. The architectural question became: **how can a Python system reason about a module before trusting it enough to execute it?**
+Imagine a plugin with a top-level `print("loaded")` and a dependency outside the versions allowed by the host. An ordinary import could produce output before the host detects the mismatch. I designed `importspy check` to return a decision without importing the plugin.
+
+| Evidence available to the policy | Decision | Plugin output |
+| --- | --- | --- |
+| Installed version is outside the allowed range | `DENY` | None |
+| A required fact cannot be established | `DENY` | None |
+| All requirements are satisfied | `ADMIT` | None |
+
+A CI job can publish the finding as SARIF or read the JSON decision. The application still controls whether to load the plugin. Admission establishes compliance with the selected rules. It provides no isolation once the plugin runs.
+
+### Reproducing the check
+
+The [ImportSpy quickstart](https://importspy.atellaluca.com/intro/quickstart/) provides the module and policy. The check reports `ISPY-D101`, returns `DENY` and exits with code 1. The module’s print statement produces no output. This checks both the decision and the absence of that side effect during inspection.
 
 ## What changed in version 0.5
 

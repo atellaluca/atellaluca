@@ -1,295 +1,64 @@
 ---
-title: "Unified Backend for Heterogeneous Data Sources | delis.app Framework"
-description: "SAFE case study on the backend framework developed by Luca Atella at Vemar and used as the foundation for delis.app, with heterogeneous integrations, plugin architecture, REST APIs and WebSockets."
+title: "Unified Backend Platform · The backend framework for Delis"
+description: "Luca Atella conceived, designed, built and tested the backend framework for Delis at Vemar. IoT plugins, REST APIs and WebSockets."
 image: "assets/luca-atella-software-architect-backend-platform-engineer.png"
 image_alt: "Unified backend architecture for heterogeneous IoT data sources by Luca Atella"
 schema_type: "TechArticle"
 ---
 
-# Unified Backend for Heterogeneous Data Sources (SAFE)
+# Unified Backend Platform · The backend framework for Delis
 
-## Summary
+[Delis](https://www.delis.app/) is a connected device integration project by [Vemar S.a.s.](https://www.vemarsas.it/en). I conceived, designed, built and tested its **backend framework**. As Tech Lead I coordinated a four-person team and defined the contracts between integrations and APIs.
 
-- **Context:** at [Vemar](https://www.vemarsas.it/en), the product needed a backend framework able to connect heterogeneous data sources and device families behind coherent APIs and models.
-- **My role:** as Tech Lead, I developed the framework on which [delis.app](https://www.delis.app/) is based and continuously coordinated a 4-person technical team.
-- **Problem:** different integrations and protocols risked duplicating logic, hiding coupling, and making failures hard to diagnose.
-- **Intervention:** I designed plugin-based boundaries, integration contracts, REST/WebSocket APIs, and separation between the core and adapters.
-- **Observed result:** the framework became the technical foundation for delis.app.
+## The integration problem
 
-This case study is presented in SAFE form: it describes the framework and transferable architectural choices without automatically attributing every abstracted property or generalization on this page to delis.app itself.
+The backend collects device readings and makes them available to applications. Two sensors can measure the same quantity and transmit it using different protocols and formats. If every integration requires changes to authentication, persistence and client code, adding a device affects the entire application.
 
-## Context and Motivation
+## Design decisions
 
-Modern backend platforms increasingly need to ingest and normalize data  
-from **heterogeneous sources**:
+I designed three layers to handle new device families.
 
-- IoT devices  
-- external APIs  
-- event streams  
-- legacy systems  
-- domain-specific sensors  
+- **Plugins.** Each integration interprets a source protocol and translates its data into a shared model.
+- **Framework core.** I centralized authentication, common application logic and data access. Device-specific code stays in the corresponding adapters.
+- **APIs.** I defined REST and WebSocket interfaces for querying resources and receiving updates.
 
-In real-world environments, these sources differ in:
+**The trade-off.** A common model simplifies client code but requires a deliberate choice about which properties all devices share and which belong in individual plugins.
 
-- data formats  
-- protocols  
-- update frequencies  
-- reliability  
-- semantic meaning  
+## Evolving the contract between backend and frontend
 
-This case study starts from the framework I developed at Vemar and on which delis.app is based. It abstracts names, proprietary details, and sensitive implementation specifics while keeping the concrete work visible: framework development, technical responsibility, and integration separation.
+The key decision is when a device change becomes an API change. A plugin can handle a new encoding of the same measurement. If a device starts reporting an average over an interval instead of an instantaneous value, the number can retain its original format while its meaning changes.
 
-The architecture describes a **scalable, plugin-based backend**
-designed to unify heterogeneous data sources under:
+The team then needs to decide how to represent the interval and what to return to clients that only understand instantaneous readings. Reusing the field could produce a valid but misleading chart. This illustrative example omits proprietary details of Delis.
 
-- a single backend  
-- a unified data model  
-- a consistent ingestion and validation pipeline  
+[Run the Python compatibility example with synthetic data](architecture.md#checking-compatibility-across-versions)
 
-The goal is not to document a specific product,  
-but to present **transferable architectural patterns**  
-for building evolvable data ingestion platforms.
+## Technical leadership and testing
 
----
+As Tech Lead I defined the interfaces between frontend and backend and introduced Docker to share development environments. To assess a contract change I compare the source message, the API representation and the way the client interprets it.
 
-## Problem Statement
+A colleague reproducing a check needs the plugin version, configuration, input message and expected output. I pair the new format with a previously supported case to check that existing integrations retain their behaviour.
 
-The system was designed to address the following challenges:
+## Engineering notes
 
-- integrating heterogeneous data producers  
-- normalizing incompatible data formats  
-- validating incoming data at runtime  
-- isolating ingestion logic from core processing  
-- scaling ingestion independently from consumers  
-- evolving data schemas without breaking integrations  
+[Architecture](architecture.md) · [Plugins](plugin-system.md) · [Declarative UI](ui-schema.md) · [Operations and testing](operations.md)
 
-Traditional monolithic ingestion pipelines tend to:
+<span id="high-level-architecture"></span><span id="plugin-based-ingestion-model"></span><span id="unified-data-model"></span><span id="runtime-validation-and-governance"></span><span id="scalability-and-fault-tolerance"></span><span id="why-this-architecture-matters"></span><span id="transferable-lessons"></span>
 
-- accumulate ad-hoc parsing logic  
-- embed validation into business code  
-- create tight coupling between sources and consumers  
-- become brittle under change  
+## Reference design for heterogeneous sources
 
-The objective was to design a backend that:
+The following four responsibilities generalize the project for similar integration systems. They are **design options, not a description of every feature deployed in Delis**.
 
-- treats ingestion as a first-class subsystem  
-- enforces explicit data contracts  
-- supports dynamic extensibility  
-- remains stable under long-term evolution  
+| Responsibility | Purpose | What to verify |
+| --- | --- | --- |
+| Ingestion and adapters | Decode protocols and identify the source | Known inputs map to expected readings |
+| Normalization and validation | Agree on units, semantics and contract versions | Invalid or ambiguous readings are rejected or reported |
+| Core services | Manage access, persistence and state | A source-specific failure does not invalidate unrelated data |
+| Service interfaces | Expose resources through REST and updates through WebSocket | Older clients continue to interpret supported fields correctly |
 
----
+Publishing changes through a shared event interface or scaling ingestion independently are possible extensions. Neither uninterrupted deployments nor fault isolation follows automatically from a plugin model: both depend on the execution environment, the state model and the corresponding tests.
 
-## Architectural Goals
+The [architecture notes](architecture.md) examine these boundaries through a compatibility example and describe which parts need separate operational verification.
 
-The architecture was driven by the following goals:
+**Is your team adding a new device family?** Tell me what changes in the incoming data and which applications depend on it.
 
-- **Heterogeneity-first design**  
-  Support multiple data sources with incompatible formats and protocols.
-
-- **Plugin-based extensibility**  
-  Add new ingestion modules without modifying core services.
-
-- **Unified data model**  
-  Normalize all inputs into a single logical structure.
-
-- **Runtime validation**  
-  Enforce data contracts and invariants during ingestion.
-
-- **Scalability and clustering**  
-  Scale ingestion and processing independently.
-
-- **Fault isolation**  
-  Prevent a faulty source from destabilizing the entire system.
-
-- **Operational observability**  
-  Make ingestion behavior diagnosable and debuggable.
-
----
-
-## High-Level Architecture
-
-At a high level, the system is organized into four conceptual layers:
-
-1. **Ingestion Layer**  
-   Pluggable modules responsible for connecting to external sources,  
-   parsing raw inputs, and producing normalized events.
-
-2. **Normalization Layer**  
-   A transformation pipeline that maps heterogeneous inputs  
-   into a unified internal data model.
-
-3. **Validation Layer**  
-   A rule-based validation subsystem that enforces data contracts  
-   and rejects invalid or inconsistent inputs.
-
-4. **Service Layer**  
-   Backend services that expose normalized data  
-   to downstream consumers and frontend applications.
-
-Each layer is:
-
-- independently testable  
-- loosely coupled  
-- replaceable  
-- horizontally scalable  
-
----
-
-## Plugin-Based Ingestion Model
-
-The ingestion subsystem is designed around a **plugin architecture**.
-
-Each plugin:
-
-- encapsulates the logic for a specific data source  
-- handles protocol-specific parsing  
-- performs initial validation  
-- emits normalized events into the core pipeline  
-
-The core system:
-
-- does not depend on any specific plugin  
-- treats all plugins as interchangeable producers  
-- enforces uniform contracts on their outputs  
-
-This design enables:
-
-- zero-downtime integration of new data sources  
-- independent development of ingestion modules  
-- isolation of source-specific failures  
-- long-term maintainability of the ingestion layer  
-
----
-
-## Unified Data Model
-
-All ingested data is transformed into a **unified internal representation**  
-before entering the core processing pipeline.
-
-The unified model:
-
-- abstracts away source-specific formats  
-- normalizes units and naming conventions  
-- enforces required fields and constraints  
-- provides semantic consistency across sources  
-
-This ensures that downstream services:
-
-- never depend on source-specific assumptions  
-- operate on a stable data contract  
-- remain insulated from upstream changes  
-
-and can evolve independently of ingestion details.
-
----
-
-## Runtime Validation and Governance
-
-Data validation is treated as a **first-class architectural concern**.
-
-Incoming events are validated against:
-
-- explicit data contracts  
-- structural constraints  
-- semantic invariants  
-- versioned schemas  
-
-The validation layer:
-
-- rejects malformed or inconsistent inputs  
-- produces structured diagnostics  
-- isolates invalid data from core services  
-- provides observability into ingestion failures  
-
-This prevents:
-
-- silent data corruption  
-- propagation of invalid state  
-- hidden integration failures  
-
-and formalizes **data governance at runtime**.
-
----
-
-## Scalability and Fault Tolerance
-
-The system is designed to scale horizontally and tolerate partial failures.
-
-Key properties include:
-
-- independent scaling of ingestion and processing  
-- stateless plugin execution where possible  
-- idempotent ingestion operations  
-- backpressure handling under load  
-- graceful degradation for faulty sources  
-
-This ensures that:
-
-- a spike in one data source  
-  does not overload the entire backend  
-
-- a misbehaving plugin  
-  does not destabilize core services  
-
-and that the platform remains predictable under stress.
-
----
-
-## Why This Architecture Matters
-
-This architecture demonstrates how to build backend platforms that:
-
-- integrate heterogeneous systems safely  
-- evolve without breaking existing integrations  
-- enforce contracts at runtime  
-- remain operationally reliable  
-- scale across distributed environments  
-
-It reflects a design philosophy focused on:
-
-- architectural governance  
-- explicit system boundaries  
-- separation of concerns  
-- long-term evolvability  
-
-rather than on short-term feature delivery.
-
----
-
-## Transferable Lessons
-
-Key architectural lessons from this case study:
-
-- Treat ingestion as a first-class subsystem.  
-- Normalize early, not late.  
-- Enforce data contracts at runtime.  
-- Isolate source-specific logic through plugins.  
-- Design for evolution, not for snapshots.  
-- Make failures observable and intelligible.  
-- Optimize for operational reality.
-
-These patterns are broadly applicable  
-to modern data platforms, IoT backends,  
-and integration-heavy systems.
-
----
-
-## Scope and Limitations (SAFE Disclosure)
-
-This case study is presented in a **SAFE** and abstracted form.
-
-It intentionally omits:
-
-- product names  
-- company names  
-- hardware brands  
-- proprietary protocols  
-- implementation-specific details  
-
-The focus is exclusively on:
-
-- architectural patterns  
-- system design decisions  
-- transferable engineering principles  
-
-rather than on any specific commercial system.
+[Email me](mailto:info@atellaluca.com?subject=Delis){ .md-button .md-button--primary } [Other ways to reach me](../../contact.md)

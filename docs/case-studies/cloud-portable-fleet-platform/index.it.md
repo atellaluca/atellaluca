@@ -1,142 +1,69 @@
 ---
-title: "Piattaforma Fleet Cloud-Portable | Caso Studio AWS FastAPI"
-description: "Piattaforma fleet management in uso presso Studio Lambda per gestire il turnover dei veicoli di 50 dipendenti, deployata su AWS e progettata con separazioni database, cloud e web server."
-image: "assets/images/case-studies/cloud-portable-fleet-platform/cloud-portable-fleet-management-platform-aws-fastapi-architecture.png"
-image_alt: "Diagramma architetturale AWS FastAPI per piattaforma fleet management cloud-portable"
+title: "Studio Lambda | Architettura FastAPI e distribuzione su AWS"
+description: "Come Luca Atella ha separato logica applicativa, persistenza e runtime in un backend Python con FastAPI, DynamoDB, S3 e AWS Lambda."
+image: "assets/images/case-studies/cloud-portable-fleet-platform/studio-lambda-production.png"
+image_alt: "Architettura in produzione di Studio Lambda su AWS"
 schema_type: "TechArticle"
 ---
 
-# Cloud-Portable Fleet Management Platform
+# Studio Lambda · Architettura di un backend Python su AWS
 
-- **Tipo:** applicazione fleet management in produzione
-- **Utilizzo reale:** in uso presso [Studio Lambda](https://studiolambda.net/)
-- **Processo supportato:** gestione del turnover dei veicoli di 50 dipendenti
-- **Ruolo:** Software Architect · Backend Engineer · Cloud Deployment
-- **Periodo:** 2026
-- **Deployment effettivo:** AWS
+Da marzo a giugno 2026 ho frequentato il percorso **AI & Cloud Architecting on AWS** di [MT Academy](https://mtacademy.regione.basilicata.it/). Durante il percorso ho collaborato con [Studio Lambda](https://studiolambda.net/) alla realizzazione di un gestionale per la flotta aziendale. Ho progettato l’architettura, sviluppato il backend e il frontend e curato il rilascio su AWS. Oggi **50 dipendenti utilizzano il sistema per gestire a rotazione 15 veicoli**.
 
----
+## Quali componenti servivano per il rilascio
 
-## Sintesi
+Nella proposta iniziale avevo separato le funzioni gestionali dall’acquisizione dei dati di bordo. Studio Lambda ha dato priorità al gestionale. Ho quindi progettato le API e la persistenza in modo che l’applicazione potesse operare senza dipendere da un flusso di telemetria. Il servizio di integrazione con i localizzatori è rimasto nella proposta.
 
-- **Contesto:** Studio Lambda aveva bisogno di uno strumento operativo per gestire il turnover dei veicoli assegnati a 50 dipendenti.
-- **Mio ruolo:** ho progettato e realizzato la piattaforma applicativa, con backend FastAPI, frontend React/TypeScript e deployment AWS.
-- **Problema:** il sistema doveva supportare veicoli, prenotazioni, viaggi, rifornimenti, manutenzioni, documenti, statistiche e report senza legare la logica applicativa a una singola tecnologia infrastrutturale.
-- **Intervento:** ho separato logica applicativa, persistenza, storage, configurazione runtime e modalità di esposizione HTTP attraverso interfacce, adapter e configurazioni esplicite.
-- **Risultato osservato:** il Fleet Management System è in uso presso Studio Lambda per il processo di turnover dei veicoli di 50 dipendenti ed è deployato su AWS.
+## Separare il codice applicativo dai servizi AWS
 
-Questo dato non indica 50 utenti attivi, 50 utenti simultanei o 50 veicoli: indica il processo operativo supportato, cioè il turnover dei veicoli di 50 dipendenti.
+Il backend deve poter funzionare in due ambienti diversi. In locale eseguo l’applicazione come servizio web con Uvicorn. In produzione la eseguo su AWS Lambda. Ho mantenuto un’unica applicazione FastAPI, isolando le differenze tra gli ambienti nei componenti che gestiscono le richieste HTTP, la persistenza e l’archiviazione dei file.
 
----
+Ho sviluppato il frontend con React e TypeScript. Nel backend uso Pydantic per validare i dati delle API e JWT per l’autenticazione.
 
-## Utilizzo in Produzione
+## Contratti di persistenza e adattatori
 
-Il sistema è utilizzato da Studio Lambda come piattaforma fleet management interna.
+Ho definito le operazioni di accesso ai dati con interfacce Python basate su `Protocol`. I servizi applicativi dipendono da queste interfacce. Le classi che implementano i repository traducono le operazioni in chiamate a DynamoDB e ricevono la configurazione delle tabelle tramite `DynamoDbConfig`.
 
-Il processo supportato è la gestione del turnover dei veicoli di 50 dipendenti: assegnazioni, disponibilità, prenotazioni, viaggi, rifornimenti, manutenzioni, documenti e reporting operativo.
+Per i file ho definito un contratto distinto, `ReceiptPhotoStorage`. L’adattatore `S3ReceiptPhotoStorage` gestisce la comunicazione con il servizio di archiviazione. In locale uso MinIO, compatibile con le API S3, e in produzione Amazon S3. Configuro l’endpoint in base all’ambiente senza modificare il servizio che richiede il salvataggio del file.
 
-Il deployment effettivo è su AWS. Non dichiaro deployment su altri cloud provider, migrazioni già collaudate o compatibilità universale: l’indipendenza infrastrutturale descritta sotto è una proprietà progettuale del codice e dell’architettura.
+## Architettura in produzione
+
+Il browser scarica il frontend React tramite CloudFront e invia le richieste alle API FastAPI. Su AWS Lambda, Mangum adatta gli eventi al formato ASGI. Il backend usa DynamoDB per i dati applicativi e S3 per i file.
+
+![Il frontend React viene distribuito da S3 tramite CloudFront. Il browser chiama le API FastAPI su AWS Lambda, che accedono a DynamoDB e S3.](../../assets/images/case-studies/cloud-portable-fleet-platform/studio-lambda-production.png)
 
 ---
 
-## Architettura
+## Esecuzione locale e distribuzione in produzione
 
-La piattaforma è composta da frontend React/TypeScript, backend FastAPI, livelli di persistenza e storage separati dalla logica applicativa, e deployment AWS basato su servizi gestiti.
+Docker Compose avvia DynamoDB Local e MinIO nell’ambiente di sviluppo. Per il rilascio preparo un’immagine del backend, la pubblico su Amazon ECR e la distribuisco su AWS Lambda.
 
-![Diagramma AWS FastAPI della piattaforma fleet management cloud-portable di Luca Atella con Lambda, DynamoDB, S3, CloudFront e sviluppo locale Docker](../../assets/images/case-studies/cloud-portable-fleet-platform/cloud-portable-fleet-management-platform-aws-fastapi-architecture.png)
+Ho definito l’infrastruttura con CloudFormation, configurato la raccolta dei log con CloudWatch e automatizzato con script Bash il rilascio, l’inizializzazione dell’account amministrativo e la consultazione dei log.
 
-```mermaid
-flowchart TB
-    U[Studio Lambda] --> CF[CloudFront]
-    CF --> FE[S3 Static Frontend]
-    FE --> API[FastAPI Backend]
+## Verificare le autorizzazioni delle API
 
-    API --> DOMAIN[Application Logic]
-    DOMAIN --> REPO[Repository Protocols]
-    DOMAIN --> STORAGE[Storage Protocol]
+Il download di un report richiede due controlli distinti. L’applicazione deve identificare chi invia la richiesta e stabilire se può accedere a quello specifico documento. Per verificare la seconda decisione, i test del router FastAPI simulano il servizio applicativo e variano l’identità e il ruolo del richiedente.
 
-    REPO --> DDB[DynamoDB Adapters]
-    STORAGE --> S3[S3 Adapter]
+| Richiesta di un report di viaggio | Risultato osservato in locale |
+| --- | --- |
+| L’utente richiede il proprio report | HTTP 200, documento PDF |
+| Un amministratore richiede il report di un altro utente | HTTP 200, documento PDF |
+| Un utente senza privilegi richiede il report di un altro utente | HTTP 403, accesso negato |
 
-    API --> LOGS[CloudWatch Logs]
-    LAMBDA[AWS Lambda via Mangum] --> API
-    LOCAL[Docker / Uvicorn] --> API
-```
+I tre casi sono passati nella verifica locale del backend. Per le risposte autorizzate i test controllano sia il tipo di contenuto sia l’intestazione del file PDF. La prova riguarda il comportamento dell’API con dati simulati. La configurazione delle autorizzazioni AWS e la persistenza in produzione richiedono verifiche separate.
 
----
+## Portabilità e costi di manutenzione
 
-## Mio Ruolo e Contributi
+La separazione dei repository richiede di mantenere sia i contratti sia le implementazioni. Il vantaggio è che una modifica alla configurazione delle tabelle resta circoscritta al livello di persistenza. La stessa logica applicativa viene eseguita in locale e su AWS.
 
-Nel progetto ho lavorato su progettazione, implementazione e deployment:
-
-- modellazione delle principali entità operative: utenti, veicoli, prenotazioni, viaggi, rifornimenti, manutenzioni, documenti, statistiche e report;
-- backend FastAPI con router, servizi applicativi, schemi Pydantic e autenticazione JWT;
-- separazione della persistenza tramite repository basati su `Protocol`;
-- adapter DynamoDB per utenti, veicoli, viaggi, prenotazioni, rifornimenti, manutenzioni e commesse;
-- storage documentale per ricevute tramite interfaccia dedicata e adapter S3;
-- ambiente locale con Docker Compose, DynamoDB Local e MinIO;
-- deployment AWS con Lambda, ECR, DynamoDB, S3, CloudFront, CloudFormation e CloudWatch;
-- automazioni Bash per deploy, seed amministrativo e consultazione log.
-
----
-
-## Indipendenza Infrastrutturale
-
-La portabilità progettuale riguarda tre dimensioni distinte.
-
-### Database
-
-La logica applicativa dipende da contratti repository, non direttamente da DynamoDB. Nel codice questi contratti sono espressi con `Protocol`, ad esempio per utenti, veicoli, viaggi, prenotazioni, rifornimenti, manutenzioni, commesse e transazioni applicative.
-
-Le classi `DynamoDb...Repository` implementano quei contratti come adapter infrastrutturali. La configurazione delle tabelle è separata in `DynamoDbConfig` e caricata da variabili d’ambiente come `USERS_TABLE_NAME`, `TRIPS_TABLE_NAME`, `CARS_TABLE_NAME`, `DYNAMODB_ENDPOINT_URL` e `AWS_REGION`.
-
-Questo rende la dipendenza da DynamoDB concentrata negli adapter. Non significa che cambiare database sia automatico: sarebbero necessari nuovi adapter, mappature, migrazioni dati e verifiche.
-
-### Cloud
-
-AWS è l’ambiente reale di deployment. La separazione cloud consiste nel tenere i servizi provider-specifici fuori dalla logica di dominio e applicativa.
-
-Il backend usa configurazioni per DynamoDB e S3, mentre in locale usa DynamoDB Local e MinIO tramite endpoint configurabili. Lo storage ricevute passa da un contratto `ReceiptPhotoStorage` e dall’adapter `S3ReceiptPhotoStorage`.
-
-Questa impostazione riduce il lock-in applicativo, ma non equivale a dichiarare deployment già validati su altri provider. Un cambio cloud richiederebbe adapter, configurazioni, infrastruttura equivalente, test e migrazioni.
-
-### Web Server
-
-La logica applicativa è esposta come applicazione FastAPI/ASGI. In locale o container può essere eseguita con Uvicorn; su AWS viene adattata a Lambda tramite Mangum.
-
-Questa separazione tiene il codice applicativo distinto dalla scelta del server o runtime che lo espone. Anche qui non è una promessa di sostituzione senza interventi: ogni runtime richiede configurazione, packaging, osservabilità e verifiche proprie.
-
----
-
-## Deployment AWS
-
-Il deployment effettivo usa:
-
-- backend FastAPI pacchettizzato come immagine container;
-- immagine pubblicata su Amazon ECR;
-- AWS Lambda come runtime backend tramite Mangum;
-- DynamoDB per la persistenza applicativa;
-- S3 per frontend statico, documenti e ricevute;
-- CloudFront per la distribuzione del frontend;
-- CloudFormation per Infrastructure as Code;
-- CloudWatch per log applicativi e osservabilità.
-
----
-
-## Cosa Dimostra
-
-Questo progetto dimostra la capacità di trasformare un’esigenza operativa reale in una piattaforma in produzione:
-
-- comprensione del processo supportato presso Studio Lambda;
-- progettazione e sviluppo diretto di backend, API e deployment;
-- separazione fra logica applicativa e scelte infrastrutturali;
-- uso di AWS come ambiente di produzione senza far entrare i servizi cloud nel dominio;
-- attenzione a configurazione, ambiente locale, deploy e manutenzione.
-
-Questo progetto è distinto dal caso [Backend Telemetria Fleet Real-Time](../fleet-tracking/index.md), relativo all’infrastruttura per 80 tracker realizzata in [Vemar](https://www.vemarsas.it/en).
+Ho verificato questa architettura nei due ambienti descritti. Per sostituire DynamoDB con un altro database occorrerebbe implementare nuovi adattatori, migrare i dati e verificare che le operazioni conservino la stessa semantica.
 
 ## Presentazione { #presentation }
 
-**[CTE Matera — Casa delle Tecnologie Emergenti](https://www.ctematera.it/)** — Presentazione collegata al caso Studio Lambda Fleet Management.
+Il **21 maggio 2026** ho presentato il progetto a un evento di MT Academy presso la [Casa delle Tecnologie Emergenti di Matera](https://www.ctematera.it/).
 
 [Altri talk e presentazioni](../../index.md#talks-presentations)
+
+**Stai progettando un backend o valutando una migrazione?** Possiamo confrontarci sui vincoli delle API, sulle dipendenze infrastrutturali e sui requisiti di rilascio.
+
+[Scrivimi](mailto:info@atellaluca.com?subject=Studio%20Lambda){ .md-button .md-button--primary } [Altri modi per contattarmi](../../contact.md)

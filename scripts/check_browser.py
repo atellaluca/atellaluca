@@ -137,7 +137,11 @@ def check(site: Path, screenshots: Path | None) -> None:
         for prefix, term in (("", "services"), ("/it", "servizi")):
             page.goto(origin + prefix + "/", wait_until="networkidle")
             page.locator(".md-header__button[for='__search']").click()
-            page.locator(".md-search__input").fill(term)
+            # Material initializes its search worker after opening the mobile UI.
+            # Wait for the idle prompt before sending keystrokes to the worker.
+            idle = page.evaluate('JSON.parse(document.querySelector("#__config").textContent).translations["search.result.placeholder"]')
+            expect(page.locator(".md-search-result__meta")).to_have_text(idle, timeout=15000)
+            page.locator(".md-search__input").press_sequentially(term, delay=60)
             results = page.locator(".md-search-result__link")
             expect(results.first).to_be_visible(timeout=15000)
             hrefs = results.evaluate_all("links => links.map(link => link.href)")

@@ -1,137 +1,87 @@
 ---
-title: "Technical Case Studies - Luca Atella"
-description: "Technical case studies on cloud-portable backend architecture, runtime governance, AWS, IoT, Digital Twin systems and geospatial pipelines."
-image: "assets/images/case-studies/cloud-portable-fleet-platform/cloud-portable-fleet-management-platform-aws-fastapi-architecture.png"
+title: "Engineering case studies | Luca Atella"
+description: "Seven projects spanning cloud software, device integration, embedded research, Python admission control and workstation compatibility."
+image: "assets/images/case-studies/cloud-portable-fleet-platform/studio-lambda-production.png"
 image_alt: "Backend architecture and AWS case studies by Luca Atella"
 schema_type: "CollectionPage"
 ---
 
-# Case Studies
+# Engineering case studies
 
-This section collects selected projects and architecture case studies.
-
-Each one explains the problem, the system shape, the main technical decisions, and why those decisions mattered in practice.
-
-Use this hub as the evidence layer of the portfolio: each page connects a technical problem to architecture boundaries, runtime decisions, and implementation trade-offs.
-
----
+**Delis** shows how I designed a framework for integrating devices. **ImportSpy** documents my independent work on a tool for Python developers. **Studio Lambda** follows an MT Academy project through to production use.
 
 <div class="portfolio-card-grid" markdown>
 
 <div class="portfolio-card" markdown>
+<p class="portfolio-eyebrow">SOFTWARE ARCHITECTURE</p>
 
-## Cloud-Portable Fleet Management Platform  
-**Full-Stack Fleet Management System with AWS Production Deployment**
+## Delis · Vemar S.a.s.
 
-A Fleet Management System used by [Studio Lambda](https://studiolambda.net/) to manage vehicle turnover for 50 employees. It is deployed on AWS and designed to separate application logic from persistence, cloud services, and the web runtime.
+I conceived, designed, built and tested the backend framework for Vemar’s Delis project. Its plugins translate device messages into a shared model for applications.
 
-- Focus: Cloud portability, infrastructure abstraction, production deployment  
-- Topics: AWS, FastAPI, React, DynamoDB, S3, Docker Compose, CloudFormation  
-
-→ [View case study](cloud-portable-fleet-platform/index.md)
-
+[Read the case · Delis →](unified-backend/index.md)
 </div>
 
 <div class="portfolio-card" markdown>
+<p class="portfolio-eyebrow">OPEN SOURCE</p>
 
-## ImportSpy — version 0.5
-**Policy-as-Code Admission for Python Modules and Dependencies**
+## ImportSpy · Python static analysis
 
-Python imports can run code before compatibility or dependency policy has been checked. ImportSpy separates that decision from execution.
+I built a tool that checks code and dependencies before a module is loaded. The same decision can be read by a developer or processed by a continuous integration pipeline.
 
-I built static preflight, dependency identity resolution and evidence-based policy evaluation that return structured ADMIT / DENY decisions before an explicit load.
-
-- Focus: Admission control, dependency policy, execution boundaries
-- Topics: Python, static analysis, evidence, CLI and CI reporting
-
-→ [View case study](importspy/index.md)
-
+[Read the case · ImportSpy →](importspy/index.md)
 </div>
 
 <div class="portfolio-card" markdown>
+<p class="portfolio-eyebrow">PRODUCTION APPLICATION</p>
 
-## B3DO  
-**Geospatial Pipeline for 3D Terrain Model Generation**
+## Studio Lambda · Python backend on AWS
 
-B3DO is a geospatial processing pipeline for transforming public terrain and hydrographic datasets of Basilicata into textured 3D terrain models.
+I designed a FastAPI backend that runs the same application services locally and in production. Python interfaces and adapters isolate domain logic from DynamoDB and S3.
 
-It demonstrates data pipeline architecture outside traditional web backends: DTM merging, boundary extraction, clipping, resampling, LOD mesh generation, hillshade/color relief textures, river overlays, and CLI-driven workflows.
-
-- Focus: Geospatial data processing, 3D model generation, reproducible pipelines  
-- Topics: GDAL, Rasterio, NumPy, PyVista, Fiona, Typer, terrain meshes  
-
-→ [View case study](b3do/index.md)
-
+[Read the case · Studio Lambda →](cloud-portable-fleet-platform/index.md)
 </div>
 
 <div class="portfolio-card" markdown>
+<p class="portfolio-eyebrow">BUSINESS CONTINUITY</p>
 
-## Unified Backend Architecture  
-**Plugin-Based Backend Framework Behind [delis.app](https://www.delis.app/)**
+## Tax software at two firms
 
-The backend framework I developed at [Vemar](https://www.vemarsas.it/en) and on which delis.app is based, presented in SAFE form to show integration separation, contracts, and a unified API surface.
+I resolved a Java version conflict and adapted the procedure to migrate a workstation at a second accounting firm.
 
-- Focus: Framework development, plugin systems, deployment architecture
-- Topics: Device modeling, REST APIs, WebSockets, deployment workflows  
-
-→ [View case study](unified-backend/index.md)
-
+[Read the case · Tax software at two firms →](agenzia-entrate-runtime-isolation/index.md)
 </div>
 
 <div class="portfolio-card" markdown>
+<p class="portfolio-eyebrow">DEVICE INTEGRATION</p>
 
-## Runtime Isolation for Italian Tax Applications
-**Compatibility Work for Agenzia delle Entrate Desktop Tools**
+## Telemetry from 80 trackers
 
-A professional intervention in an accounting firm to keep tax applications from different years usable in the same Windows environment by isolating Java runtimes, JNLP/LaunchAnywhere startup modes, and Desktop Telematico/Entratel requirements.
+At Vemar I designed the data path from trackers to APIs so applications could use GPS and CAN bus readings independently of device protocols.
 
-- Focus: Legacy diagnosis, dependency isolation, operational continuity
-- Topics: Windows, Java runtime, JNLP, LaunchAnywhere, Entratel, truststore
-
-→ [View case study](agenzia-entrate-runtime-isolation/index.md)
-
+[Read the case · Telemetry from 80 trackers →](fleet-tracking/index.md)
 </div>
 
 <div class="portfolio-card" markdown>
+<p class="portfolio-eyebrow">INDEPENDENT RESEARCH</p>
 
-## IoT Data Aggregation Architecture  
-**Edge-to-Cloud Architecture for Digital Twin Systems**
+## HumaxGuardian · Firmware analysis
 
-An edge-to-cloud architecture for collecting heterogeneous IoT data and making it usable in Digital Twin systems. It covers edge acquisition, ingestion layers, GraphQL APIs, data-specific application layers, microfrontends, storage gateways, and AI-assisted processing.
+I developed C++ and Python tools to acquire and verify a receiver’s flash image before examining it offline.
 
-- Focus: Edge/cloud architecture, data aggregation, Digital Twin systems  
-- Topics: IoT, BLE/Zigbee mesh, GraphQL, microfrontends, AI agents, storage gateways  
-
-→ [View case study](iot-data-aggregation-digital-twin/index.md)
-
+[Read the case · HumaxGuardian →](humax-guardian/index.md)
 </div>
 
 <div class="portfolio-card" markdown>
+<p class="portfolio-eyebrow">REFERENCE ARCHITECTURE</p>
 
-## Fleet Tracking Platform  
-**Real-Time Telemetry and Vehicle Management System**
+## IoT data for a digital twin
 
-A real-time telemetry backend distinct from the Studio Lambda fleet management platform: the infrastructure I personally designed and implemented at Vemar for 80 trackers, including socket communication, CAN bus data, persistence, and REST APIs.
+A reference design for deciding which processing belongs near the sensors and which belongs in central services.
 
-- Focus: Real-time data pipelines, networking, API design  
-- Topics: telemetry ingestion, socket communication, containerized deployment  
-
-→ [View case study](fleet-tracking/index.md)
-
-</div>
-
-<div class="portfolio-card" markdown>
-
-## HumaxGuardian
-**From an Undocumented UART to a Verified Firmware Image**
-
-A 2026 embedded reverse-engineering investigation: an ESP32 command-policy boundary, controlled MBoot interaction, verified 8 MiB SPI acquisition and offline flash analysis.
-
-- Focus: Safe target interaction, acquisition integrity, evidence-led analysis
-- Topics: ESP32, UART, MStar MBoot, Python tooling, SPI NOR, LZMA
-
-→ [Read the HumaxGuardian case study](humax-guardian/index.md)
-
+[Read the case · IoT data for a digital twin →](iot-data-aggregation-digital-twin/index.md)
 </div>
 
 </div>
+
+[Discuss your project](../contact.md) · [How I work](../methodology.md)

@@ -1,42 +1,33 @@
 ---
-title: "Backend Telemetria Fleet Real-Time | Architettura GPS e CAN Bus"
-description: "Caso studio fleet tracking backend di Luca Atella per ingestione real-time della telemetria, normalizzazione dati GPS e CAN bus, API, comunicazione sicura e sistemi logistici."
+title: "Telemetria di 80 localizzatori | GPS, CAN bus e API REST"
+description: "In Vemar Luca Atella ha sviluppato il backend che raccoglie dati GPS e CAN bus da 80 localizzatori e li espone tramite API REST."
 image: "assets/luca-atella-software-architect-backend-platform-engineer.png"
 image_alt: "Backend real-time fleet telemetry architecture"
 schema_type: "TechArticle"
 ---
 
-# End-to-End Real-Time Fleet Telemetry Backend
+# Telemetria di 80 localizzatori in Vemar
 
-## Sintesi
+Ho progettato e realizzato l’infrastruttura che riceve i messaggi dei localizzatori e rende disponibili alle applicazioni i dati GPS e quelli provenienti dalla rete di bordo dei veicoli, il CAN bus.
 
-- **Contesto:** esperienza in [Vemar](https://www.vemarsas.it/en) su infrastruttura di telemetria fleet real-time.
-- **Mio ruolo:** ho progettato e realizzato personalmente l’intera infrastruttura per 80 tracker.
-- **Problema:** acquisire, normalizzare, persistere ed esporre dati da tracker e CAN bus in modo utilizzabile dai flussi operativi.
-- **Intervento:** comunicazione via socket con i dispositivi, gestione dati CAN bus, persistenza e API REST.
-- **Risultato osservato:** infrastruttura realizzata per rendere disponibili dati di telemetria a valle dei tracker.
+## Dal dispositivo all’applicazione
 
-Questo progetto è distinto dalla [Piattaforma Fleet Cloud-Portable](../cloud-portable-fleet-platform/index.md), in uso presso [Studio Lambda](https://studiolambda.net/) per il turnover dei veicoli di 50 dipendenti.
+Il messaggio trasmesso dal localizzatore dipende dal protocollo del dispositivo. Per poter consultare una posizione tramite API, l’applicazione deve ricevere dati coerenti anche quando cambiano i formati di origine.
 
-## Contesto
+Ho separato la comunicazione via socket dalla lettura dei messaggi. Il backend interpreta i dati, li normalizza e li salva. Le applicazioni li consultano tramite API REST senza dover implementare ciascuna il protocollo del localizzatore.
 
-I sistemi logistici e mobility dipendono da telemetria continua per monitorare veicoli, asset, percorsi e stato operativo in tempo reale.
+## Che cosa controllare se manca una posizione
 
-Questo caso studio descrive il backend che ho realizzato per l’ingestione, la normalizzazione, la persistenza e l’esposizione di dati provenienti da dispositivi GPS e CAN bus.
+Prima verifico se il messaggio è arrivato. Poi confronto il dato originale con quello normalizzato e salvato. Infine controllo la risposta dell’API. Il confronto permette di distinguere un problema di comunicazione da un errore di interpretazione o di accesso al dato.
 
----
+## Modello di riferimento
 
-## Obiettivi
+L’implementazione descritta sopra e le opzioni progettuali seguenti sono distinte. Per sistemi di telemetria analoghi, un gateway per connessioni persistenti può gestire le interruzioni della rete mobile e un adattatore di protocollo può interpretare i singoli messaggi. Normalizzazione e validazione stabiliscono un contratto comune dei dati; persistenza e REST rendono disponibili le informazioni ai consumatori.
 
-- ingestione real-time di telemetria
-- normalizzazione dati GPS e CAN bus
-- API per monitoraggio e analytics
-- comunicazione sicura con dispositivi
-- separazione tra gestione dei protocolli e business logic
-- affidabilità in ambienti misti embedded/cloud
+Un bus di pubblicazione e sottoscrizione è un’ulteriore opzione per separare l’acquisizione da analisi, notifiche e dashboard in tempo reale. Introduce responsabilità esplicite nella gestione di messaggi duplicati, ordinamento, tentativi successivi e consumatori lenti. L’autenticazione dei dispositivi trasmittenti e l’autorizzazione dei client che accedono alle risorse della flotta sono aspetti distinti.
 
----
+L’[approfondimento architetturale](architecture.md) esamina un esempio sintetico di letture ritardate e ripetute e descrive come valutare queste opzioni progettuali. Omette protocolli proprietari, modelli dei localizzatori, identificativi dei clienti e dettagli di esercizio. Gli 80 localizzatori documentano la dimensione del progetto originale, non un benchmark prestazionale.
 
-## Valore Architetturale
+[Approfondisci l’architettura](architecture.md) · [Come integro dispositivi in Delis](../unified-backend/index.md)
 
-Il sistema evidenzia competenze in data pipeline real-time, networking, API design e backend per dispositivi eterogenei.
+La [piattaforma di Studio Lambda](../cloud-portable-fleet-platform/index.md) riguarda un altro progetto, dedicato alla gestione di prenotazioni, assegnazioni e viaggi.
